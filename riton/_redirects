@@ -1,0 +1,13 @@
+# Netlify / Cloudflare Pages redirects. Preserves the live URLs.
+# The pilot is retired: its URL goes to pricing. The live demo is down; demo access is by request: contact.
+# `!` forces the 301 even though pilot/ and demo/ meta-refresh pages exist (Netlify serves files before plain rules).
+# On Cloudflare Pages, confirm after deploy that /pilot/ returns 301.
+/pilot       /pricing/   301!
+/pilot/      /pricing/   301!
+/demo        /contact/   301!
+/demo/       /contact/   301!
+/advisors    /contact/   301
+/advisors/   /contact/   301
+# LAUNCH: /legal and /knowledge are not part of this site. Before DNS cut-over, port them in or proxy them, e.g.
+# /legal       https://<old-host>/legal        200
+# /knowledge/* https://<old-host>/knowledge/:splat  200

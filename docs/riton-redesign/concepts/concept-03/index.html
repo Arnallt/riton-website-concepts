@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>RITON: anonymous employee intelligence for UK organisations</title>
+<meta name="description" content="RITON gives your people an anonymous channel, finds the patterns across what they say, and turns them into prioritised findings with plans and owners. For growing UK organisations.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Source+Serif+4:ital,opsz,wght@1,8..60,400;1,8..60,500&display=swap">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 362 378%27%3E%3Cpath fill=%27%232C7A8C%27 d=%27M0 0H288L360 124L288 250L360 376L216 374L146 250L218 124H74ZM74 124L146 250H2Z%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+<script src="https://cdn.jsdelivr.net/npm/motion@11.18.2/dist/motion.js" defer></script>
+<script src="main.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- Shared map symbols -->
+<svg width="0" height="0" class="defs" aria-hidden="true" focusable="false">
+  <defs>
+    <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#8C8A83" stroke-width="1.4"/>
+    </pattern>
+    <pattern id="hatch-dense" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="5" stroke="#6F6D66" stroke-width="1.2"/>
+    </pattern>
+    <!-- R mark redrawn from the logo geometry; used as the north arrow -->
+    <symbol id="rmark" viewBox="0 0 362 378">
+      <path d="M0 0H288L360 124L288 250L360 376L216 374L146 250L218 124H74Z"/>
+      <path d="M74 124L146 250H2Z"/>
+    </symbol>
+    <symbol id="trig" viewBox="0 0 20 18">
+      <path d="M10 1L19 17H1Z" fill="#F5F4EF" stroke="currentColor" stroke-width="2"/>
+      <circle cx="10" cy="11.5" r="2.2" fill="currentColor"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="edition" role="note">
+  <p><span class="edition-flag" aria-hidden="true"></span><strong>Pre-launch edition.</strong> 40% off your first commitment until the January 2027 publicity launch. <a href="https://riton.co.uk/pilot">See the opening offer</a></p>
+</div>
+
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="#top" aria-label="RITON, back to top">
+      <img src="../../brand/logo-steel.png" alt="RITON" width="1722" height="378">
+    </a>
+
+    <nav class="keymap" aria-label="Sections">
+      <p class="keymap-title" aria-hidden="true">Index to sheets</p>
+      <ol>
+        <li><a href="#gap" data-sheet="gap"><span class="km-no">01</span><span class="km-label">The gap</span><span class="km-fill" aria-hidden="true"></span></a></li>
+        <li><a href="#scale" data-sheet="scale"><span class="km-no">02</span><span class="km-label">What you see</span><span class="km-fill" aria-hidden="true"></span></a></li>
+        <li><a href="#how" data-sheet="how"><span class="km-no">03</span><span class="km-label">How it works</span><span class="km-fill" aria-hidden="true"></span></a></li>
+        <li><a href="#privacy" data-sheet="privacy"><span class="km-no">04</span><span class="km-label">Who sees what</span><span class="km-fill" aria-hidden="true"></span></a></li>
+        <li><a href="#pricing" data-sheet="pricing"><span class="km-no">05</span><span class="km-label">Pricing</span><span class="km-fill" aria-hidden="true"></span></a></li>
+        <li><a href="#questions" data-sheet="questions"><span class="km-no">06</span><span class="km-label">Questions</span><span class="km-fill" aria-hidden="true"></span></a></li>
+      </ol>
+      <span class="km-here" aria-hidden="true"></span>
+    </nav>
+
+    <div class="bar-cta">
+      <a class="link-quiet" href="https://app.riton.co.uk/auth">Sign in</a>
+      <a class="btn btn-ink" href="https://app.riton.co.uk/signup">Get started</a>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile locator: a bottom bar that opens the full index sheet -->
+<div class="locator">
+  <button class="locator-btn" type="button" aria-haspopup="dialog" aria-controls="index-sheet">
+    <span class="loc-mini" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+    <span class="loc-text"><span class="loc-no">Sheet 00 of 07</span><span class="loc-label">Overview</span></span>
+    <span class="loc-open">Index</span>
+  </button>
+</div>
+
+<dialog class="index-sheet" id="index-sheet" aria-labelledby="index-title">
+  <div class="index-in">
+    <div class="index-head">
+      <p class="index-title" id="index-title">Index to sheets</p>
+      <button class="index-close" type="button">Close</button>
+    </div>
+    <ol class="index-grid">
+      <li><a href="#top"><span class="km-no">00</span><b>Overview</b><span>What RITON is</span></a></li>
+      <li><a href="#gap"><span class="km-no">01</span><b>The gap</b><span>What leaders can't see</span></a></li>
+      <li><a href="#scale"><span class="km-no">02</span><b>What you see</b><span>Patterns, never people</span></a></li>
+      <li><a href="#how"><span class="km-no">03</span><b>How it works</b><span>The weekly loop</span></a></li>
+      <li><a href="#privacy"><span class="km-no">04</span><b>Who sees what</b><span>For employees</span></a></li>
+      <li><a href="#pricing"><span class="km-no">05</span><b>Pricing</b><span>Plans and opening offer</span></a></li>
+      <li><a href="#questions"><span class="km-no">06</span><b>Questions</b><span>FAQ</span></a></li>
+      <li><a href="#start"><span class="km-no">07</span><b>Get started</b><span>Create an account</span></a></li>
+    </ol>
+    <div class="index-foot">
+      <a class="btn btn-ink" href="https://app.riton.co.uk/signup">Get started</a>
+      <a class="btn btn-line" href="https://app.riton.co.uk/auth">Sign in</a>
+    </div>
+  </div>
+</dialog>
+
+<main id="main">
+
+<!-- SHEET 00 · HERO -->
+<section class="hero sheet" id="top" aria-labelledby="hero-title">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow">Anonymous employee intelligence · for UK organisations of 30 to 500 people</p>
+      <h1 id="hero-title">Most of your organisation is unmapped.</h1>
+      <p class="lede">Past a certain size, you can’t have a meaningful 1:1 with everyone. RITON gives your people an anonymous channel, finds the patterns in what they tell it, and gives you a short list of prioritised findings each week, each with a plan and an owner. Then it shows your people what changed.</p>
+      <div class="cta-row">
+        <a class="btn btn-ink btn-lg" href="https://app.riton.co.uk/signup">Get started</a>
+        <a class="btn btn-line btn-lg" href="#how">See how it works</a>
+      </div>
+      <p class="fine">40% off your first commitment until the January 2027 publicity launch. Prices exclude VAT.</p>
+    </div>
+
+    <figure class="hero-map" aria-labelledby="hero-map-cap">
+      <svg class="map" viewBox="0 0 800 540" role="img" aria-labelledby="hero-map-desc" preserveAspectRatio="xMidYMid slice">
+        <desc id="hero-map-desc">Illustrative map of an organisation. Most of the area is blank and marked unsurveyed. One small contoured area, labelled leadership team, is charted.</desc>
+        <g class="graticule" id="hero-grat"></g>
+        <path class="boundary draw" id="hero-boundary"/>
+        <g class="contours charted" id="hero-contours"></g>
+        <use href="#trig" class="trig" x="551" y="160" width="20" height="18"/>
+        <g class="labels">
+          <text class="lbl-place" x="561" y="266" text-anchor="middle">LEADERSHIP TEAM</text>
+          <text class="lbl-note" x="561" y="288" text-anchor="middle">what reaches you</text>
+          <text class="lbl-void" x="300" y="318" text-anchor="middle">UNSURVEYED</text>
+          <text class="lbl-note" x="210" y="190">night shift: no reports</text>
+          <text class="lbl-note" x="250" y="420">sales floor, last surveyed</text>
+          <text class="lbl-note" x="250" y="440">at the annual survey</text>
+          <text class="lbl-note" x="480" y="388">handover between teams?</text>
+          <text class="lbl-void sm" x="640" y="430" text-anchor="middle">UNSURVEYED</text>
+        </g>
+        <g class="north" transform="translate(44 40)">
+          <use href="#rmark" width="30" height="31" class="rmark-ink"/>
+          <text x="15" y="50" text-anchor="middle" class="lbl-tiny">N</text>
+        </g>
+        <g class="scalebar-mini" transform="translate(44 492)">
+          <rect width="40" height="6" class="sb-ink"/><rect x="40" width="40" height="6" class="sb-paper"/><rect x="80" width="40" height="6" class="sb-ink"/>
+          <text x="0" y="24" class="lbl-tiny">SCALE: ONE CONVERSATION AT A TIME</text>
+        </g>
+      </svg>
+      <figcaption class="cartouche" id="hero-map-cap">
+        <span class="c-sheet">Sheet 00</span>
+        <span class="c-title">Your organisation, as currently mapped</span>
+        <span class="c-note">Illustrative example</span>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- SHEET 01 · THE GAP -->
+<section class="sheet" id="gap" aria-labelledby="gap-title">
+  <div class="wrap">
+    <p class="sheet-ref"><span>Sheet 01</span><span>The gap</span></p>
+    <div class="split">
+      <div class="split-head">
+        <h2 id="gap-title">Every instrument you use leaves something off the map.</h2>
+        <p>Surveys, reviews and town halls aren’t wrong. Each one surveys your organisation from a single position, at a single scale, a few times a year. The ground between those readings is where problems grow.</p>
+      </div>
+      <div class="table-scroll">
+        <table class="survey-table">
+          <caption class="vh">Existing ways of understanding an organisation, and what each leaves out</caption>
+          <thead>
+            <tr><th scope="col">Instrument</th><th scope="col">How it surveys</th><th scope="col">What it leaves off the map</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Engagement survey</th><td>Once or twice a year, questions you chose</td><td>Anything you didn’t think to ask, and everything that happens between rounds</td></tr>
+            <tr><th scope="row">Performance reviews</th><td>Through the person who decides pay</td><td>What people won’t say to that person</td></tr>
+            <tr><th scope="row">Town halls</th><td>In public, in front of colleagues</td><td>What people won’t say in front of a room</td></tr>
+            <tr><th scope="row">1:1s and skip-levels</th><td>One conversation at a time</td><td>The pattern. Each conversation is a single point, and nobody joins them up</td></tr>
+            <tr><th scope="row">Exit interviews</th><td>On the way out</td><td>Everything. It arrives after the person has gone</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="territory" aria-labelledby="terr-title">
+      <h2 id="terr-title" class="terr-title">The map is not the territory.</h2>
+      <div class="terr-body">
+        <p>Your employees walk the territory every day. They know which handover breaks, which process costs a morning, which decision nobody explained. Most of that never reaches a decision.</p>
+        <p><strong>RITON doesn’t just collect it.</strong> It closes the gap between what your people know and what the organisation actually does about it: from a submission, to a prioritised finding, to a plan with an owner, to a change your people can see.</p>
+      </div>
+      <div class="distance" aria-hidden="true">
+        <span class="d-end">What your people know</span>
+        <span class="d-line"><i></i><i></i><i></i><i></i></span>
+        <span class="d-end">What the organisation does</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SHEET 02 · SIGNATURE: CHANGE THE SCALE -->
+<section class="sheet sheet-alt" id="scale" aria-labelledby="scale-title">
+  <div class="wrap">
+    <p class="sheet-ref"><span>Sheet 02</span><span>What you see</span></p>
+    <div class="scale-grid" data-scale="org">
+      <div class="scale-copy">
+        <h2 id="scale-title">Change the scale. The people never come into focus.</h2>
+        <p>Good maps generalise. Zoom out and houses become a town, and nobody’s front door is printed on the sheet. RITON works the same way. Your leadership sees patterns across team, seniority, category and manager. Nobody in your organisation sees an individual’s submission.</p>
+        <p class="try">Try to zoom in on a person.</p>
+
+        <fieldset class="scale-ctl">
+          <legend>Map scale</legend>
+          <label><input type="radio" name="scale" value="org" checked><span><b>Organisation</b><em>1 : 250 000</em></span></label>
+          <label><input type="radio" name="scale" value="team"><span><b>Team</b><em>1 : 25 000</em></span></label>
+          <label><input type="radio" name="scale" value="person"><span><b>One person</b><em>1 : 1</em></span></label>
+        </fieldset>
+        <p class="scale-cap" aria-live="polite" id="scale-cap">What your leadership sees each week: a short list of prioritised findings, each with a root cause, a three-step plan, an owner, a timeline and an urgency rating.</p>
+      </div>
+
+      <figure class="scale-map">
+        <div class="zoom-btns">
+          <button type="button" class="zb" data-zoom="in" aria-label="Zoom in" aria-controls="scale-svg">+</button>
+          <button type="button" class="zb" data-zoom="out" aria-label="Zoom out" aria-controls="scale-svg" disabled>−</button>
+        </div>
+        <svg class="map" id="scale-svg" viewBox="0 0 1000 640" role="img" aria-labelledby="scale-desc">
+          <desc id="scale-desc">Illustrative map of an organisation divided into four team regions. At organisation scale it shows three numbered findings. At team scale it shows contour patterns. At the scale of one person, the map is hatched out and marked not drawn at this scale.</desc>
+          <defs><clipPath id="scale-clip"><rect width="1000" height="640"/></clipPath></defs>
+          <g clip-path="url(#scale-clip)">
+            <g class="zoom" id="zoom">
+              <g class="graticule" id="scale-grat"></g>
+              <path class="boundary solid" id="scale-boundary"/>
+              <path class="divider" d="M488 62C470 180 520 260 496 330S470 500 520 592"/>
+              <path class="divider" d="M64 330C220 300 330 350 496 330S780 300 940 318"/>
+              <g class="contours team-layer" id="scale-contours"></g>
+              <g class="labels">
+                <text class="lbl-place" x="250" y="192" text-anchor="middle">PRODUCT</text>
+                <text class="lbl-place" x="660" y="140" text-anchor="middle">ENGINEERING</text>
+                <text class="lbl-place" x="330" y="540" text-anchor="middle">CUSTOMER</text>
+                <text class="lbl-place" x="660" y="548" text-anchor="middle">OPERATIONS</text>
+              </g>
+              <g class="labels team-layer">
+                <text class="lbl-note" x="330" y="300">scope changes</text>
+                <text class="lbl-note" x="560" y="290">late handovers</text>
+                <text class="lbl-note" x="700" y="420">rota notice</text>
+                <text class="lbl-note" x="180" y="408">escalation</text>
+              </g>
+              <g class="org-layer findings">
+                <g class="f f1" transform="translate(492 222)">
+                  <line x1="0" y1="0" x2="-170" y2="-70" class="leader"/>
+                  <use href="#trig" x="-13" y="-12" width="26" height="23" class="trig hot"/>
+                  <g transform="translate(-370 -110)"><rect width="200" height="44" class="tag"/><text x="12" y="19" class="tag-no">FINDING 1 · HIGH</text><text x="12" y="36" class="tag-t">Late-sprint handovers</text></g>
+                </g>
+                <g class="f" transform="translate(736 452)">
+                  <line x1="0" y1="0" x2="60" y2="-60" class="leader"/>
+                  <use href="#trig" x="-11" y="-10" width="22" height="20" class="trig"/>
+                  <g transform="translate(40 -112)"><rect width="190" height="44" class="tag"/><text x="12" y="19" class="tag-no">FINDING 2 · MEDIUM</text><text x="12" y="36" class="tag-t">Short-notice rota changes</text></g>
+                </g>
+                <g class="f" transform="translate(236 452)">
+                  <line x1="0" y1="0" x2="-20" y2="-62" class="leader"/>
+                  <use href="#trig" x="-11" y="-10" width="22" height="20" class="trig"/>
+                  <g transform="translate(-110 -112)"><rect width="196" height="44" class="tag"/><text x="12" y="19" class="tag-no">FINDING 3 · LOW</text><text x="12" y="36" class="tag-t">Unclear escalation path</text></g>
+                </g>
+              </g>
+            </g>
+          </g>
+          <g class="person-layer">
+            <rect width="1000" height="640" class="veil-paper"/>
+            <rect width="1000" height="640" fill="url(#hatch)" class="veil"/>
+            <rect x="230" y="220" width="540" height="200" class="plate"/>
+            <text x="500" y="298" text-anchor="middle" class="plate-h">NOT DRAWN AT THIS SCALE</text>
+            <text x="500" y="336" text-anchor="middle" class="plate-n">Individual submissions are never</text>
+            <text x="500" y="362" text-anchor="middle" class="plate-n">shown to your organisation.</text>
+          </g>
+          <g class="north" transform="translate(28 24)">
+            <use href="#rmark" width="24" height="25" class="rmark-ink"/>
+            <text x="12" y="42" text-anchor="middle" class="lbl-tiny">N</text>
+          </g>
+          <text x="972" y="626" text-anchor="end" class="lbl-tiny illus">ILLUSTRATIVE EXAMPLE</text>
+        </svg>
+      </figure>
+
+      <article class="finding" aria-labelledby="finding-title">
+        <p class="finding-flag">Illustrative example · Finding 1 of 3 this week</p>
+        <h3 id="finding-title">Late-sprint handovers between Product and Engineering</h3>
+        <dl class="finding-meta">
+          <div><dt>Urgency</dt><dd>High</dd></div>
+          <div><dt>Owner</dt><dd>Head of Product</dd></div>
+          <div><dt>Timeline</dt><dd>Next two sprints</dd></div>
+          <div><dt>Signals</dt><dd>9 employee signals contributed</dd></div>
+        </dl>
+        <p class="finding-cause"><b>Root cause.</b> Specs are finalised after sprint planning, so engineers estimate against scope that is still moving.</p>
+        <ol class="finding-plan">
+          <li>Agree a scope freeze two working days before each planning session.</li>
+          <li>Product and Engineering leads review open specs together before the freeze.</li>
+          <li>Log any change made after the freeze, with its reason, in the sprint notes.</li>
+        </ol>
+        <p class="finding-metric"><b>Success metric.</b> Fewer scope changes after planning, tracked sprint by sprint.</p>
+        <p class="finding-note">Findings are recommendations. Your managers review them and decide what to do.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- SHEET 03 · HOW IT WORKS -->
+<section class="sheet" id="how" aria-labelledby="how-title">
+  <div class="wrap">
+    <p class="sheet-ref"><span>Sheet 03</span><span>How it works</span></p>
+    <div class="how-head">
+      <h2 id="how-title">One survey, run every week, that ends in a change.</h2>
+      <p>A surveyor’s traverse is a closed loop: you finish where you started, so every measurement can be checked. RITON’s loop closes the same way, with your people seeing what was done.</p>
+    </div>
+    <div class="traverse">
+      <div class="trav-map" aria-hidden="true">
+        <svg class="map" viewBox="0 0 600 600" id="trav-svg">
+          <g class="graticule" id="trav-grat"></g>
+          <g id="trav-route"></g>
+          <g id="trav-stations"></g>
+          <g class="north" transform="translate(24 22)">
+            <use href="#rmark" width="22" height="23" class="rmark-ink"/>
+            <text x="11" y="38" text-anchor="middle" class="lbl-tiny">N</text>
+          </g>
+          <text x="576" y="584" text-anchor="end" class="lbl-tiny">TRAVERSE · CLOSED WEEKLY</text>
+        </svg>
+      </div>
+      <ol class="stations">
+        <li data-i="0"><span class="st-no">Station 1</span><h3>An employee submits</h3><p>They share what’s on their mind in a short conversation with RITON’s AI, which asks follow-up questions. It takes about 60 seconds, on any device.</p></li>
+        <li data-i="1"><span class="st-no">Station 2</span><h3>Identity is separated</h3><p>Their words and their account are stored in separate database tables, with no direct link between them.</p></li>
+        <li data-i="2"><span class="st-no">Station 3</span><h3>Patterns are analysed</h3><p>Each week, submissions are passed for analysis without user IDs. RITON clusters them across team, seniority, category and manager. A single submission doesn’t become a finding on its own.</p></li>
+        <li data-i="3"><span class="st-no">Station 4</span><h3>Findings are prioritised</h3><p>You get a short list. Each finding has a title, a root cause and an urgency rating, alongside a health score and an executive summary for the week.</p></li>
+        <li data-i="4"><span class="st-no">Station 5</span><h3>Action plans are drafted</h3><p>Every finding comes with a three-step plan: a suggested owner, a timeline and a measurable success metric. They are recommendations, reviewed by your managers.</p></li>
+        <li data-i="5"><span class="st-no">Station 6</span><h3>Actions are routed to owners</h3><p>Each plan goes to the person whose role can carry it out, with a deadline and a success metric attached.</p></li>
+        <li data-i="6"><span class="st-no">Station 7</span><h3>Employees see the change</h3><p>When something is acted on, the outcomes feed updates for everyone. It shows what changed, not who raised it. Then the loop starts again.</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- SHEET 04 · WHO SEES WHAT -->
+<section class="sheet sheet-alt" id="privacy" aria-labelledby="privacy-title">
+  <div class="wrap">
+    <p class="sheet-ref"><span>Sheet 04</span><span>Who sees what</span></p>
+    <div class="legend-head">
+      <h2 id="privacy-title">The legend: what this map shows, and what it leaves out on purpose.</h2>
+      <p>If your employer uses RITON, this part is for you. Read it before you write anything. “Anonymous” here means your identity and your words are kept apart, and never shown together to your employer. It doesn’t mean RITON holds nothing about you, so here is exactly what it holds.</p>
+    </div>
+
+    <div class="legend">
+      <ul class="key" aria-label="Key">
+        <li><span class="sw sw-shown" aria-hidden="true"></span>Shown to your organisation</li>
+        <li><span class="sw sw-held" aria-hidden="true"></span>Stored by RITON, never shown to your organisation beside your words</li>
+        <li><span class="sw sw-sent" aria-hidden="true"></span>Sent for AI analysis, without your identity</li>
+      </ul>
+
+      <ol class="legend-rows">
+        <li>
+          <span class="sw sw-held" aria-hidden="true"></span>
+          <div><h3>Your account <span class="vh">(stored, not shown beside your words)</span></h3>
+          <p>Your work email, so you can sign in. Your team and role level, to help find patterns. Your name is not stored with your submissions.</p></div>
+        </li>
+        <li>
+          <span class="sw sw-held" aria-hidden="true"></span>
+          <div><h3>Each submission <span class="vh">(stored, not shown to your organisation)</span></h3>
+          <p>What you wrote, with your team name, seniority level, a timestamp, a mood rating and a category. It is kept in a separate table from your account, with no direct link between the two, and deleted automatically after 12 months.</p></div>
+        </li>
+        <li>
+          <span class="sw sw-sent" aria-hidden="true"></span>
+          <div><h3>Weekly analysis <span class="vh">(sent without your identity)</span></h3>
+          <p>Your words, category, mood rating and team-level details go to Anthropic in the US for AI analysis, with no user ID, name or email. RITON states nothing is retained after the analysis call. The AI is told not to reproduce your phrasing, or details that could narrow down who wrote it.</p></div>
+        </li>
+        <li>
+          <span class="sw sw-shown" aria-hidden="true"></span>
+          <div><h3>What your organisation sees <span class="vh">(shown)</span></h3>
+          <p>Prioritised findings, a health score, a weekly summary and how many signals contributed to each finding. Findings can mention a team, a seniority level or a category. Managers and HR never see your individual submission.</p></div>
+        </li>
+        <li>
+          <span class="sw sw-shown" aria-hidden="true"></span>
+          <div><h3>What you see <span class="vh">(shown)</span></h3>
+          <p>An outcomes feed of the changes your organisation made in response. It shows what happened, not who raised it.</p></div>
+        </li>
+      </ol>
+
+      <aside class="margin-notes" aria-label="Notes on this legend">
+        <p class="mn-title">Notes</p>
+        <ol>
+          <li>In a small team, details like timing and role can narrow things down. That’s why a single submission never becomes a finding on its own, and the AI is told to generalise anything identifying.</li>
+          <li>Because your words aren’t linked to your account, an individual submission can’t be retrieved or deleted on request.</li>
+          <li>Your employer is contractually prohibited from trying to identify individual employees from RITON’s outputs, or using them as the basis for disciplinary action against specific employees.</li>
+          <li>RITON is not a crisis service. If a submission indicates a serious and immediate risk to life, RITON will use reasonable endeavours to notify your company’s designated HR contact. If you need help now, call Samaritans on 116 123, or 999 in an emergency.</li>
+        </ol>
+      </aside>
+    </div>
+
+    <dl class="buyer-strip">
+      <div><dt>Storage</dt><dd>UK and EU data centres on Supabase. AI analysis by Anthropic in the US, under EU SCCs and the UK Addendum.</dd></div>
+      <div><dt>Encryption</dt><dd>AES-256 at rest, TLS 1.2 or higher in transit.</dd></div>
+      <div><dt>Roles</dt><dd>Your company is the data controller. NexusKCG Ltd is the processor.</dd></div>
+      <div><dt>Contract</dt><dd>A UK GDPR Article 28 Data Processing Agreement, accepted at signup. <a href="https://riton.co.uk/legal#dpa">Read the DPA</a></dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- SHEET 05 · PRICING -->
+<section class="sheet" id="pricing" aria-labelledby="pricing-title">
+  <div class="wrap">
+    <p class="sheet-ref"><span>Sheet 05</span><span>Pricing</span></p>
+    <div class="price-head">
+      <h2 id="pricing-title">Your plan is set by the size of the territory.</h2>
+      <p>Pricing follows your active employee count. Every plan includes unlimited submissions, weekly analysis and action plans.</p>
+      <fieldset class="billing">
+        <legend class="vh">Billing period</legend>
+        <label><input type="radio" name="billing" value="monthly" checked><span>Monthly</span></label>
+        <label><input type="radio" name="billing" value="annual"><span>Annual <em>12 months for the price of 10</em></span></label>
+      </fieldset>
+    </div>
+
+    <div class="scalebar" aria-hidden="true">
+      <div class="sb-seg"><i></i></div><div class="sb-seg"><i></i></div><div class="sb-seg"><i></i></div><div class="sb-seg sb-open"><i></i></div>
+      <span class="sb-tick" style="--x:0">0</span><span class="sb-tick" style="--x:1">50</span><span class="sb-tick" style="--x:2">200</span><span class="sb-tick" style="--x:3">500</span>
+      <span class="sb-unit">employees</span>
+    </div>
+
+    <ul class="tiers" data-billing="monthly">
+      <li class="tier">
+        <h3>Starter <span>0–49 employees</span></h3>
+        <p class="price"><span class="m"><b>£239.40</b> a month for your first 3 months</span><span class="a"><b>£2,394</b> for your first year</span></p>
+        <p class="then"><span class="m">Then £399 a month</span><span class="a">Then £3,990 a year</span></p>
+        <ul class="feat"><li>Unlimited employee submissions</li><li>Weekly AI analysis</li><li>Prioritised action plans</li><li>Manager routing</li><li>Organisational health score</li><li>Employee outcomes feed</li></ul>
+      </li>
+      <li class="tier">
+        <h3>Growth <span>50–199 employees</span></h3>
+        <p class="price"><span class="m"><b>£479.40</b> a month for your first 3 months</span><span class="a"><b>£4,794</b> for your first year</span></p>
+        <p class="then"><span class="m">Then £799 a month</span><span class="a">Then £7,990 a year</span></p>
+        <ul class="feat"><li>Everything in Starter</li><li>Multi-team intelligence</li><li>Cross-team pattern analysis</li><li>Advanced manager routing</li></ul>
+      </li>
+      <li class="tier">
+        <h3>Scale <span>200–499 employees</span></h3>
+        <p class="price"><span class="m"><b>£959.40</b> a month for your first 3 months</span><span class="a"><b>£9,594</b> for your first year</span></p>
+        <p class="then"><span class="m">Then £1,599 a month</span><span class="a">Then £15,990 a year</span></p>
+        <ul class="feat"><li>Everything in Growth</li><li>Organisation-wide synthesis</li><li>Senior leadership dashboard</li><li>Priority support</li></ul>
+      </li>
+      <li class="tier tier-ent">
+        <h3>Enterprise <span>500+ employees</span></h3>
+        <p class="price"><span><b>By agreement</b></span></p>
+        <p class="then"><span>Custom pricing</span></p>
+        <ul class="feat"><li>Everything in Scale</li><li>Bespoke implementation</li><li>Dedicated success manager</li><li>SLA and compliance options</li></ul>
+        <a class="link" href="mailto:hello@riton.co.uk?subject=RITON%20Enterprise">Get in touch</a>
+      </li>
+    </ul>
+
+    <div class="offer">
+      <div class="offer-flag" aria-hidden="true"></div>
+      <div class="offer-body">
+        <h3>The opening offer, and what happens after it</h3>
+        <ul>
+          <li><b>40% off your first commitment only:</b> the first 3 months on a monthly plan, or the first 12 months on an annual plan. Applied once.</li>
+          <li><b>It ends at the January 2027 publicity launch.</b> RITON is onboarding its first cohort of UK companies now.</li>
+          <li><b>After your first commitment,</b> your plan renews at the standard price. Monthly plans have a 3-month minimum, then roll monthly. You can cancel any time before the next renewal date.</li>
+          <li>Opening-offer customers get direct onboarding and setup with the RITON team, and a say in product direction.</li>
+        </ul>
+        <p class="fine">Prices exclude VAT, which is shown before you commit. Annual prices are 10 months at the standard monthly price; the opening offer takes 40% off that. Full terms: <a href="https://riton.co.uk/legal#terms">Terms, clause 5</a>.</p>
+      </div>
+      <div class="offer-cta">
+        <a class="btn btn-ink btn-lg" href="https://app.riton.co.uk/signup">Get started</a>
+        <a class="link" href="https://riton.co.uk/pilot">See the opening offer</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SHEET 06 · QUESTIONS -->
+<section class="sheet sheet-alt" id="questions" aria-labelledby="q-title">
+  <div class="wrap">
+    <p class="sheet-ref"><span>Sheet 06</span><span>Questions</span></p>
+    <h2 id="q-title" class="q-title">Marginal notes</h2>
+    <div class="faq">
+      <div class="faq-col">
+        <h3 class="faq-h">For leaders</h3>
+        <details><summary>How is this different from an engagement survey?</summary><p>A survey asks the questions you chose, a few times a year. RITON is open all the time, lets people raise what they choose, and doesn’t stop at results: each finding arrives with a root cause, a three-step plan, an owner and a timeline.</p></details>
+        <details><summary>How quickly can we start?</summary><p>You create a company account, then have a personal onboarding call to configure your team structure, set up manager accounts and send employee invites. You also get a ready-made internal comms template to introduce RITON to your people.</p></details>
+        <details><summary>How many submissions does it need?</summary><p>Analysis needs at least 3 submissions to run, but meaningful patterns emerge from 10 or more a week.</p></details>
+        <details><summary>Does the AI make decisions about people?</summary><p>No. Findings and action plans are recommendations, reviewed and actioned by your managers. RITON makes no automated decisions with legal or similarly significant effects on individuals.</p></details>
+        <details><summary>Is there a free trial?</summary><p>No. The old paid pilot has been retired. The current offer is 40% off your first commitment, until the January 2027 publicity launch.</p></details>
+        <details><summary>What happens to our data if we cancel?</summary><p>You can export your analysis history for 10 business days after your subscription ends. All company data is then permanently deleted within 30 days.</p></details>
+      </div>
+      <div class="faq-col">
+        <h3 class="faq-h">For employees</h3>
+        <details><summary>Can my manager see what I wrote?</summary><p>No. Managers and HR see findings at the pattern level, never individual submissions. Findings can mention a team or seniority level, which is why a single submission never becomes a finding on its own.</p></details>
+        <details><summary>Do I need to sign anything?</summary><p>No. Employees don’t have a contract with RITON. Your employer is the data controller and must tell you RITON is in use.</p></details>
+        <details><summary>Will anything actually change?</summary><p>Every finding comes with a plan and an owner. When something is acted on, your outcomes feed shows it. It shows what changed, not who raised it.</p></details>
+        <details><summary>Is it completely anonymous?</summary><p>Your identity and your words are stored apart, and your employer only ever sees patterns, never your submission. RITON does hold your work email, team and role level, and in a small team context can narrow things down. <a href="#privacy">The legend</a> sets out exactly what is held.</p></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL ASK -->
+<section class="final" id="start" aria-labelledby="final-title">
+  <svg class="final-contours" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g id="final-contours"></g></svg>
+  <div class="wrap final-in">
+    <p class="eyebrow eyebrow-light">Sheet 07 · Get started</p>
+    <h2 id="final-title">Survey the rest of your organisation.</h2>
+    <p>Create your company account, set up your team structure and invite your people. Your first prioritised findings follow once submissions come in.</p>
+    <div class="cta-row">
+      <a class="btn btn-gold btn-lg" href="https://app.riton.co.uk/signup">Get started</a>
+      <a class="btn btn-line-light btn-lg" href="https://calendly.com/nexus-kcg/30min">Book a call</a>
+    </div>
+    <p class="fine fine-light">Or write to <a href="mailto:hello@riton.co.uk">hello@riton.co.uk</a>. We’ll be in touch within one business day.</p>
+  </div>
+</section>
+</main>
+
+<footer class="colophon">
+  <div class="wrap colo-grid">
+    <div class="colo-brand">
+      <img src="../../brand/logo-linen.png" alt="RITON" width="1722" height="378" loading="lazy">
+      <p>Anonymous intelligence. Real change.</p>
+    </div>
+    <nav class="colo-links" aria-label="Footer">
+      <ul>
+        <li><a href="https://app.riton.co.uk/signup">Create company account</a></li>
+        <li><a href="https://app.riton.co.uk/auth">Sign in</a></li>
+        <li><a href="https://riton.co.uk/pilot">Opening offer</a></li>
+        <li><a href="mailto:hello@riton.co.uk">hello@riton.co.uk</a></li>
+      </ul>
+      <ul>
+        <li><a href="https://riton.co.uk/legal#privacy">Privacy</a></li>
+        <li><a href="https://riton.co.uk/legal#terms">Terms</a></li>
+        <li><a href="https://riton.co.uk/legal#dpa">DPA</a></li>
+        <li><a href="https://riton.co.uk/legal#cookies">Cookies</a></li>
+      </ul>
+    </nav>
+    <p class="colo-imprint">Surveyed and published by NexusKCG Ltd, registered in England and Wales, company no. 17215737. © 2026 NexusKCG Ltd. All rights reserved. Example findings and maps on this page are illustrative.</p>
+  </div>
+</footer>
+</body>
+</html>

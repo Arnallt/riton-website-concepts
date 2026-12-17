@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Canonical, indexable pages only: no redirects (/pilot/, /demo/) and no 404. Set lastmod to the launch date. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://riton.co.uk/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://riton.co.uk/how-it-works/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://riton.co.uk/pricing/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://riton.co.uk/trust/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://riton.co.uk/faq/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://riton.co.uk/contact/</loc><lastmod>2026-12-17</lastmod></url>
+</urlset>

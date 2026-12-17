@@ -1,0 +1,44 @@
+[
+ {
+  "concept": "concept-01",
+  "territory": "Theatre, stagecraft and what happens behind the scenes",
+  "constraint": "The layout must feel more like a publication than a SaaS platform.",
+  "bundle": "A",
+  "skills": "taste-skill (design-taste-frontend), impeccable, brainstorming"
+ },
+ {
+  "concept": "concept-02",
+  "territory": "Scientific field research",
+  "constraint": "The visual identity must work entirely without gradients.",
+  "bundle": "B",
+  "skills": "threejs-webgl, lightweight-3d-effects, animation-performance"
+ },
+ {
+  "concept": "concept-03",
+  "territory": "Cartography and unexplored territories",
+  "constraint": "The navigation must be unusual but immediately understandable.",
+  "bundle": "F",
+  "skills": "ui-ux-pro-max, motion-framer, animation-vocabulary"
+ },
+ {
+  "concept": "concept-04",
+  "territory": "Music notation, sound and signal/noise",
+  "constraint": "The primary visual must be constructed from typography.",
+  "bundle": "D",
+  "skills": "dataviz, web-design-guidelines, skeleton-dither"
+ },
+ {
+  "concept": "concept-05",
+  "territory": "Navigation, radar and signal interpretation",
+  "constraint": "The hero must work without a conventional headline-and-button composition.",
+  "bundle": "C",
+  "skills": "apple-design, emil-design-eng, frontend-design"
+ },
+ {
+  "concept": "concept-06",
+  "territory": "[Creative director's own] A lost-property office: things handed in, tagged without the owner's name, sorted, and returned",
+  "constraint": "The design must rely on composition rather than decoration.",
+  "bundle": "E",
+  "skills": "modern-web-design, claude-creativity, be-ambitious"
+ }
+]

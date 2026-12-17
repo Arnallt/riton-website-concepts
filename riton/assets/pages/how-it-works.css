@@ -1,0 +1,43 @@
+/* Sheet 01 · How it works. Only what site.css has no component for: the per-station "who sees what" rows,
+   the route extensions on the map, the in-page index and owner tags. Tokens only, no new colours. */
+
+/* In-page index under the hero */
+.hiw-jump { display: grid; margin-top: var(--s-5); border-top: var(--line-dot); max-width: 44em; }
+.hiw-jump a { display: flex; align-items: center; min-height: 44px; border-bottom: var(--line-dot); font-weight: 600; text-decoration: none; }
+.hiw-jump a:hover { text-decoration: underline; }
+
+/* Station rows: employee / leaders / RITON */
+.st-dl { margin: 12px 0 4px; border-top: 1px dotted var(--rule); }
+.st-dl div { display: grid; grid-template-columns: 8.5em 1fr; gap: 12px; padding: 6px 0; border-bottom: 1px dotted var(--rule); font-size: 15px; line-height: 1.45; }
+.st-dl dt { font: 600 var(--t-label)/1.6 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--teal-ink); }
+.st-dl dd { margin: 0; color: var(--ink); }
+@media (max-width: 599px) { .st-dl div { grid-template-columns: 1fr; gap: 0; } }
+.stations li { padding-bottom: 20px; }
+.hiw-loop { font-family: var(--serif); font-style: italic; font-size: 18px; color: var(--teal-ink); border-left: 2px solid var(--teal); padding-left: 14px; margin: 20px 0 8px; }
+
+/* Map additions: identity spur, converging submissions, label halo */
+.hiw-spur { fill: none; stroke: var(--ink); stroke-width: 1.4; stroke-dasharray: 3 4; }
+.hiw-box { fill: var(--paper); stroke: var(--ink); stroke-width: 1.2; }
+.hiw-box-h { stroke: none; opacity: .7; }
+.hiw-dot { fill: var(--ink); }
+.map .halo { paint-order: stroke; stroke: var(--paper); stroke-width: 4px; }
+
+/* Example finding: owner per step, outcomes feed entry */
+.hiw-owner { display: block; font: 600 var(--t-label)/1.6 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--teal-ink); }
+.hiw-feed { max-width: 44em; border-top-color: var(--gold); }
+.hiw-feed h3 { margin-bottom: 8px; }
+.hiw-feed .fine { margin-top: 8px; }
+
+.hiw-reasons li { padding-bottom: 12px; }
+
+/* Comparison: RITON's own row */
+.hiw-compare .hiw-us th, .hiw-compare .hiw-us td { border-top: 2px solid var(--ink); }
+.hiw-compare .hiw-us th { color: var(--teal-ink); }
+@media (min-width: 600px) { .hiw-compare tbody th { width: 16%; } }
+
+/* Hero: heading left, lede and CTAs right (stacked below 1000px) */
+.sheet-first .split-even .lede { margin: 0; }
+@media (max-width: 999px) { .sheet-first .split-even { gap: var(--s-5); } }
+
+/* Phones: site.css hides .lbl-tiny below 600px, so drop the identity box it labels (it read as an empty box). */
+@media (max-width: 599px) { .hiw-spur, .hiw-box, .hiw-box-h { display: none; } }

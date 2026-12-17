@@ -1,0 +1,13 @@
+/* Pricing (sheet 02) only. */
+/* The feature comparison stays a grid on phones and scrolls inside its frame: stacked, 14 rows x 4 plans
+   ran to ~60 lines, and the .withheld marker collided with the data-th label. */
+@media (max-width: 599px) {
+  .compare { min-width: 520px; }
+  .compare thead { display: table-header-group; }
+  .compare tr { display: table-row; padding: 0; }
+  .compare tbody th, .compare td { display: table-cell; border-bottom: var(--line-soft); padding: 12px 10px 12px 0; }
+  .compare td[data-th]::before { content: none; }
+  .compare .withheld { padding: 12px 10px 12px 26px; } /* match the other cells; site.css's stacked padding would lift "No" 6px */
+  .compare td.withheld::before { content: ""; top: 16px; } /* restore the hatch marker that the data-th rule above removes */
+}
+.compare tbody th { font-size: 15px; }

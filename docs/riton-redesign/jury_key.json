@@ -1,0 +1,11 @@
+{
+ "shuffle_seed": 2554377255,
+ "map": {
+  "concept-01": "D",
+  "concept-02": "B",
+  "concept-03": "E",
+  "concept-04": "C",
+  "concept-05": "A",
+  "concept-06": "F"
+ }
+}

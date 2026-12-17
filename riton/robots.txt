@@ -1,0 +1,10 @@
+# RITON robots.txt
+# PRE-LAUNCH: the whole site is blocked from crawling, and every page also carries <meta name="robots" content="noindex">.
+# LAUNCH SWITCH (see docs/riton-redesign/DESIGN_SYSTEM.md, launch checklist):
+#   1. change "Disallow: /" below to "Allow: /"
+#   2. uncomment the Sitemap line
+#   3. remove the noindex meta from every page (search for "LAUNCH:")
+User-agent: *
+Disallow: /
+
+# Sitemap: https://riton.co.uk/sitemap.xml

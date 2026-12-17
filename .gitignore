@@ -1,0 +1,7 @@
+# redesign working screenshots stay local (large); prototypes and docs are committed
+docs/riton-redesign/build-shots/
+docs/riton-redesign/jury/shots/
+docs/riton-redesign/research-shots/
+docs/riton-redesign/concepts/*/screenshots/
+docs/riton-redesign/*.txt
+*-list-all-the-skills-you-can-find-have.txt

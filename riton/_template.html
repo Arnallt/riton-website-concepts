@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<!-- RITON page shell. Fill every {{PLACEHOLDER}}; see docs/riton-redesign/DESIGN_SYSTEM.md section 12. Delete this comment. -->
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- LAUNCH: remove this line at launch (see DESIGN_SYSTEM.md, launch checklist) -->
+<meta name="robots" content="noindex">
+<title>{{TITLE}} · RITON</title>
+<meta name="description" content="{{DESCRIPTION}}">
+<link rel="canonical" href="https://riton.co.uk/{{PATH}}">
+<meta name="theme-color" content="#F5F4EF">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RITON">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://riton.co.uk/{{PATH}}">
+<meta property="og:title" content="{{TITLE}} · RITON">
+<meta property="og:description" content="{{DESCRIPTION}}">
+<meta property="og:image" content="https://riton.co.uk/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The RITON logo on a linen survey sheet with teal contour lines">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{TITLE}} · RITON">
+<meta name="twitter:description" content="{{DESCRIPTION}}">
+<meta name="twitter:image" content="https://riton.co.uk/assets/og-image.png">
+<link rel="icon" href="{{ROOT}}assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="{{ROOT}}assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="{{ROOT}}assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Source+Serif+4:ital,wght@1,400;1,500&display=swap">
+<link rel="stylesheet" href="{{ROOT}}assets/site.css">
+<script src="{{ROOT}}assets/site.js" defer></script>
+<!-- {{PAGE_SCRIPTS}}: pages that need no extra script delete this line -->
+</head>
+<body data-sheet="{{SHEET}}">
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- SHARED: map symbols. Copy verbatim. -->
+<svg width="0" height="0" class="defs" aria-hidden="true" focusable="false">
+  <defs>
+    <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#8C8A83" stroke-width="1.4"/></pattern>
+    <symbol id="rmark" viewBox="0 0 362 378"><path d="M0 0H288L360 124L288 250L360 376L216 374L146 250L218 124H74Z"/><path d="M74 124L146 250H2Z"/></symbol>
+    <symbol id="trig" viewBox="0 0 20 18"><path d="M10 1L19 17H1Z" fill="#F5F4EF" stroke="currentColor" stroke-width="2"/><circle cx="10" cy="11.5" r="2.2" fill="currentColor"/></symbol>
+  </defs>
+</svg>
+
+<!-- SHARED: banner + header + mobile index. Copy verbatim. {{ROOT}} is ./ at the site root and ../ one folder deep. -->
+<div class="banner" role="note">
+  <p><span class="flag" aria-hidden="true"></span>Opening offer: 40% off your first commitment until our January 2027 launch. <a href="{{ROOT}}pricing/">See pricing</a></p>
+</div>
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="{{ROOT}}" aria-label="RITON home">
+      <img src="{{ROOT}}assets/logo-steel.png" alt="RITON" width="384" height="84">
+    </a>
+    <nav class="keymap" aria-label="Main">
+      <p class="keymap-title" aria-hidden="true">Index to sheets</p>
+      <ol>
+        <li><a href="{{ROOT}}" data-sheet="home"><span class="km-no">00</span>Home</a></li>
+        <li><a href="{{ROOT}}how-it-works/" data-sheet="how-it-works"><span class="km-no">01</span>How it works</a></li>
+        <li><a href="{{ROOT}}pricing/" data-sheet="pricing"><span class="km-no">02</span>Pricing</a></li>
+        <li><a href="{{ROOT}}trust/" data-sheet="trust"><span class="km-no">03</span>Trust</a></li>
+        <li><a href="{{ROOT}}faq/" data-sheet="faq"><span class="km-no">04</span>Questions</a></li>
+      </ol>
+    </nav>
+    <div class="bar-cta">
+      <a class="signin" href="https://app.riton.co.uk/auth">Sign in</a>
+      <a class="btn btn-ink" href="https://app.riton.co.uk/signup">Get started</a>
+    </div>
+  </div>
+</header>
+<div class="locator">
+  <button class="locator-btn" type="button" aria-haspopup="dialog" aria-controls="index-sheet">
+    <span class="loc-here" aria-hidden="true"></span>
+    <span class="loc-text"><span class="loc-no">You are on sheet {{SHEET_NO}}</span><span class="loc-label">{{SHEET_NAME}}</span></span>
+    <span class="loc-open">Index to sheets</span>
+  </button>
+</div>
+<dialog class="index-sheet" id="index-sheet" aria-labelledby="index-title">
+  <div class="index-in">
+    <div class="index-head">
+      <p class="index-title" id="index-title">Index to sheets</p>
+      <button class="index-close" type="button">Close</button>
+    </div>
+    <ol class="index-grid">
+      <li><a href="{{ROOT}}" data-sheet="home"><span class="km-no">00</span><b>Home</b><span>What RITON is</span></a></li>
+      <li><a href="{{ROOT}}how-it-works/" data-sheet="how-it-works"><span class="km-no">01</span><b>How it works</b><span>The weekly loop</span></a></li>
+      <li><a href="{{ROOT}}pricing/" data-sheet="pricing"><span class="km-no">02</span><b>Pricing</b><span>Plans and opening offer</span></a></li>
+      <li><a href="{{ROOT}}trust/" data-sheet="trust"><span class="km-no">03</span><b>Trust</b><span>Who sees what</span></a></li>
+      <li><a href="{{ROOT}}faq/" data-sheet="faq"><span class="km-no">04</span><b>Questions</b><span>Leaders and employees</span></a></li>
+      <li><a href="{{ROOT}}contact/" data-sheet="contact"><span class="km-no">05</span><b>Contact</b><span>Book a call or write</span></a></li>
+    </ol>
+    <div class="index-foot">
+      <a class="btn btn-ink" href="https://app.riton.co.uk/signup">Get started</a>
+      <a class="btn btn-line" href="https://app.riton.co.uk/auth">Sign in</a>
+      <a class="btn btn-line btn-wide" href="https://calendly.com/nexus-kcg/30min">Book a call</a>
+    </div>
+  </div>
+</dialog>
+<!-- /SHARED header -->
+
+<main id="main">
+
+<!-- {{SHEET_NO}}·A FIRST PANEL: H1 and one-line description must sit in the first 360x800 viewport -->
+<section class="sheet sheet-first" id="top" aria-labelledby="page-title">
+  <div class="wrap">
+    <p class="sheet-ref"><span>Sheet {{SHEET_NO}} · A</span><span>{{SHEET_NAME}}</span></p>
+    <h1 id="page-title">{{H1}}</h1>
+    <p class="lede">{{LEDE}}</p>
+  </div>
+</section>
+
+<!-- {{SHEET_NO}}·B NEXT PANEL. Alternate .sheet and .sheet sheet-alt. -->
+<section class="sheet sheet-alt" id="{{PANEL_ID}}" aria-labelledby="{{PANEL_ID}}-title">
+  <div class="wrap">
+    <p class="sheet-ref"><span>Sheet {{SHEET_NO}} · B</span><span>{{PANEL_NAME}}</span></p>
+    <h2 id="{{PANEL_ID}}-title">{{PANEL_H2}}</h2>
+    {{CONTENT}}
+  </div>
+</section>
+
+</main>
+
+<!-- SHARED: colophon. Copy verbatim. {{ROOT}} is ./ at the site root and ../ one folder deep. -->
+<footer class="colophon on-sea">
+  <div class="wrap colo-grid">
+    <div class="colo-brand">
+      <img src="{{ROOT}}assets/logo-linen.png" alt="RITON" width="384" height="84" loading="lazy">
+      <p>Anonymous intelligence. Real change.</p>
+    </div>
+    <nav class="colo-links" aria-label="Footer">
+      <div><h2>Sheets</h2><ul>
+        <li><a href="{{ROOT}}">Home</a></li>
+        <li><a href="{{ROOT}}how-it-works/">How it works</a></li>
+        <li><a href="{{ROOT}}pricing/">Pricing</a></li>
+        <li><a href="{{ROOT}}trust/">Trust</a></li>
+        <li><a href="{{ROOT}}faq/">Questions</a></li>
+        <li><a href="{{ROOT}}contact/">Contact</a></li>
+      </ul></div>
+      <div><h2>Account</h2><ul>
+        <li><a href="https://app.riton.co.uk/signup">Create company account</a></li>
+        <li><a href="https://app.riton.co.uk/auth">Sign in</a></li>
+        <li><a href="https://calendly.com/nexus-kcg/30min">Book a call</a></li>
+        <li><a href="mailto:hello@riton.co.uk">hello@riton.co.uk</a></li>
+      </ul></div>
+      <div><h2>Legal and more</h2><ul>
+        <li><a href="https://riton.co.uk/legal#privacy">Privacy</a></li>
+        <li><a href="https://riton.co.uk/legal#terms">Terms</a></li>
+        <li><a href="https://riton.co.uk/legal#dpa">DPA</a></li>
+        <li><a href="https://riton.co.uk/legal#cookies">Cookies</a></li>
+        <li><a href="https://riton.co.uk/legal#wellbeing">Wellbeing</a></li>
+        <li><a href="https://riton.co.uk/knowledge">Knowledge</a></li>
+      </ul></div>
+    </nav>
+    <p class="colo-imprint">Drawn and published by NexusKCG Ltd, registered in England and Wales, company no. 17215737. © 2026 NexusKCG Ltd. All rights reserved. Example findings and maps on this site are illustrative.</p>
+  </div>
+</footer>
+<!-- /SHARED colophon -->
+</body>
+</html>

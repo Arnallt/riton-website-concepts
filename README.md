@@ -31,3 +31,6 @@ Thirteen complete home-page concepts for [riton.co.uk](https://riton.co.uk), eac
 Prices, the 40% opening offer, the January 2027 launch, the stats and their sources are copied from riton.co.uk. Example findings, names and quotes are illustrative and labelled as such. Sign-up, sign-in, demo, FAQ and legal links point at the live site and app.
 
 Every page respects `prefers-reduced-motion` and is marked `noindex`.
+
+## The full website (`riton/`)
+`riton/` is a complete multi-page site in the winning "Terra Cognita" (survey map) direction: home, how it works, pricing, trust, FAQ and contact. A blind three-person jury chose it from six concepts that separate agents built independently. To run it and see the launch checklist, read `riton/README.md`. The research, claims register, random seed, concepts, jury, design system and QA reports are in `docs/riton-redesign/`.
