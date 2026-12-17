@@ -1,6 +1,6 @@
-# RITON: nine website directions
+# RITON: thirteen website directions
 
-Nine complete home-page concepts for [riton.co.uk](https://riton.co.uk), each built from the same facts, cast and palette but from a different point of view. Plain HTML, CSS and JavaScript: no build step.
+Thirteen complete home-page concepts for [riton.co.uk](https://riton.co.uk), each built from the same facts, cast and palette but from a different point of view. Plain HTML, CSS and JavaScript: no build step.
 
 **Live preview:** open `index.html` (the hub), or the GitHub Pages link for this repo. On any version, use the switcher at the bottom of the page, or press `[` and `]`, to move between them.
 
@@ -15,10 +15,16 @@ Nine complete home-page concepts for [riton.co.uk](https://riton.co.uk), each bu
 | 7 | `v7-letter` | The Redacted Letter: identifying details blacked out as you scroll | Scroll-triggered |
 | 8 | `v8-terminal` | Signal Terminal: ASCII portraits, live feed, CLI pricing | Live ticker |
 | 9 | `v9-conversation` | The Conversation: the whole page is one chat thread | Scroll-revealed chat |
+| 10 | `v10-paper-riot` | Paper Riot: ransom-note collage, physics desk of notes around the 3D R | Physics (three.js + cannon-es) |
+| 11 | `v11-dot-matrix` | Dot Matrix: dithered particle film, people → noise → R → plan → people | Scroll-driven particles |
+| 12 | `v12-foil` | Foil: live chrome R, holo trading cards, liquid-glass lens | Pointer + live 3D |
+| 13 | `v13-everything` | Everything at Once: Noise → Signal → Plan → Change, every aesthetic in one four-act film | Four-act scroll film |
 
 ## Shared files
 - `shared/switcher.js`: the floating version switcher on every page.
 - `shared/img/geo-1…5.png`, `orbit-1…5.png`: the cast, cut from the two character sheets (`source-geo.jpg`, `source-orbit.jpg`). Replace them with higher-resolution PNGs under the same names to upgrade every version at once.
+- `shared/3d/`: made in Blender 5.3 by `tools/riton_blender.py` (the R extruded from the logo as `r.glb`, Cycles renders of a chrome and a holo R, and the paper diorama). Re-run with `blender -b -P tools/riton_blender.py -- shared/img shared/3d`, then compress the PNG renders to the `.jpg`/`.webp` files the pages use.
+- `shared/morph.js`: the particle sampler and morph used by versions 11 and 13.
 - `shared/img/logo-*.png`, `pattern.png`, `shared/how-it-works.mp4`: brand assets from the live site.
 
 ## Content

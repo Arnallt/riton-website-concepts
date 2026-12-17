@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>RITON: faces off, signal on</title>
+<meta name="description" content="Five people speak. The faces come off. What's left is the signal.">
+<link rel="icon" href="../shared/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Doto:wght@400;900&family=Silkscreen&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
+<style>
+:root{--bg:#081014;--ink:#DDEFEA;--teal:#5CC6D0;--yellow:#F6D46B;--pink:#FF7A8A;--dim:#56707A}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.6 "Space Mono",ui-monospace,monospace;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--yellow);outline-offset:3px}
+/* CRT scanlines + vignette */
+body::before{content:"";position:fixed;inset:0;z-index:40;pointer-events:none;background:repeating-linear-gradient(transparent 0 2px,rgba(0,0,0,.22) 2px 3px),radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.55))}
+.top{position:fixed;inset:0 0 auto;z-index:30;display:flex;justify-content:space-between;align-items:center;padding:14px clamp(16px,3vw,28px);font:400 12px Silkscreen,monospace;letter-spacing:.06em}
+.top img{height:18px;width:auto;filter:brightness(1.9) saturate(.6)}
+.rec{display:flex;align-items:center;gap:8px}
+.rec i{width:9px;height:9px;border-radius:50%;background:var(--pink);animation:blink 1.2s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* the film: sticky canvas, captions scroll past */
+.film{position:relative;height:620vh}
+.stage{position:sticky;top:0;height:100svh;overflow:hidden}
+#dots{position:absolute;inset:0;width:100%;height:100%;display:block}
+.fallback{position:absolute;inset:0;margin:auto;width:min(900px,92%);height:auto;top:50%;transform:translateY(-50%);image-rendering:pixelated;display:none}
+.no3d .fallback{display:block}.no3d #dots{display:none}
+.hud{position:absolute;left:clamp(16px,3vw,28px);bottom:max(84px,10svh);z-index:3;font:400 11px Silkscreen,monospace;letter-spacing:.08em;color:var(--dim);display:grid;gap:4px}
+.hud b{font-weight:400;color:var(--yellow)}
+.meter{width:160px;height:6px;background:repeating-linear-gradient(90deg,var(--dim) 0 4px,transparent 4px 6px);position:relative;opacity:.6}
+.meter span{position:absolute;inset:0 auto 0 0;background:repeating-linear-gradient(90deg,var(--yellow) 0 4px,transparent 4px 6px)}
+.caps{position:absolute;inset:0;pointer-events:none}
+.cap{position:absolute;top:100svh;left:0;right:0;min-height:100svh;display:flex;align-items:flex-start;justify-content:center;padding:12svh 20px 0;text-align:center}
+.cap h1,.cap h2{font:900 clamp(34px,6.6vw,96px)/.92 Doto,monospace;letter-spacing:-.02em;margin:0;text-shadow:0 0 18px rgba(92,198,208,.45)}
+.cap p{font:400 clamp(14px,1.3vw,16px)/1.6 "Space Mono",monospace;max-width:34em;margin:16px auto 0;color:#BFD6D2;background:rgba(8,16,20,.6);padding:4px 8px}
+.cap .k{display:inline-block;font:400 11px Silkscreen,monospace;letter-spacing:.14em;color:var(--yellow);margin-bottom:14px}
+.cap:nth-child(1){top:0}
+.cap:nth-child(2){top:100svh}.cap:nth-child(3){top:200svh}.cap:nth-child(4){top:300svh}.cap:nth-child(5){top:400svh}.cap:nth-child(6){top:500svh}
+.film .caps{position:absolute;inset:0;z-index:2}
+
+/* after the film */
+.sec{position:relative;z-index:2;padding:14vh clamp(16px,5vw,64px);max-width:1240px;margin:0 auto}
+.big{font:900 clamp(32px,5vw,70px)/.95 Doto,monospace;margin:0;letter-spacing:-.02em}
+.lede{max-width:40em;margin-top:18px;color:#BFD6D2}
+.marquee{overflow:hidden;border-block:1px solid #1E3239;background:#050B0E;padding:16px 0;position:relative;z-index:2}
+.marquee div{display:flex;gap:64px;width:max-content;animation:run 38s linear infinite;font:900 clamp(26px,3.6vw,44px)/1 Doto,monospace;color:var(--yellow);text-shadow:0 0 12px rgba(246,212,107,.5)}
+.marquee span{white-space:nowrap}.marquee small{font:400 12px Silkscreen,monospace;color:var(--dim);margin-left:12px;letter-spacing:.06em}
+@keyframes run{to{transform:translateX(-50%)}}
+
+.boards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:44px}
+.board{background:#050B0E;border:1px solid #1E3239;padding:18px 16px;position:relative;background-image:radial-gradient(#13252B 1px,transparent 1.5px);background-size:6px 6px}
+.board.on{border-color:var(--yellow);box-shadow:0 0 0 1px var(--yellow),0 0 30px -8px rgba(246,212,107,.5)}
+.board .n{font:400 11px Silkscreen,monospace;letter-spacing:.1em;color:var(--dim)}
+.board h3{font:900 30px/1 Doto,monospace;margin:6px 0 0;color:var(--teal)}
+.board .p{font:900 clamp(36px,3.6vw,48px)/1 Doto,monospace;margin-top:14px;color:var(--yellow);text-shadow:0 0 12px rgba(246,212,107,.45)}
+.board .p small{font:400 12px "Space Mono",monospace;color:var(--ink)}
+.board s{font-size:12.5px;color:var(--dim)}
+.board ul{list-style:none;margin:12px 0 0;padding:0;font-size:12.5px;display:grid;gap:3px}
+.board li::before{content:"■ ";color:var(--teal)}
+.board .a{margin-top:12px;font:400 10.5px/1.5 Silkscreen,monospace;color:var(--dim);letter-spacing:.04em}
+@media (max-width:1000px){.boards{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.boards{grid-template-columns:1fr}}
+.terms{font-size:12px;color:var(--dim);max-width:900px;margin-top:22px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;height:52px;padding:0 22px;font:400 13px Silkscreen,monospace;letter-spacing:.06em;text-decoration:none;border:2px solid var(--teal);color:var(--teal)}
+.btn:hover{background:var(--teal);color:var(--bg)}
+.btn.y{background:var(--yellow);border-color:var(--yellow);color:var(--bg)}
+.btn.y:hover{background:transparent;color:var(--yellow)}
+footer{position:relative;z-index:2;padding:24px clamp(16px,5vw,64px) 110px;display:flex;flex-wrap:wrap;gap:10px 22px;font:400 11px Silkscreen,monospace;color:var(--dim);letter-spacing:.06em}
+footer nav{display:flex;gap:16px;margin-left:auto}footer a{text-decoration:none}footer a:hover{color:var(--ink)}
+@media (prefers-reduced-motion:reduce){.marquee div,.rec i{animation:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <img src="../shared/img/logo-linen.png" alt="RITON" width="84" height="18">
+  <span class="rec"><i></i>REC · NO NAMES</span>
+</header>
+
+<main>
+  <section class="film" id="film" aria-label="Five people become a signal, then a plan">
+    <div class="stage" id="stage">
+      <canvas id="dots" aria-hidden="true"></canvas>
+      <img class="fallback" src="../shared/img/source-orbit.jpg" alt="Five illustrated employees looking up">
+      <div class="hud" aria-hidden="true"><span>FRAME <b id="frame">00</b>/05</span><div class="meter"><span id="meter"></span></div><span id="label">SOURCE: 5 PEOPLE</span></div>
+    </div>
+    <div class="caps">
+      <div class="cap"><div><span class="k">00 · INPUT</span><h1>Five people.<br>Five faces.</h1><p>Each of them has something they won't say in a meeting. Scroll, and watch what RITON does with it.</p></div></div>
+      <div class="cap"><div><span class="k">01 · FACES OFF</span><h2>The name<br>comes off first.</h2><p>Identity is separated from content at the system level. Nobody can put them back together, not even your company admin.</p></div></div>
+      <div class="cap"><div><span class="k">02 · NOISE</span><h2>Alone, it's<br>just noise.</h2><p>One note from one desk is easy to dismiss. Thousands of them look like static.</p></div></div>
+      <div class="cap"><div><span class="k">03 · SIGNAL</span><h2>Together,<br>a shape.</h2><p>Every week RITON reads across team, seniority, category and manager at once, until the static resolves into a pattern.</p></div></div>
+      <div class="cap"><div><span class="k">04 · PLAN</span><h2>One plan.<br>One owner.</h2><p>Each finding arrives with steps, a timeline and a success metric, routed to the one person who can act on it.</p></div></div>
+      <div class="cap"><div><span class="k">05 · CHANGE</span><h2>Same people.<br>Now heard.</h2><p>When it's fixed, everyone sees it in the outcomes feed. Not who raised it, just that it changed.</p></div></div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-label="Research"><div>
+    <span>60% NEVER SPEAK UP<small>HARVARD BUSINESS REVIEW</small></span><span>6–9 MONTHS' SALARY TO REPLACE ONE PERSON<small>WORKABLE</small></span><span>~18% OF SALARY LOST TO DISENGAGEMENT<small>GALLUP</small></span>
+    <span aria-hidden="true">60% NEVER SPEAK UP<small>HARVARD BUSINESS REVIEW</small></span><span aria-hidden="true">6–9 MONTHS' SALARY TO REPLACE ONE PERSON<small>WORKABLE</small></span><span aria-hidden="true">~18% OF SALARY LOST TO DISENGAGEMENT<small>GALLUP</small></span>
+  </div></div>
+
+  <section class="sec" id="prices">
+    <h2 class="big">40% off the first commitment.</h2>
+    <p class="lede">For a small first cohort of UK companies before the January 2027 launch. Built in the UK. Hosted in the EU. GDPR-native from day one.</p>
+    <div class="boards">
+      <div class="board"><div class="n">0–49 PEOPLE</div><h3>STARTER</h3><div class="p">£239.40<small>/mo</small></div><s>£399/month</s><ul><li>Unlimited submissions</li><li>Weekly AI analysis</li><li>Prioritised action plans</li><li>Manager routing</li><li>Health score + outcomes feed</li></ul><div class="a">ANNUAL £2,394 YR 1 · THEN £3,990/YR</div></div>
+      <div class="board on"><div class="n">50–199 PEOPLE</div><h3>GROWTH</h3><div class="p">£479.40<small>/mo</small></div><s>£799/month</s><ul><li>Everything in Starter</li><li>Multi-team intelligence</li><li>Cross-team pattern analysis</li><li>Advanced manager routing</li></ul><div class="a">ANNUAL £4,794 YR 1 · THEN £7,990/YR</div></div>
+      <div class="board"><div class="n">200–499 PEOPLE</div><h3>SCALE</h3><div class="p">£959.40<small>/mo</small></div><s>£1,599/month</s><ul><li>Everything in Growth</li><li>Organisation-wide synthesis</li><li>Senior leadership dashboard</li><li>Priority support</li></ul><div class="a">ANNUAL £9,594 YR 1 · THEN £15,990/YR</div></div>
+      <div class="board"><div class="n">500+ PEOPLE</div><h3>ENTERPRISE</h3><div class="p">CUSTOM</div><s>&nbsp;</s><ul><li>Everything in Scale</li><li>Bespoke implementation</li><li>Dedicated success manager</li><li>SLA + compliance options</li></ul><div class="a">TALK TO US</div></div>
+    </div>
+    <p class="terms">Monthly prices are for your first 3-month commitment, then rolling monthly. Annual plans: 12 months for the price of 10, including renewals. The 40% opening discount applies only to the first commitment; normal pricing applies after that. Renewal and cancellation terms are confirmed before commitment.</p>
+    <div class="ctas"><a class="btn y" href="https://app.riton.co.uk/signup">Create company account</a><a class="btn" href="https://calendly.com/nexus-kcg/30min" target="_blank" rel="noopener">Book a 20-minute call</a></div>
+  </section>
+</main>
+<footer><span>© 2026 NEXUSKCG LTD.</span><nav aria-label="Footer"><a href="https://app.riton.co.uk/auth">SIGN IN</a><a href="https://riton.co.uk/faq">FAQ</a><a href="https://riton.co.uk/legal#privacy">PRIVACY</a><a href="https://riton.co.uk/legal#terms">TERMS</a></nav></footer>
+
+<script type="module">
+import * as THREE from 'three';
+import { loadImage, sampleImages, sampleR, sampleText, sampleCloud, createMorph, palette } from '../shared/morph.js';
+
+const stage = document.getElementById('stage'), film = document.getElementById('film'), canvas = document.getElementById('dots');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let renderer;
+try { renderer = new THREE.WebGLRenderer({ canvas, antialias: false }); } catch { stage.classList.add('no3d'); throw new Error('no webgl'); }
+renderer.setPixelRatio(Math.min(2, devicePixelRatio));
+renderer.setClearColor(0x081014);
+const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(40, 1, .1, 100);
+camera.position.z = 15;
+
+await document.fonts.load('900 120px Doto');
+const imgs = await Promise.all([1, 2, 3, 4, 5].map((k) => loadImage(`../shared/img/orbit-${k}.png`)));
+const small = innerWidth < 700;
+const riso = palette('#5CC6D0', '#F6D46B', '#FF7A8A', '#DDEFEA', '#2C5A66', '#12262C');
+const mono = palette('#5CC6D0', '#1D4E57', '#DDEFEA');
+const people = sampleImages(imgs, { width: small ? 7.4 : 12, step: small ? 3 : 2, palette: riso });
+const heard = sampleImages(imgs, { width: small ? 7.4 : 12, step: small ? 3 : 2, palette: mono });
+// Faces off: the same people, upper band (where the faces are) blown into the air
+const facesOff = { pos: people.pos.slice(), col: people.col.slice() };
+for (let i = 0; i < facesOff.pos.length; i += 3) {
+  if (facesOff.pos[i + 1] > -0.4) { facesOff.pos[i] += (Math.random() - .5) * 3; facesOff.pos[i + 1] += 2 + Math.random() * 3; facesOff.pos[i + 2] += (Math.random() - .5) * 6; }
+}
+const shapes = [
+  people,
+  facesOff,
+  sampleCloud(4000, { w: small ? 9 : 20, h: 11, d: 8, colors: ['#5CC6D0', '#2C5A66', '#DDEFEA', '#56707A'] }),
+  sampleR({ height: small ? 4.6 : 6.4, step: 3, color: '#5CC6D0' }),
+  sampleText(['OWNER: 1', 'DUE: 30D'], { height: small ? 2.6 : 3.4, step: 3, color: '#F6D46B' }),
+  heard,
+];
+const morph = createMorph(THREE, shapes, { n: small ? 7000 : 14000, size: small ? 3.2 : 3.6, round: false });
+scene.add(morph.points);
+morph.points.position.y = small ? -3.4 : -1.9; // keep clear of the captions at the top
+
+const labels = ['SOURCE: 5 PEOPLE', 'IDENTITY: STRIPPED', 'STATE: NOISE', 'STATE: PATTERN', 'OUTPUT: PLAN', 'RESULT: HEARD'];
+const frame = document.getElementById('frame'), meter = document.getElementById('meter'), label = document.getElementById('label');
+let px = 0, py = 0;
+addEventListener('pointermove', (e) => { px = e.clientX / innerWidth - .5; py = e.clientY / innerHeight - .5; }, { passive: true });
+
+function resize() {
+  const w = stage.clientWidth, h = stage.clientHeight;
+  renderer.setSize(w, h, false); camera.aspect = w / h;
+  camera.position.z = w < h ? 24 : 15; // pull back on phones so the five people fit across
+  camera.updateProjectionMatrix();
+}
+addEventListener('resize', resize); resize();
+
+let visible = true;
+new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(film);
+const clock = new THREE.Clock();
+renderer.setAnimationLoop(() => {
+  if (!visible) return;
+  const r = film.getBoundingClientRect();
+  const p = Math.max(0, Math.min(1, -r.top / (r.height - innerHeight)));
+  // Hold each shape for a while, then move: steps of 1 with a flat plateau
+  const raw = p * (shapes.length - 1), base = Math.floor(raw), f = raw - base;
+  const t = Math.min(shapes.length - 1, base + Math.max(0, Math.min(1, (f - .35) / .55)));
+  const time = reduce ? 0 : clock.getElapsedTime();
+  morph.set(t, time);
+  const idx = Math.round(t);
+  frame.textContent = String(idx).padStart(2, '0'); label.textContent = labels[idx]; meter.style.width = (p * 100).toFixed(1) + '%';
+  if (!reduce) {
+    morph.points.rotation.y += (px * .5 - morph.points.rotation.y) * .05;
+    morph.points.rotation.x += (py * .3 - morph.points.rotation.x) * .05;
+  }
+  renderer.render(scene, camera);
+});
+</script>
+<script src="../shared/switcher.js" defer></script>
+</body>
+</html>

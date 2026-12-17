@@ -10,6 +10,10 @@
     ['v7-letter', 'The Redacted Letter'],
     ['v8-terminal', 'Signal Terminal'],
     ['v9-conversation', 'The Conversation'],
+    ['v10-paper-riot', 'Paper Riot'],
+    ['v11-dot-matrix', 'Dot Matrix'],
+    ['v12-foil', 'Foil'],
+    ['v13-everything', 'Everything at Once'],
   ];
   const parts = location.pathname.split('/').filter(Boolean);
   const i = versions.findIndex(([slug]) => parts.includes(slug));

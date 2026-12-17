@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>RITON: every voice is rare</title>
+<meta name="description" content="Every voice is rare. None of them are named.">
+<link rel="icon" href="../shared/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<style>
+:root{--bg:#0D1417;--ink:#EEF3F2;--dim:#8FA4A8;--teal:#6FC3D4;--foil:linear-gradient(115deg,#ff9fd0,#ffe38a,#9effc8,#8ad8ff,#c7a0ff,#ff9fd0)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+p{margin:0}
+.u{font-family:Unbounded,sans-serif}
+.foiltext{background:var(--foil);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shift 6s linear infinite}
+@keyframes shift{to{background-position:200% 0}}
+
+.top{position:absolute;inset:0 0 auto;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:16px clamp(16px,3vw,32px)}
+.top img{height:20px;width:auto}
+.pill{font:600 12px Unbounded,sans-serif;padding:8px 14px;border-radius:999px;text-decoration:none;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+
+.hero{position:relative;height:100svh;min-height:620px;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#21363C,var(--bg) 65%)}
+#chrome{position:absolute;inset:0;width:100%;height:100%;display:block}
+.fallback{position:absolute;left:50%;top:46%;width:min(420px,70vw);transform:translate(-50%,-50%);display:none}
+.no3d .fallback{display:block}.no3d #chrome{display:none}
+.hero .copy{position:absolute;left:0;right:0;bottom:max(90px,11svh);text-align:center;padding:0 18px;z-index:2;pointer-events:none}
+.hero h1{font:900 clamp(32px,6.2vw,88px)/.95 Unbounded,sans-serif;letter-spacing:-.03em;margin:0}
+.hero p{margin-top:16px;color:var(--dim);font-size:clamp(15px,1.4vw,18px)}
+
+.sec{padding:14vh clamp(16px,5vw,64px);max-width:1260px;margin:0 auto}
+.kick{font:700 12px Unbounded,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--teal)}
+.big{font:900 clamp(30px,4.8vw,66px)/1 Unbounded,sans-serif;letter-spacing:-.03em;margin:12px 0 0}
+.lede{max-width:36em;margin-top:18px;color:var(--dim);font-size:clamp(16px,1.4vw,18px)}
+
+/* holo cards */
+.binder{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;margin-top:52px;perspective:900px}
+.card{--mx:50%;--my:50%;--rx:0deg;--ry:0deg;position:relative;aspect-ratio:63/88;border-radius:14px;padding:10px;background:linear-gradient(160deg,#2B3F45,#131D20);transform:rotateX(var(--rx)) rotateY(var(--ry));transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.8,.2,1);box-shadow:0 20px 40px -20px #000,inset 0 0 0 1px rgba(255,255,255,.14);overflow:hidden;cursor:pointer}
+.card.live{transition:transform .08s linear}
+.card .art{position:relative;height:62%;border-radius:8px;background:linear-gradient(180deg,#CDE6E1,#6FC3D4);overflow:hidden}
+.card .art img{position:absolute;left:50%;bottom:0;height:100%;width:auto;max-width:none;transform:translateX(-50%)}
+.card .nm{margin:9px 2px 0;height:22px;border-radius:6px;background:rgba(255,255,255,.1);font:700 12px/22px Unbounded,sans-serif;padding:0 8px;color:#fff;filter:url(#liquid);white-space:nowrap;overflow:hidden}
+.card dl{margin:8px 2px 0;display:grid;grid-template-columns:auto 1fr;gap:2px 8px;font-size:11px;color:var(--dim)}
+.card dd{margin:0;color:#fff;text-align:right;font-weight:600}
+.card .rare{position:absolute;right:12px;top:14px;font:900 9px Unbounded,sans-serif;letter-spacing:.1em;padding:4px 7px;border-radius:999px;background:var(--foil);color:#111}
+.card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;mix-blend-mode:color-dodge;opacity:.32;z-index:1;
+  background:radial-gradient(circle at var(--mx) var(--my),rgba(255,255,255,.75),transparent 40%),repeating-linear-gradient(115deg,#ff9fd0 0%,#ffe38a 6%,#9effc8 12%,#8ad8ff 18%,#c7a0ff 24%,#ff9fd0 30%);background-size:100% 100%,240% 240%;background-position:0 0,var(--mx) var(--my)}
+/* text stays above the foil; the art underneath gets the shine */
+.card>:not(.art):not(.rare){position:relative;z-index:2}
+.card::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:1;opacity:.25;background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(255,255,255,.12) 3px 4px)}
+@media (max-width:960px){.binder{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:620px){.binder{grid-template-columns:1fr 1fr}.card:last-child{grid-column:1/-1;width:50%;justify-self:center}}
+
+/* liquid glass lens over noise */
+.lensbox{position:relative;margin-top:48px;border-radius:24px;overflow:hidden;min-height:520px;background:#111B1E;cursor:none;touch-action:pan-y;border:1px solid rgba(255,255,255,.08)}
+.layer{position:absolute;inset:0;padding:28px;display:flex;flex-wrap:wrap;gap:10px 18px;align-content:center;justify-content:center;font:600 clamp(14px,1.5vw,19px)/1.3 Inter,sans-serif}
+.noise span{color:#4A5D62}
+.signal{clip-path:circle(var(--lr,110px) at var(--lx,50%) var(--ly,50%));background:#0A1214;filter:url(#refract)}
+.signal span{color:#33454A}
+.signal span.hit{color:#fff;background:var(--foil);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:800}
+.glass{position:absolute;left:var(--lx,50%);top:var(--ly,50%);width:calc(var(--lr,110px)*2);height:calc(var(--lr,110px)*2);margin:calc(var(--lr,110px)*-1) 0 0 calc(var(--lr,110px)*-1);border-radius:50%;pointer-events:none;
+  box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55),inset 8px 10px 24px rgba(255,255,255,.22),inset -10px -14px 30px rgba(0,0,0,.45),0 20px 40px rgba(0,0,0,.4)}
+.glass::after{content:"";position:absolute;left:18%;top:10%;width:38%;height:22%;border-radius:50%;background:linear-gradient(rgba(255,255,255,.55),transparent);transform:rotate(-24deg)}
+.lensnote{position:absolute;left:20px;bottom:16px;font:700 11px Unbounded,sans-serif;letter-spacing:.1em;color:var(--dim);z-index:2}
+
+/* the plan: ultra rare */
+.ultra{display:grid;grid-template-columns:minmax(260px,380px) 1fr;gap:56px;align-items:center;margin-top:48px}
+.ultra .card{aspect-ratio:63/88;padding:18px}
+.ultra .card::after{opacity:.16}
+.ultra .card h3{font:900 22px/1.1 Unbounded,sans-serif;margin:6px 0 12px}
+.ultra .card dl{font-size:13px;gap:8px 10px}
+.ultra .card dd{text-align:left;font-weight:500}
+.ultra .card .hex{width:64px;margin-top:10px}
+@media (max-width:820px){.ultra{grid-template-columns:1fr}.ultra .card{max-width:340px;width:100%;justify-self:center}}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px}
+.stat{padding:18px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}
+.stat b{display:block;font:900 clamp(26px,3vw,38px)/1 Unbounded,sans-serif}
+.stat span{display:block;font-size:13.5px;margin-top:8px}
+.stat small{display:block;font-size:11.5px;color:var(--dim);margin-top:4px}
+@media (max-width:620px){.stats{grid-template-columns:1fr}}
+
+/* pricing packs */
+.packs{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:48px}
+.pack{position:relative;padding:34px 20px 22px;border-radius:12px 12px 20px 20px;background:linear-gradient(160deg,#25383D,#111A1D);overflow:hidden;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.pack::before{content:"";position:absolute;inset:0 0 auto;height:16px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.25) 0 6px,transparent 6px 10px)}
+.pack::after{content:"";position:absolute;inset:-40%;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.22) 48%,rgba(255,227,138,.25) 52%,transparent 60%);transform:translateX(-60%);transition:transform .9s;pointer-events:none}
+.pack:hover::after{transform:translateX(60%)}
+.pack.hl{background:linear-gradient(160deg,#3B5B62,#16262A);box-shadow:inset 0 0 0 2px transparent,0 0 0 2px #ffe38a}
+.pack .n{font:700 11px Unbounded,sans-serif;letter-spacing:.1em;color:var(--dim)}
+.pack h3{font:900 24px Unbounded,sans-serif;margin:6px 0 0}
+.pack .p{font:900 34px/1 Unbounded,sans-serif;margin-top:14px}
+.pack .p small{font:500 13px Inter,sans-serif;color:var(--dim)}
+.pack s{font-size:13px;color:var(--dim)}
+.pack ul{list-style:none;padding:0;margin:12px 0 0;font-size:13.5px;display:grid;gap:4px}
+.pack li::before{content:"✦ ";color:var(--teal)}
+.pack .a{font-size:11.5px;color:var(--dim);margin-top:12px}
+@media (max-width:980px){.packs{grid-template-columns:1fr 1fr}}
+@media (max-width:540px){.packs{grid-template-columns:1fr}}
+.terms{font-size:12.5px;color:var(--dim);max-width:880px;margin-top:24px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;height:54px;padding:0 24px;border-radius:999px;font:700 14px Unbounded,sans-serif;text-decoration:none;border:1px solid rgba(255,255,255,.25);transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:scale(.97)}
+.btn.f{background:var(--foil);background-size:200% 100%;color:#111;border:0;animation:shift 6s linear infinite}
+footer{padding:24px clamp(16px,5vw,64px) 110px;display:flex;flex-wrap:wrap;gap:10px 22px;font-size:13px;color:var(--dim)}
+footer nav{display:flex;gap:16px;margin-left:auto}footer a{text-decoration:none}footer a:hover{color:var(--ink)}
+@media (prefers-reduced-motion:reduce){.foiltext,.btn.f{animation:none}.card,.card.live{transition:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="liquid"><feTurbulence type="fractalNoise" baseFrequency=".02 .09" numOctaves="2" seed="3"><animate attributeName="baseFrequency" dur="7s" values=".02 .09;.03 .13;.02 .09" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" scale="14"/><feGaussianBlur stdDeviation="2.2"/></filter>
+  <filter id="refract"><feTurbulence type="fractalNoise" baseFrequency=".006" numOctaves="1" seed="7"/><feDisplacementMap in="SourceGraphic" scale="12"/></filter>
+</svg>
+
+<header class="top">
+  <img src="../shared/img/logo-linen.png" alt="RITON" width="92" height="20">
+  <a class="pill" href="#packs">40% off · first commitment</a>
+</header>
+
+<main>
+  <section class="hero" id="hero">
+    <canvas id="chrome" aria-hidden="true"></canvas>
+    <img class="fallback" src="../shared/3d/r-holo.webp" alt="">
+    <div class="copy">
+      <h1>Every voice is rare.<br><span class="foiltext">None are named.</span></h1>
+      <p>Anonymous feedback in. One clear, owned plan out.</p>
+    </div>
+  </section>
+
+  <section class="sec">
+    <p class="kick">The collection</p>
+    <h2 class="big">Your company is full of rare cards.</h2>
+    <p class="lede">Each one holds something they'd never say in a meeting. Tilt them. You'll find everything except a name, because RITON separates identity from content at the system level.</p>
+    <div class="binder" id="binder">
+      <div class="card"><span class="rare">RARE</span><div class="art"><img src="../shared/img/geo-1.png" alt="Illustrated employee in a white lab coat"></div><div class="nm" aria-label="Name withheld">Name withheld by design</div><dl><dt>Said it</dt><dd>Yes</dd><dt>Named</dt><dd>Never</dd><dt>Time</dt><dd>60 sec</dd></dl></div>
+      <div class="card"><span class="rare">RARE</span><div class="art"><img src="../shared/img/geo-2.png" alt="Illustrated employee in a teal blazer"></div><div class="nm" aria-label="Name withheld">Name withheld by design</div><dl><dt>Said it</dt><dd>Yes</dd><dt>Named</dt><dd>Never</dd><dt>Time</dt><dd>60 sec</dd></dl></div>
+      <div class="card"><span class="rare">ULTRA</span><div class="art"><img src="../shared/img/geo-3.png" alt="Illustrated senior employee with glasses and a beard"></div><div class="nm" aria-label="Name withheld">Name withheld by design</div><dl><dt>Said it</dt><dd>Yes</dd><dt>Named</dt><dd>Never</dd><dt>Time</dt><dd>60 sec</dd></dl></div>
+      <div class="card"><span class="rare">RARE</span><div class="art"><img src="../shared/img/geo-4.png" alt="Illustrated employee in a navy jumper"></div><div class="nm" aria-label="Name withheld">Name withheld by design</div><dl><dt>Said it</dt><dd>Yes</dd><dt>Named</dt><dd>Never</dd><dt>Time</dt><dd>60 sec</dd></dl></div>
+      <div class="card"><span class="rare">RARE</span><div class="art"><img src="../shared/img/geo-5.png" alt="Illustrated employee with curly hair"></div><div class="nm" aria-label="Name withheld">Name withheld by design</div><dl><dt>Said it</dt><dd>Yes</dd><dt>Named</dt><dd>Never</dd><dt>Time</dt><dd>60 sec</dd></dl></div>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:2vh">
+    <p class="kick">The lens</p>
+    <h2 class="big">From here it's noise. <span class="foiltext">Look closer.</span></h2>
+    <p class="lede">Every week RITON reads across team, seniority, category and manager at once. Move the lens across the wall and the pattern lights up.</p>
+    <div class="lensbox" id="lensbox" aria-label="A wall of anonymous comments. Under the lens, the ones that share a root cause are highlighted: promises are made before scope is agreed.">
+      <div class="layer noise" id="noise" aria-hidden="true"></div>
+      <div class="layer signal" id="signal" aria-hidden="true"></div>
+      <div class="glass" aria-hidden="true"></div>
+      <span class="lensnote">PATTERN: PROMISES BEFORE SCOPE · 3 TEAMS · 2 LEVELS</span>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:2vh">
+    <p class="kick">The pull</p>
+    <h2 class="big">Every pattern becomes one plan, with one owner.</h2>
+    <div class="ultra">
+      <div class="card" id="plancard"><span class="rare">PLAN</span>
+        <p class="kick" style="font-size:10px">Finding · example</p>
+        <h3>Lock scope before you promise.</h3>
+        <dl><dt>Owner</dt><dd>Head of Engineering</dd><dt>Steps</dt><dd>Scope lock · one intake channel · product sign-off</dd><dt>Timeline</dt><dd>30 days</dd><dt>Metric</dt><dd>Mid-sprint changes halve</dd><dt>Seen by</dt><dd>Everyone, in the outcomes feed</dd></dl>
+        <img class="hex" src="../shared/3d/r-chrome.webp" alt="" width="64" height="64">
+      </div>
+      <div>
+        <p class="lede" style="margin-top:0">It goes to the person who can act, not a general inbox. When it's done, the whole company sees it changed. Not who raised it, just that it happened.</p>
+        <div class="stats">
+          <div class="stat"><b class="foiltext">60%</b><span>of employees have never spoken up</span><small>Harvard Business Review</small></div>
+          <div class="stat"><b>6–9 mo</b><span>of salary to replace one person</span><small>Workable</small></div>
+          <div class="stat"><b>~18%</b><span>of salary lost to disengagement</span><small>Gallup research</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="packs" style="padding-top:4vh">
+    <p class="kick">Booster packs</p>
+    <h2 class="big">First edition: <span class="foiltext">40% off.</span></h2>
+    <p class="lede">For a small first cohort of UK companies before the January 2027 launch. Built in the UK. Hosted in the EU. GDPR-native from day one.</p>
+    <div class="packs">
+      <div class="pack"><div class="n">0–49 PEOPLE</div><h3>Starter</h3><div class="p">£239.40<small>/mo</small></div><s>£399/month</s><ul><li>Unlimited submissions</li><li>Weekly AI analysis</li><li>Prioritised action plans</li><li>Manager routing</li><li>Health score + outcomes feed</li></ul><div class="a">Annual: £2,394 first year, then £3,990/yr</div></div>
+      <div class="pack hl"><div class="n">50–199 PEOPLE</div><h3>Growth</h3><div class="p">£479.40<small>/mo</small></div><s>£799/month</s><ul><li>Everything in Starter</li><li>Multi-team intelligence</li><li>Cross-team pattern analysis</li><li>Advanced manager routing</li></ul><div class="a">Annual: £4,794 first year, then £7,990/yr</div></div>
+      <div class="pack"><div class="n">200–499 PEOPLE</div><h3>Scale</h3><div class="p">£959.40<small>/mo</small></div><s>£1,599/month</s><ul><li>Everything in Growth</li><li>Organisation-wide synthesis</li><li>Senior leadership dashboard</li><li>Priority support</li></ul><div class="a">Annual: £9,594 first year, then £15,990/yr</div></div>
+      <div class="pack"><div class="n">500+ PEOPLE</div><h3>Enterprise</h3><div class="p">Custom</div><s>&nbsp;</s><ul><li>Everything in Scale</li><li>Bespoke implementation</li><li>Dedicated success manager</li><li>SLA + compliance options</li></ul><div class="a">Talk to us</div></div>
+    </div>
+    <p class="terms">Monthly prices are for your first 3-month commitment, then rolling monthly. Annual plans: 12 months for the price of 10, including renewals. The 40% opening discount applies only to the first commitment; normal pricing applies after that. Renewal and cancellation terms are confirmed before commitment.</p>
+    <div class="ctas"><a class="btn f" href="https://app.riton.co.uk/signup">Create company account</a><a class="btn" href="https://calendly.com/nexus-kcg/30min" target="_blank" rel="noopener">Book a 20-minute call</a></div>
+  </section>
+</main>
+<footer><span>© 2026 NexusKCG Ltd.</span><nav aria-label="Footer"><a href="https://app.riton.co.uk/auth">Sign in</a><a href="https://riton.co.uk/faq">FAQ</a><a href="https://riton.co.uk/legal#privacy">Privacy</a><a href="https://riton.co.uk/legal#terms">Terms</a></nav></footer>
+
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Holo tilt: pointer position drives the foil and the rotation
+function tilt(card) {
+  const move = (e) => {
+    const r = card.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+    card.classList.add('live');
+    card.style.setProperty('--mx', x * 100 + '%'); card.style.setProperty('--my', y * 100 + '%');
+    if (!reduce) { card.style.setProperty('--ry', (x - .5) * 22 + 'deg'); card.style.setProperty('--rx', (.5 - y) * 22 + 'deg'); }
+  };
+  card.addEventListener('pointermove', move);
+  card.addEventListener('pointerleave', () => { card.classList.remove('live'); ['--rx', '--ry'].forEach((p) => card.style.setProperty(p, '0deg')); });
+}
+document.querySelectorAll('.card').forEach(tilt);
+// On touch screens, the phone's scroll position moves the foil instead
+if (matchMedia('(hover: none)').matches) addEventListener('scroll', () => {
+  document.querySelectorAll('.card').forEach((c) => { const y = c.getBoundingClientRect().top / innerHeight; c.style.setProperty('--mx', 30 + y * 40 + '%'); c.style.setProperty('--my', y * 100 + '%'); });
+}, { passive: true });
+
+// Lens wall: noise everywhere, the pattern only under the glass
+const comments = ['Meetings eat the day', 'Scope changes every Thursday', 'Lunch options are fine', 'Too many tools', 'We sell features we haven\'t built', 'Parking is a nightmare', 'My 1:1 got cancelled again', 'Targets change with no reason', 'Wi-Fi drops on floor 3', 'Promotion is always "next cycle"', 'Carry-over every sprint', 'Onboarding was rushed', 'Nobody knows who owns pricing', 'Handover is broken', 'Coffee machine again', 'Promised dates we never agreed', 'Leadership feels far away', 'Good ideas get buried', 'Deadlines set before the brief', 'Hybrid days are unclear', 'Too many last-minute changes', 'Feedback goes nowhere', 'Client asks, we say yes, then plan', 'Desk booking is confusing'];
+const hits = new Set([1, 4, 7, 10, 15, 18, 20, 22]);
+const fill = (id, lit) => { document.getElementById(id).innerHTML = Array.from({ length: 3 }, () => comments.map((c, i) => `<span class="${lit && hits.has(i) ? 'hit' : ''}">${c}</span>`).join('')).join(''); };
+fill('noise', false); fill('signal', true);
+const box = document.getElementById('lensbox');
+const setLens = (x, y) => { box.style.setProperty('--lx', x + 'px'); box.style.setProperty('--ly', y + 'px'); };
+box.addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse') return; const r = box.getBoundingClientRect(); setLens(e.clientX - r.left, e.clientY - r.top); wander = false; });
+box.addEventListener('pointerleave', () => { wander = true; });
+let wander = true;
+if (innerWidth < 620) box.style.setProperty('--lr', '84px');
+(function loop(t) {
+  if (wander && !reduce) { const r = box.getBoundingClientRect(); setLens(r.width * (.5 + .34 * Math.sin(t / 2100)), r.height * (.5 + .3 * Math.sin(t / 1300))); }
+  requestAnimationFrame(loop);
+})(0);
+</script>
+
+<script type="module">
+// The R, extruded in Blender, rendered live in chrome with thin-film iridescence
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+const hero = document.getElementById('hero'), canvas = document.getElementById('chrome');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let renderer;
+try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); } catch { hero.classList.add('no3d'); throw new Error('no webgl'); }
+renderer.setPixelRatio(Math.min(2, devicePixelRatio));
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+const scene = new THREE.Scene();
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), .04).texture;
+const camera = new THREE.PerspectiveCamera(35, 1, .1, 50);
+camera.position.set(0, 0, 4.2);
+const mat = new THREE.MeshPhysicalMaterial({ color: 0xdfe8ea, metalness: 1, roughness: .12, iridescence: 1, iridescenceIOR: 1.6, iridescenceThicknessRange: [180, 620], clearcoat: 1 });
+const group = new THREE.Group(); scene.add(group);
+new GLTFLoader().load('../shared/3d/r.glb', (g) => {
+  g.scene.traverse((o) => { if (o.isMesh) o.material = mat; });
+  g.scene.rotation.x = Math.PI / 2; // Blender's flat R lies on the floor in glTF; stand it up
+  group.add(g.scene);
+}, undefined, () => hero.classList.add('no3d'));
+let px = 0, py = 0;
+addEventListener('pointermove', (e) => { px = e.clientX / innerWidth - .5; py = e.clientY / innerHeight - .5; }, { passive: true });
+function resize() {
+  const w = hero.clientWidth, h = hero.clientHeight;
+  renderer.setSize(w, h, false); camera.aspect = w / h;
+  group.position.y = w < h ? .5 : .55; group.scale.setScalar(w < h ? 1.15 : 1.3);
+  camera.updateProjectionMatrix();
+}
+addEventListener('resize', resize); resize();
+let visible = true;
+new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(hero);
+const clock = new THREE.Clock();
+renderer.setAnimationLoop(() => {
+  if (!visible) return;
+  const t = reduce ? 0 : clock.getElapsedTime();
+  group.rotation.y = Math.sin(t * .5) * .6 + px * .8;
+  group.rotation.x = -py * .4 + Math.sin(t * .7) * .08;
+  renderer.render(scene, camera);
+});
+</script>
+<script src="../shared/switcher.js" defer></script>
+</body>
+</html>
