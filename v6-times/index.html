@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>The RITON Times</title>
+<meta name="description" content="Employees know what's broken. RITON tells leaders how to fix it.">
+<link rel="icon" href="../shared/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Playfair+Display:wght@700;800;900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F3EEE2;--ink:#1A1916;--muted:#5C584F;--rule:#1A1916;--teal:#2C7A8C;--head:"Playfair Display",Georgia,serif;--body:"Source Serif 4",Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#D9D3C4;color:var(--ink);font:400 16.5px/1.5 var(--body);-webkit-font-smoothing:antialiased;padding:clamp(0px,2vw,28px) 0 90px}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+p{margin:0}
+.sheet{width:min(1240px,100%);margin:0 auto;background:var(--paper);padding:clamp(16px,3vw,40px);box-shadow:0 10px 40px rgba(40,32,20,.25);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .25 0 0 0 0 .15 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.sc{font-variant:small-caps;letter-spacing:.06em}
+.label{font:700 12px/1.2 var(--body);letter-spacing:.16em;text-transform:uppercase}
+
+/* masthead */
+.ears{display:grid;grid-template-columns:minmax(140px,1fr) auto minmax(140px,1fr);gap:20px;align-items:center}
+.ear{border:1px solid var(--rule);padding:8px 10px;font-size:13px;line-height:1.35;max-width:220px}
+.ear b{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.ear.r{justify-self:end;text-align:right}
+.mast{font-family:"UnifrakturMaguntia",serif;white-space:nowrap;font-size:clamp(38px,7.2vw,92px);line-height:1;text-align:center;margin:0;font-weight:400}
+.motto{text-align:center;font-style:italic;color:var(--muted);margin-top:4px}
+@media (max-width:760px){.ears{grid-template-columns:1fr}.ear{display:none}}
+.dateline{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 18px;border-top:3px double var(--rule);border-bottom:1px solid var(--rule);padding:6px 0;margin-top:14px;font-size:13.5px}
+.sections{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 22px;border-bottom:3px double var(--rule);padding:7px 0;font-size:14px}
+.sections a{text-decoration:none}.sections a:hover{text-decoration:underline}
+
+/* front page grid */
+.front{display:grid;grid-template-columns:2.15fr 1fr;gap:0;margin-top:20px}
+.lead{padding-right:26px;border-right:1px solid var(--rule)}
+.side{padding-left:24px}
+.kicker{color:var(--teal)}
+.hl{font-family:var(--head);font-weight:900;font-size:clamp(36px,5.8vw,74px);line-height:.98;letter-spacing:-.015em;margin:8px 0 0;text-transform:uppercase;text-wrap:balance}
+.deck{font-family:var(--head);font-weight:700;font-size:clamp(19px,2vw,24px);line-height:1.2;margin-top:14px;font-style:italic;font-weight:400}
+.byline{margin-top:12px;font-size:13.5px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:5px 0;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.photo{margin:16px 0 0}
+.halftone{position:relative;background:#E9E3D5;display:flex;justify-content:center;align-items:flex-end;overflow:hidden;padding-top:18px;border:1px solid #BDB5A2}
+.halftone img{width:20%;filter:grayscale(1) contrast(1.25) brightness(1.04);mix-blend-mode:multiply;margin-inline:-.6%}
+.halftone::after{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgba(26,25,22,.32) 1px,transparent 1.6px) 0 0/4px 4px;mix-blend-mode:screen;opacity:.55;pointer-events:none}
+.photo figcaption{font-size:13px;color:var(--muted);margin-top:6px;font-style:italic}
+.cols{column-count:2;column-gap:26px;column-rule:1px solid #BDB5A2;margin-top:16px;text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+.cols p{margin-bottom:.8em;text-indent:1.2em}
+.cols p:first-child{text-indent:0}
+.cols p:first-child::first-letter{float:left;font-family:var(--head);font-weight:900;font-size:4.1em;line-height:.82;padding:.05em .08em 0 0}
+.cols h3{font-family:var(--head);font-size:19px;margin:.4em 0 .4em;break-after:avoid;text-indent:0}
+.pull{column-span:all;margin:6px 0 18px;padding:12px 0;border-top:2px solid var(--rule);border-bottom:2px solid var(--rule);font-family:var(--head);font-size:clamp(22px,2.6vw,30px);line-height:1.2;text-align:center;font-style:italic}
+@media (max-width:900px){.front{grid-template-columns:1fr}.lead{padding-right:0;border-right:0}.side{padding-left:0;margin-top:26px;border-top:3px double var(--rule);padding-top:16px}}
+@media (max-width:620px){.cols{column-count:1}}
+
+.box{border:1px solid var(--rule);padding:14px;margin-bottom:18px}
+.box h2{font-family:var(--head);font-weight:800;font-size:22px;margin:4px 0 10px;line-height:1.1}
+.num{display:block;font-family:var(--head);font-weight:900;font-size:36px;line-height:1;margin-top:10px}
+.numl{font-size:14.5px;display:block;border-bottom:1px dotted #9C9483;padding-bottom:10px}
+.src{font-size:12px;color:var(--muted);margin-top:8px;font-style:italic}
+.index{list-style:none;padding:0;margin:0;font-size:15px}
+.index li{display:flex;justify-content:space-between;border-bottom:1px dotted #9C9483;padding:5px 0}
+.weather{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center}
+.weather .big{font-family:var(--head);font-weight:900;font-size:52px;line-height:1}
+.weather p{font-size:14.5px}
+
+/* second band */
+.band{display:grid;grid-template-columns:1.2fr 1fr 1fr;border-top:3px double var(--rule);margin-top:26px;padding-top:16px}
+.band>div{padding:0 22px}
+.band>div:first-child{padding-left:0}
+.band>div+div{border-left:1px solid var(--rule)}
+.band h2{font-family:var(--head);font-weight:800;font-size:26px;line-height:1.08;margin:6px 0 10px}
+.band p{font-size:15.5px;margin-bottom:.7em}
+.steps{counter-reset:s;margin:0;padding:0;list-style:none}
+.steps li{counter-increment:s;padding:8px 0 8px 36px;position:relative;border-bottom:1px dotted #9C9483;font-size:15.5px}
+.steps li::before{content:counter(s,upper-roman) ".";position:absolute;left:0;font-family:var(--head);font-weight:800}
+.obit{border-bottom:1px solid #BDB5A2;padding:10px 0}
+.obit a{font-family:var(--head);font-weight:700;font-size:18px;line-height:1.15;text-decoration:none;display:block}
+.obit a:hover{text-decoration:underline}
+.obit small{color:var(--muted);font-style:italic}
+.cross{font-size:20px;line-height:1;display:block;text-align:center;margin-bottom:4px}
+.letter{border-bottom:1px solid #BDB5A2;padding:10px 0;font-size:15px}
+.letter .w{display:block;margin-top:4px;font-style:italic;color:var(--muted);font-size:13.5px}
+.portrait{float:right;width:84px;margin:0 0 6px 10px;filter:grayscale(1) contrast(1.2);mix-blend-mode:multiply}
+@media (max-width:900px){.band{grid-template-columns:1fr}.band>div{padding:16px 0!important;border-left:0!important}.band>div+div{border-top:1px solid var(--rule)}}
+
+/* classifieds */
+.classifieds{border-top:3px double var(--rule);margin-top:26px;padding-top:12px}
+.classifieds .top{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px}
+.classifieds .top h2{font-family:var(--head);font-weight:900;font-size:clamp(28px,3.6vw,44px);margin:0;text-transform:uppercase;letter-spacing:.02em}
+.ads{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:12px}
+.ad{border:1.5px solid var(--rule);padding:12px 12px 14px;font-size:14.5px;line-height:1.4;display:flex;flex-direction:column}
+.ad h3{font-family:var(--head);font-weight:900;font-size:24px;margin:0;text-transform:uppercase;text-align:center;border-bottom:1px solid var(--rule);padding-bottom:6px}
+.ad .for{text-align:center;font-style:italic;font-size:13.5px;margin:6px 0}
+.ad .price{text-align:center;font-family:var(--head);font-weight:900;font-size:30px;line-height:1.05;margin:4px 0}
+.ad .price s{font-size:15px;font-weight:700;color:var(--muted)}
+.ad p{margin:6px 0}
+.ad .apply{margin-top:auto;text-align:center;border-top:1px dashed var(--rule);padding-top:8px;font-weight:600}
+.ad.dark{background:var(--ink);color:var(--paper)}
+.ad.dark h3,.ad.dark .apply{border-color:var(--paper)}
+.ad.dark .price s{color:#B5AE9E}
+@media (max-width:1000px){.ads{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.ads{grid-template-columns:1fr}}
+.notice{margin-top:16px;border:1px solid var(--rule);padding:12px 14px;font-size:14px;text-align:justify}
+.notice b{letter-spacing:.12em;text-transform:uppercase;font-size:12px;margin-right:6px}
+
+.press{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:24px}
+.btn{display:inline-flex;align-items:center;height:48px;padding:0 22px;border:2px solid var(--ink);font:700 13px var(--body);letter-spacing:.16em;text-transform:uppercase;text-decoration:none}
+.btn.fill{background:var(--ink);color:var(--paper)}
+.btn:hover{background:var(--teal);border-color:var(--teal);color:#fff}
+
+.colophon{margin-top:24px;border-top:3px double var(--rule);padding-top:10px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 18px;font-size:13px;color:var(--muted)}
+.colophon a{text-decoration:none}.colophon a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<div class="sheet">
+  <header>
+    <div class="ears">
+      <div class="ear"><b>Organisational forecast</b>Health score 64. Clouds gathering over Engineering; clearing by the first quarter.</div>
+      <h1 class="mast" aria-label="The RITON Times">The RITON Times</h1>
+      <div class="ear r"><b>Launch edition</b>Full launch January 2027. First cohort now admitted.</div>
+    </div>
+    <p class="motto">"Anonymous intelligence. Real change."</p>
+    <div class="dateline sc"><span>Vol. I · No. 51</span><span id="today">London</span><span>Price: 40% off your first commitment</span></div>
+    <nav class="sections sc" aria-label="Sections"><a href="#lead">Front page</a><a href="#numbers">By the numbers</a><a href="#report">Special report</a><a href="#obituaries">Obituaries</a><a href="#letters">Letters</a><a href="#classifieds">Classifieds</a></nav>
+  </header>
+
+  <main>
+    <div class="front">
+      <article class="lead" id="lead">
+        <div class="label kicker">World of work · Exclusive</div>
+        <h2 class="hl">Employees know what's broken. Leaders finally told how to fix it.</h2>
+        <p class="deck">A UK start-up says it can read what a whole company knows without naming a single person, and send the fix to the one manager who can make it.</p>
+        <div class="byline sc"><span>By our Workplace Correspondent</span><span>Built in the UK · Hosted in the EU</span></div>
+        <figure class="photo">
+          <div class="halftone"><img src="../shared/img/geo-1.png" alt=""><img src="../shared/img/geo-2.png" alt=""><img src="../shared/img/geo-3.png" alt=""><img src="../shared/img/geo-4.png" alt=""><img src="../shared/img/geo-5.png" alt=""></div>
+          <figcaption>Five employees, none of whom can be identified. Each told RITON something they had never told their manager.</figcaption>
+        </figure>
+        <div class="cols">
+          <p>Performance and retention problems build quietly inside teams, long before they surface. By the time they do, the damage is done, and the people most affected have usually made their decision already.</p>
+          <p>That, says RITON, is not a product gap but a category gap. Annual surveys run once and age fast. Exit interviews are a post-mortem. Town halls only surface the questions that are safe to ask in public.</p>
+          <h3>Anonymous by architecture</h3>
+          <p>The company's answer starts with a promise: an employee's name is never attached to their words. The moment a submission is made, identity and content are separated at the system level. Not even a company's own admin can see the exact words, or link them back.</p>
+          <div class="pull">"Because there's no risk, you get the real view, not a filtered version of it."</div>
+          <p>Every week, RITON clusters submissions across team, seniority, category and manager at once. It's the cross-cut view that no single manager can hold. Patterns surface, with root causes rather than symptoms.</p>
+          <h3>Plans, not reports</h3>
+          <p>Each finding arrives with a concrete implementation plan, a suggested owner, a timeline and a measurable success metric. It goes to the person best placed to act, not to a general inbox.</p>
+          <p>Employees, meanwhile, see the outcome in a feed: not who raised it, just that it happened, and that it changed something. A single 1–100 health score, updated weekly, tells leadership whether things are improving.</p>
+          <p>The company is onboarding its first cohort of UK companies ahead of a January 2027 launch, with 40% off the first commitment. <a href="#classifieds">Terms in Classifieds.</a></p>
+        </div>
+      </article>
+
+      <aside class="side">
+        <div class="box" id="numbers">
+          <div class="label">By the numbers</div>
+          <span class="num">6–9 months</span><span class="numl">of salary: the average cost to replace one employee.</span>
+          <span class="num">~18%</span><span class="numl">of salary lost to disengagement-driven productivity gaps.</span>
+          <span class="num">60%</span><span class="numl" style="border:0">of employees have never spoken up about workplace issues.</span>
+          <p class="src">Sources: Workable; Gallup research; Harvard Business Review.</p>
+        </div>
+        <div class="box">
+          <div class="label">Weather</div>
+          <div class="weather"><div class="big">64</div><p>Organisational health, out of 100. Updated weekly. Trend: falling three points. Advisory in force for mid-level engineers.</p></div>
+          <p class="src">Example reading for illustration.</p>
+        </div>
+        <div class="box">
+          <div class="label">Inside today</div>
+          <ul class="index">
+            <li><a href="#report">How the anonymity works</a><span>II</span></li>
+            <li><a href="#obituaries">Obituaries</a><span>II</span></li>
+            <li><a href="#letters">Letters to the Editor</a><span>II</span></li>
+            <li><a href="#classifieds">Classifieds & prices</a><span>III</span></li>
+            <li><a href="https://riton.co.uk/knowledge/blog">The Knowledge Hub</a><span>Online</span></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+
+    <div class="band">
+      <div id="report">
+        <div class="label kicker">Special report</div>
+        <h2>Three steps from signal to solution</h2>
+        <ol class="steps">
+          <li><b>Employees share freely.</b> Sixty seconds, any device. No names, no raw submissions, no teams visible to anyone.</li>
+          <li><b>Managers get the full picture.</b> Weekly clustering across every team, seniority, category and manager at once.</li>
+          <li><b>Leaders get action plans.</b> Owner, timeline and success metric, sent to the person who can act.</li>
+        </ol>
+        <p style="margin-top:12px">Further reading: <a href="https://riton.co.uk/knowledge/blog/why-one-complaint-is-noise-but-three-is-a-pattern">Why one complaint is noise, but three is a pattern</a>; <a href="https://riton.co.uk/knowledge/blog/is-anonymous-feedback-actually-anonymous">Is anonymous feedback actually anonymous?</a></p>
+      </div>
+      <div id="obituaries">
+        <span class="cross" aria-hidden="true">✝</span>
+        <div class="label" style="text-align:center">Obituaries</div>
+        <div class="obit"><a href="https://riton.co.uk/knowledge/blog/here-lies-the-10pm-all-hands">Here lies the 10pm all-hands</a><small>Survived by a team that stopped asking questions.</small></div>
+        <div class="obit"><a href="https://riton.co.uk/knowledge/blog/here-lies-it-was-just-a-system-error">Here lies "it was just a system error"</a><small>Believed by nobody, mourned by fewer.</small></div>
+        <div class="obit"><a href="https://riton.co.uk/knowledge/blog/here-lies-the-numbers-speak-for-themselves">Here lies "the numbers speak for themselves"</a><small>They did not.</small></div>
+        <div class="obit"><a href="https://riton.co.uk/knowledge/blog/here-lies-it-was-just-a-marketing-campaign">Here lies "it was just a marketing campaign"</a><small>Laid to rest in the comments.</small></div>
+        <div class="obit" style="border:0"><a href="https://riton.co.uk/knowledge/blog/here-lies-we-treat-our-company-as-a-product">Here lies "we treat our company as a product"</a><small>Discontinued.</small></div>
+      </div>
+      <div id="letters">
+        <div class="label">Letters to the Editor</div>
+        <div class="letter"><img class="portrait" src="../shared/img/geo-4.png" alt="">Sir, our sprint scope changes every Thursday and nobody explains why. Three of us are now looking elsewhere.<span class="w">Name and address withheld. Always.</span></div>
+        <div class="letter">Sir, my one-to-one has been cancelled for nine weeks running. I have stopped bringing things to it.<span class="w">Name and address withheld.</span></div>
+        <div class="letter" style="border:0">Sir, I raised it anonymously in October. In November the process changed. Nobody knows it was me, and that is the point.<span class="w">Name and address withheld.</span></div>
+        <p class="src">Letters are illustrative.</p>
+      </div>
+    </div>
+
+    <section class="classifieds" id="classifieds">
+      <div class="top"><h2>Classifieds</h2><span class="label">Opening offer · 40% off first commitment</span></div>
+      <div class="ads">
+        <div class="ad"><h3>Starter</h3><div class="for">For companies of 0–49</div><div class="price"><s>£399</s> £239.40</div><div class="for" style="margin:0">per month, first 3-month commitment</div>
+          <p>Unlimited employee submissions. Weekly AI analysis. Prioritised action plans. Manager routing. Health score. Employee outcomes feed.</p><p><i>Annual: £2,394 first year, then £3,990/yr.</i></p>
+          <a class="apply" href="https://app.riton.co.uk/signup">Apply within →</a></div>
+        <div class="ad dark"><h3>Growth</h3><div class="for">For companies of 50–199</div><div class="price"><s>£799</s> £479.40</div><div class="for" style="margin:0">per month, first 3-month commitment</div>
+          <p>Everything in Starter, plus multi-team intelligence, cross-team pattern analysis and advanced manager routing.</p><p><i>Annual: £4,794 first year, then £7,990/yr.</i></p>
+          <a class="apply" href="https://app.riton.co.uk/signup">Apply within →</a></div>
+        <div class="ad"><h3>Scale</h3><div class="for">For companies of 200–499</div><div class="price"><s>£1,599</s> £959.40</div><div class="for" style="margin:0">per month, first 3-month commitment</div>
+          <p>Everything in Growth, plus organisation-wide synthesis, a senior leadership dashboard and priority support.</p><p><i>Annual: £9,594 first year, then £15,990/yr.</i></p>
+          <a class="apply" href="https://app.riton.co.uk/signup">Apply within →</a></div>
+        <div class="ad"><h3>Enterprise</h3><div class="for">For companies of 500+</div><div class="price">P.O.A.</div><div class="for" style="margin:0">custom pricing</div>
+          <p>Everything in Scale, plus bespoke implementation, a dedicated success manager, and SLA and compliance options.</p>
+          <a class="apply" href="https://calendly.com/nexus-kcg/30min" target="_blank" rel="noopener">Enquire by appointment →</a></div>
+      </div>
+      <p class="notice"><b>Public notice.</b>Monthly plans have a minimum initial commitment of 3 months, then roll monthly. Annual plans cover 12 months for the price of 10, including renewals. The 40% opening discount applies only to the first commitment; normal pricing applies after that. Renewal and cancellation terms are confirmed before commitment. Built in the UK. Hosted in the EU. GDPR-native from day one.</p>
+      <div class="press">
+        <a class="btn fill" href="https://app.riton.co.uk/signup">Create company account</a>
+        <a class="btn" href="https://calendly.com/nexus-kcg/30min" target="_blank" rel="noopener">Book a 20-minute call</a>
+        <a class="btn" href="https://riton.co.uk/demo">Try the live demo</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="colophon">
+    <span>Printed and published by NexusKCG Ltd. © 2026. All rights reserved.</span>
+    <span><a href="https://app.riton.co.uk/auth">Sign in</a> · <a href="https://riton.co.uk/faq">FAQ</a> · <a href="https://riton.co.uk/legal#privacy">Privacy</a> · <a href="https://riton.co.uk/legal#terms">Terms</a> · <a href="https://riton.co.uk/legal#dpa">DPA</a></span>
+  </footer>
+</div>
+<script>
+document.getElementById('today').textContent = 'London, ' + new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+</script>
+<script src="../shared/switcher.js" defer></script>
+</body>
+</html>

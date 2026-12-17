@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>RITON: 9 website directions</title>
+<link rel="icon" href="shared/favicon.ico">
+<style>
+:root{--bg:#F5F4EF;--ink:#0E1A1E;--muted:#626660;--line:#DDD9CF;--teal:#2C7A8C}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+.wrap{width:min(1240px,100% - 40px);margin:0 auto}
+header{padding:56px 0 36px;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end}
+header img.logo{height:22px;width:auto}
+h1{font-size:clamp(34px,5vw,58px);line-height:1;letter-spacing:-.035em;margin:20px 0 0}
+header p{color:var(--muted);max-width:40em;margin:14px 0 0;font-size:17px}
+.cast{display:flex;align-items:flex-end}
+.cast img{width:clamp(48px,7vw,90px);margin-left:-12px}
+@media (max-width:760px){header{grid-template-columns:1fr}.cast{display:none}}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;padding-bottom:90px}
+@media (max-width:1000px){.grid{grid-template-columns:1fr 1fr}}
+@media (max-width:620px){.grid{grid-template-columns:1fr}}
+.card{display:flex;flex-direction:column;text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 20px 40px -24px rgba(7,33,42,.35)}
+.shot{aspect-ratio:16/10;background:#E9E6DD;overflow:hidden;border-bottom:1px solid var(--line)}
+.shot img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.n{font:600 12px/1 ui-monospace,Menlo,Consolas,monospace;color:var(--teal)}
+.motion{font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 9px;white-space:nowrap}
+.card h2{margin:0;font-size:20px;letter-spacing:-.015em}
+.card p{margin:0;color:var(--muted);font-size:14.5px}
+.notes{border-top:1px solid var(--line);padding:28px 0 100px;color:var(--muted);font-size:14px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.notes b{color:var(--ink);display:block;margin-bottom:4px}
+@media (max-width:760px){.notes{grid-template-columns:1fr}}
+kbd{font:12px ui-monospace,monospace;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:1px 5px;background:#fff}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <img class="logo" src="shared/img/logo-steel.png" alt="RITON" width="101" height="22">
+      <h1>Nine directions for the RITON website.</h1>
+      <p>Each one is a complete home page built from the same facts, the same cast and the same palette, but from a different point of view. Open any of them, then use the switcher at the bottom of the page (or <kbd>[</kbd> <kbd>]</kbd>) to move between them.</p>
+    </div>
+    <div class="cast" aria-hidden="true"><img src="shared/img/orbit-1.png" alt=""><img src="shared/img/orbit-2.png" alt=""><img src="shared/img/orbit-3.png" alt=""><img src="shared/img/orbit-4.png" alt=""><img src="shared/img/orbit-5.png" alt=""></div>
+  </header>
+
+  <main class="grid">
+    <a class="card" href="v1-buyers-case/"><div class="shot"><img src="shared/shots/v1.jpg" alt="" loading="lazy"></div><div class="body"><div class="top"><span class="n">01 · B2B</span><span class="motion">Static + interactive</span></div><h2>The Buyer's Case</h2><p>Built to survive a CFO: a cost-of-silence calculator, a real dashboard, a comparison against surveys and exit interviews, and an anonymity architecture diagram.</p></div></a>
+    <a class="card" href="v2-heard/"><div class="shot"><img src="shared/shots/v2.jpg" alt="" loading="lazy"></div><div class="body"><div class="top"><span class="n">02 · Essence</span><span class="motion">Scroll story</span></div><h2>Heard, never named</h2><p>The promise as a quiet manifesto, one line per screen. A name tag dissolves letter by letter while the message stays.</p></div></a>
+    <a class="card" href="v3-gallery/"><div class="shot"><img src="shared/shots/v3.jpg" alt="" loading="lazy"></div><div class="body"><div class="top"><span class="n">03 · Artsy</span><span class="motion">Static</span></div><h2>Portraits of the Unsaid</h2><p>An exhibition catalogue. The cast hangs as framed works with museum placards; pricing becomes admission tickets.</p></div></a>
+    <a class="card" href="v4-look-up/"><div class="shot"><img src="shared/shots/v4.jpg" alt="" loading="lazy"></div><div class="body"><div class="top"><span class="n">04 · Metaphor</span><span class="motion">Heavy scroll · canvas</span></div><h2>Look Up</h2><p>Everyone in the cast is looking up. Scroll from dusk to night: comments become stars, stars join into constellations, and dawn brings the plan.</p></div></a>
+    <a class="card" href="v5-every-room/"><div class="shot"><img src="shared/shots/v5.jpg" alt="" loading="lazy"></div><div class="body"><div class="top"><span class="n">05 · Metaphor</span><span class="motion">Sticky scroll</span></div><h2>Every Room</h2><p>"See every room. All at once." made literal: a building cross-section where each floor lights up, then a pattern links them. Pricing is a lift panel.</p></div></a>
+    <a class="card" href="v6-times/"><div class="shot"><img src="shared/shots/v6.jpg" alt="" loading="lazy"></div><div class="body"><div class="top"><span class="n">06 · Editorial</span><span class="motion">Static</span></div><h2>The RITON Times</h2><p>A broadsheet front page with the blog's real "Here lies…" obituaries, anonymous letters to the editor, and pricing in the classifieds.</p></div></a>
+    <a class="card" href="v7-letter/"><div class="shot"><img src="shared/shots/v7.jpg" alt="" loading="lazy"></div><div class="body"><div class="top"><span class="n">07 · Story</span><span class="motion">Scroll-triggered</span></div><h2>The Redacted Letter</h2><p>A letter to leadership that was never sent. As you scroll, everything that identifies the writer is blacked out while the problem stays readable.</p></div></a>
+    <a class="card" href="v8-terminal/"><div class="shot"><img src="shared/shots/v8.jpg" alt="" loading="lazy"></div><div class="body"><div class="top"><span class="n">08 · Technical</span><span class="motion">Live ticker</span></div><h2>Signal Terminal</h2><p>For data-minded buyers: the cast rendered as live ASCII, a simulated signal feed, the anonymity pipeline as a diagram, and pricing as a command.</p></div></a>
+    <a class="card" href="v9-conversation/"><div class="shot"><img src="shared/shots/v9.jpg" alt="" loading="lazy"></div><div class="body"><div class="top"><span class="n">09 · Native</span><span class="motion">Scroll-revealed chat</span></div><h2>The Conversation</h2><p>The whole page is one thread: employee to RITON, RITON to the manager, then the outcome back. Pricing is a quick-reply question.</p></div></a>
+  </main>
+
+  <section class="notes">
+    <div><b>Same facts everywhere</b>Prices, the 40% opening offer, the January 2027 launch, the stats and their sources are copied from riton.co.uk. Example findings and quotes are illustrative and labelled.</div>
+    <div><b>The cast</b>Cut from the two character sheets into transparent PNGs in <code>shared/img</code> (geo-1…5, orbit-1…5). Drop higher-resolution files in under the same names to upgrade every version at once.</div>
+    <div><b>Links</b>Sign-up, sign-in, demo, FAQ and legal links point at the live site and app. "Book a call" goes to the existing Calendly link.</div>
+  </section>
+</div>
+</body>
+</html>

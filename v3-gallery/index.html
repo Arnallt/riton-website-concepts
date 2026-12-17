@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Portraits of the Unsaid · RITON</title>
+<meta name="description" content="An exhibition of what employees know and leaders can't see. RITON turns anonymous signals into action plans.">
+<link rel="icon" href="../shared/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Archivo:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--wall:#ECE8DF;--wall2:#E4DFD3;--ink:#1D1B18;--muted:#6B665C;--teal:#2C7A8C;--frame:#24211D;--mat:#FBF9F4;
+  --serif:"Cormorant Garamond",Garamond,Georgia,serif;--sans:Archivo,system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);font:400 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;
+  background:var(--wall) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.3 0 0 0 0 0.27 0 0 0 0 0.2 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+p{margin:0}
+.wrap{width:min(1200px,100% - 48px);margin-inline:auto}
+.caps{font:500 11.5px/1.3 var(--sans);letter-spacing:.2em;text-transform:uppercase}
+
+header{padding:28px 0}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px}
+header img{height:17px;width:auto}
+header nav{display:flex;gap:26px}
+header nav a{text-decoration:none;color:var(--muted)}
+header nav a:hover{color:var(--ink)}
+@media (max-width:760px){header nav{display:none}}
+
+.title{padding:9vh 0 12vh;text-align:center}
+.title .caps{color:var(--muted)}
+.title h1{font-family:var(--serif);font-weight:300;font-size:clamp(60px,12vw,180px);line-height:.86;letter-spacing:-.025em;margin:28px 0 0}
+.title h1 span{display:block}
+.title .dates{margin-top:34px;display:flex;justify-content:center;gap:12px 40px;flex-wrap:wrap;color:var(--muted)}
+
+.walltext{max-width:760px;margin:0 auto 16vh;font-family:var(--serif);font-size:clamp(22px,2.4vw,29px);line-height:1.45;font-weight:400}
+.walltext p+p{margin-top:1em}
+.walltext::first-letter{float:left;font-size:4.2em;line-height:.8;padding:.06em .08em 0 0;color:var(--teal);font-weight:300}
+.walltext .sig{font-family:var(--sans);font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:28px}
+
+.room{padding:12vh 0;border-top:1px solid #D4CEC0}
+.room-head{display:grid;grid-template-columns:200px 1fr;gap:24px;margin-bottom:9vh}
+.room-head .no{font-family:var(--serif);font-size:72px;line-height:.8;font-weight:300;color:var(--teal)}
+.room-head h2{font-family:var(--serif);font-weight:400;font-size:clamp(40px,5vw,64px);line-height:1;margin:0}
+.room-head p{color:var(--muted);max-width:40em;margin-top:14px;font-size:16.5px}
+@media (max-width:700px){.room-head{grid-template-columns:1fr;gap:8px}.room-head .no{font-size:52px}}
+
+/* salon hang */
+.salon{display:grid;grid-template-columns:repeat(12,1fr);gap:56px 32px;align-items:start}
+.work{margin:0}
+.w1{grid-column:1/5;margin-top:40px}
+.w2{grid-column:6/9}
+.w3{grid-column:10/13;margin-top:110px}
+.w4{grid-column:2/6;margin-top:-20px}
+.w5{grid-column:7/12;margin-top:60px}
+@media (max-width:860px){.salon{grid-template-columns:1fr 1fr;gap:44px 20px}.work{grid-column:auto!important;margin-top:0!important}.work:nth-child(even){margin-top:56px!important}}
+@media (max-width:520px){.salon{grid-template-columns:1fr}.work:nth-child(even){margin-top:0!important}.work{width:86%}.work:nth-child(even){margin-left:auto}}
+
+.frame{background:var(--frame);padding:10px;box-shadow:0 2px 0 #0002,0 26px 40px -22px rgba(30,24,16,.55),inset 0 0 0 1px #3a352f;transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s}
+.frame .mat{background:var(--mat);padding:12%;box-shadow:inset 0 0 0 1px #E5DFD2,inset 3px 3px 8px rgba(0,0,0,.08)}
+.frame .art{background:#F2ECE0;aspect-ratio:4/5;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
+.frame .art img{width:92%}
+.work:hover .frame{transform:translateY(-4px);box-shadow:0 2px 0 #0002,0 40px 50px -26px rgba(30,24,16,.6),inset 0 0 0 1px #3a352f}
+.placard{margin-top:22px;background:#FBFAF6;padding:14px 16px 16px;max-width:300px;box-shadow:0 1px 2px rgba(0,0,0,.08);font-size:13px;line-height:1.45}
+.placard .t{font-family:var(--serif);font-size:20px;font-style:italic;line-height:1.15}
+.placard .by{margin-top:6px;font-weight:500}
+.placard .m{color:var(--muted)}
+.placard .q{margin-top:10px;padding-top:10px;border-top:1px solid #E7E2D6;font-family:var(--serif);font-size:17px;line-height:1.35}
+
+/* room II: the long frame */
+.long .frame .mat{padding:5% 6%}
+.long .art{aspect-ratio:auto;padding-top:5%;background:#F2ECE0;display:flex;justify-content:center;align-items:flex-end;gap:0}
+.long .art img{width:20%;margin-inline:-.5%}
+.notes{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:9vh}
+.notes h3{font-family:var(--serif);font-weight:500;font-size:26px;margin:0 0 8px}
+.notes p{color:var(--muted);font-size:15px}
+@media (max-width:860px){.notes{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.notes{grid-template-columns:1fr}}
+.curator{max-width:720px;margin:8vh 0 0 auto;font-family:var(--serif);font-size:clamp(21px,2.2vw,26px);line-height:1.45;border-left:1px solid var(--teal);padding-left:28px}
+.curator .caps{display:block;color:var(--teal);margin-bottom:12px;font-family:var(--sans)}
+
+/* room III: commission */
+.commission{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+.document{background:#FBF9F4;padding:clamp(24px,4vw,48px);box-shadow:0 30px 40px -30px rgba(30,24,16,.5);transform:rotate(-.6deg)}
+.document h3{font-family:var(--serif);font-weight:400;font-size:clamp(28px,3vw,38px);line-height:1.1;margin:10px 0 24px}
+.document dl{margin:0;display:grid;grid-template-columns:120px 1fr;gap:12px 18px;font-size:15px}
+.document dt{color:var(--muted);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;padding-top:3px}
+.document dd{margin:0}
+.document .stamp{display:inline-block;margin-top:28px;border:2px solid var(--teal);color:var(--teal);padding:6px 12px;transform:rotate(-4deg);font:600 12px var(--sans);letter-spacing:.2em;text-transform:uppercase}
+.process{list-style:none;margin:0;padding:0;counter-reset:s}
+.process li{counter-increment:s;padding:24px 0;border-bottom:1px solid #D4CEC0}
+.process li:first-child{border-top:1px solid #D4CEC0}
+.process li::before{content:"Process note " counter(s);display:block;font:500 11.5px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--teal);margin-bottom:8px}
+.process h3{font-family:var(--serif);font-weight:500;font-size:28px;margin:0;line-height:1.1}
+.process p{color:var(--muted);margin-top:8px;font-size:15.5px}
+@media (max-width:860px){.commission{grid-template-columns:1fr}}
+
+/* room IV: provenance */
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--ink)}
+.fact{padding:28px 28px 0 0}
+.fact+.fact{padding-left:28px;border-left:1px solid #D4CEC0}
+.fact b{display:block;font-family:var(--serif);font-weight:300;font-size:clamp(44px,5vw,68px);line-height:1;letter-spacing:-.02em}
+.fact span{color:var(--muted);display:block;margin-top:10px}
+.fact small{display:block;margin-top:6px;color:#948E80;font-size:12px}
+@media (max-width:760px){.facts{grid-template-columns:1fr}.fact+.fact{border-left:0;padding-left:0;border-top:1px solid #D4CEC0;margin-top:24px}}
+.provenance{display:grid;grid-template-columns:1.2fr 1fr;gap:60px;margin-bottom:9vh}
+.provenance p{font-family:var(--serif);font-size:clamp(21px,2.2vw,26px);line-height:1.45}
+.provenance ul{list-style:none;padding:0;margin:0;font-size:15.5px}
+.provenance li{padding:14px 0;border-bottom:1px solid #D4CEC0}
+@media (max-width:860px){.provenance{grid-template-columns:1fr;gap:28px}}
+
+/* admission */
+.admission{background:var(--frame);color:#EDE7DA;padding:14vh 0}
+.admission .room-head .no{color:#E2A93B}
+.admission .room-head p{color:#A9A293}
+.tickets{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.ticket{background:#F4EEE2;color:var(--ink);padding:24px 22px;position:relative;display:flex;flex-direction:column;
+  -webkit-mask:radial-gradient(circle 10px at 0 62%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 10px at 100% 62%,#0000 98%,#000) right/51% 100% no-repeat;
+  mask:radial-gradient(circle 10px at 0 62%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 10px at 100% 62%,#0000 98%,#000) right/51% 100% no-repeat}
+.ticket .caps{color:var(--muted)}
+.ticket h3{font-family:var(--serif);font-weight:500;font-size:34px;margin:6px 0 0;line-height:1}
+.ticket .size{color:var(--muted);font-size:13.5px}
+.ticket .price{margin-top:20px;font-family:var(--serif);font-size:38px;line-height:1;font-variant-numeric:lining-nums tabular-nums}
+.ticket .price s{font-size:18px;color:#958E80;margin-right:6px}
+.ticket .per{font-size:13px;color:var(--muted)}
+.ticket .tear{border-top:2px dashed #CFC6B4;margin:22px -22px 16px}
+.ticket ul{list-style:none;padding:0;margin:0 0 18px;font-size:13.5px;display:grid;gap:5px}
+.ticket .ann{font-size:12.5px;color:var(--muted);margin-top:auto}
+@media (max-width:1000px){.tickets{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.tickets{grid-template-columns:1fr}}
+.terms{color:#A9A293;font-size:13px;max-width:820px;margin-top:28px}
+.ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:48px}
+.btn{display:inline-flex;align-items:center;height:52px;padding:0 26px;text-decoration:none;font:500 13px var(--sans);letter-spacing:.16em;text-transform:uppercase;border:1px solid #EDE7DA}
+.btn.fill{background:#EDE7DA;color:var(--frame)}
+.btn:hover{background:#fff;color:var(--frame)}
+
+footer{background:var(--frame);color:#8D8676;font-size:13px;padding:0 0 110px}
+footer .wrap{border-top:1px solid #3d3832;padding-top:28px;display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+footer h4{margin:0 0 8px;font:500 11.5px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#CFC7B6}
+footer a{text-decoration:none}footer a:hover{color:#EDE7DA}
+@media (max-width:760px){footer .wrap{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <img src="../shared/img/logo-steel.png" alt="RITON" width="78" height="17">
+    <nav class="caps" aria-label="Rooms"><a href="#room-1">I. The Unsaid</a><a href="#room-2">II. The Pattern</a><a href="#room-3">III. The Commission</a><a href="#room-4">IV. Provenance</a><a href="#admission">Admission</a></nav>
+  </div>
+</header>
+
+<main>
+  <section class="title wrap">
+    <div class="caps">RITON presents</div>
+    <h1><span>Portraits</span><span>of the Unsaid</span></h1>
+    <div class="dates caps"><span>Now showing to a first cohort of UK companies</span><span>Opens fully January 2027</span></div>
+  </section>
+
+  <div class="walltext wrap">
+    <p>Every organisation keeps a collection it has never seen. It is held in the heads of the people who do the work: the scope that changes every Thursday, the promotion that never comes, the one-to-one cancelled for the ninth week running.</p>
+    <p>These works were never shown because showing them carried a cost. Here, the artist's name has been removed at the point of submission, so the truth can hang in plain sight, and someone with the power to act can finally walk past it.</p>
+    <div class="sig">Curatorial statement</div>
+  </div>
+
+  <section class="room" id="room-1">
+    <div class="wrap">
+      <div class="room-head"><div class="no">I</div><div><h2>The Unsaid</h2><p>Five works from five departments. None of them signed, and none of them could be traced back even if you tried.</p></div></div>
+      <div class="salon">
+        <figure class="work w1">
+          <div class="frame"><div class="mat"><div class="art"><img src="../shared/img/orbit-1.png" alt="Illustrated portrait of an employee looking upward" width="339" height="383" loading="lazy"></div></div></div>
+          <figcaption class="placard"><div class="t">Untitled (Thursday Scope)</div><div class="by">Anonymous, Engineering, 2026</div><div class="m">Unspoken concern, carried seven months</div><div class="q">"The sprint changes every Thursday and nobody says why."</div></figcaption>
+        </figure>
+        <figure class="work w2">
+          <div class="frame"><div class="mat"><div class="art"><img src="../shared/img/orbit-2.png" alt="Illustrated portrait of an employee looking upward" width="328" height="382" loading="lazy"></div></div></div>
+          <figcaption class="placard"><div class="t">Promise, Broken</div><div class="by">Anonymous, Customer Success, 2026</div><div class="m">Escalation, repeated</div><div class="q">"We sell what we haven't built. I take the call when it falls apart."</div></figcaption>
+        </figure>
+        <figure class="work w3">
+          <div class="frame"><div class="mat"><div class="art"><img src="../shared/img/orbit-3.png" alt="Illustrated portrait of an employee looking upward" width="338" height="394" loading="lazy"></div></div></div>
+          <figcaption class="placard"><div class="t">Study for a Promotion That Never Came</div><div class="by">Anonymous, Operations, 2026</div><div class="m">Patience, wearing thin</div><div class="q">"I've been told 'next cycle' three cycles running."</div></figcaption>
+        </figure>
+        <figure class="work w4">
+          <div class="frame"><div class="mat"><div class="art"><img src="../shared/img/orbit-4.png" alt="Illustrated portrait of an employee looking upward" width="327" height="387" loading="lazy"></div></div></div>
+          <figcaption class="placard"><div class="t">The Cancelled One-to-One, No. 9</div><div class="by">Anonymous, Product, 2026</div><div class="m">Calendar invite, declined</div><div class="q">"Nine weeks. I've stopped bringing things to it."</div></figcaption>
+        </figure>
+        <figure class="work w5">
+          <div class="frame"><div class="mat"><div class="art"><img src="../shared/img/orbit-5.png" alt="Illustrated portrait of an employee looking upward" width="297" height="400" loading="lazy"></div></div></div>
+          <figcaption class="placard"><div class="t">Self-Portrait with Exit Interview</div><div class="by">Anonymous, Sales, 2026</div><div class="m">Decision, already made</div><div class="q">"By the time you ask, I'll have already decided."</div></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="room" id="room-2">
+    <div class="wrap">
+      <div class="room-head"><div class="no">II</div><div><h2>The Pattern</h2><p>Seen alone, each portrait is a complaint. Hung together, they make a pattern, and a pattern can be fixed.</p></div></div>
+      <figure class="work long">
+        <div class="frame"><div class="mat"><div class="art">
+          <img src="../shared/img/geo-1.png" alt="" loading="lazy"><img src="../shared/img/geo-2.png" alt="" loading="lazy"><img src="../shared/img/geo-3.png" alt="" loading="lazy"><img src="../shared/img/geo-4.png" alt="" loading="lazy"><img src="../shared/img/geo-5.png" alt="" loading="lazy">
+        </div></div></div>
+        <figcaption class="placard" style="max-width:420px"><div class="t">Every Room, All at Once</div><div class="by">RITON, weekly, ongoing</div><div class="m">Anonymous signals read across the whole organisation</div></figcaption>
+      </figure>
+      <div class="notes">
+        <div><h3>Team</h3><p>Where it's happening, read across every team at once.</p></div>
+        <div><h3>Seniority</h3><p>Who it's happening to, from new joiner to senior leader.</p></div>
+        <div><h3>Category</h3><p>What it's about: workload, progression, management, process.</p></div>
+        <div><h3>Manager</h3><p>Where it starts. The cross-cut no single manager can see.</p></div>
+      </div>
+      <p class="curator"><span class="caps">Curator's note</span>Annual surveys hang once a year and age fast. Exit interviews are a post-mortem. Town halls only show the questions that are safe to ask in public. RITON rehangs the collection every week, so root causes surface instead of symptoms.</p>
+    </div>
+  </section>
+
+  <section class="room" id="room-3">
+    <div class="wrap">
+      <div class="room-head"><div class="no">III</div><div><h2>The Commission</h2><p>A finding isn't finished until someone is commissioned to act on it.</p></div></div>
+      <div class="commission">
+        <div class="document">
+          <div class="caps" style="color:var(--teal)">Commission brief · example</div>
+          <h3>Mid-sprint scope changes are wearing out engineers across three teams</h3>
+          <dl>
+            <dt>Commissioned to</dt><dd>Head of Engineering</dd>
+            <dt>The work</dt><dd>1. Lock sprint scope at planning. 2. Route new requests to a named intake. 3. Review carry-over in every retro.</dd>
+            <dt>Timeline</dt><dd>30 days</dd>
+            <dt>Measured by</dt><dd>Sprint carry-over falls below 15%</dd>
+          </dl>
+          <span class="stamp">Routed</span>
+        </div>
+        <ol class="process">
+          <li><h3>Employees share freely</h3><p>Sixty seconds, on any device. Anonymity is built into every layer: no names, no raw submissions, no teams visible to anyone.</p></li>
+          <li><h3>RITON reads every submission</h3><p>Each week it clusters across team, seniority, category and manager at once, and finds root causes rather than symptoms.</p></li>
+          <li><h3>The right leader gets the plan</h3><p>A concrete plan, a suggested owner, a timeline and a measurable success metric. Employees then see the outcome in their feed.</p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="room" id="room-4">
+    <div class="wrap">
+      <div class="room-head"><div class="no">IV</div><div><h2>Provenance</h2><p>In most collections, provenance proves who made a work. In this one, it proves nobody can find out.</p></div></div>
+      <div class="provenance">
+        <p>The moment a work is submitted, the artist and the work are separated at the system level, and they separate further through each layer. Not even the company admin can see the exact words, or trace them back. That separation is built into the architecture, not set in a policy.</p>
+        <ul>
+          <li>Names never stored with submissions</li>
+          <li>Patterns shown, never individuals</li>
+          <li>Built in the UK, hosted in the EU</li>
+          <li>GDPR-native from day one</li>
+        </ul>
+      </div>
+      <div class="facts">
+        <div class="fact"><b>6–9 months</b><span>of salary: the average cost to replace an employee</span><small>Workable</small></div>
+        <div class="fact"><b>~18%</b><span>of salary lost to disengagement-driven productivity gaps</span><small>Gallup research</small></div>
+        <div class="fact"><b>60%</b><span>of employees have never spoken up about workplace issues</span><small>Harvard Business Review</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="admission" id="admission">
+    <div class="wrap">
+      <div class="room-head"><div class="no">V</div><div><h2>Admission</h2><p>Opening offer: 40% off your first commitment, for a small first cohort of UK companies.</p></div></div>
+      <div class="tickets">
+        <div class="ticket"><span class="caps">Admit 0–49</span><h3>Starter</h3><div class="price"><s>£399</s>£239.40</div><div class="per">per month, first 3-month commitment</div><div class="tear"></div>
+          <ul><li>Unlimited employee submissions</li><li>Weekly AI analysis</li><li>Prioritised action plans</li><li>Manager routing</li><li>Health score and outcomes feed</li></ul><div class="ann">Annual: £2,394 first year, then £3,990/year</div></div>
+        <div class="ticket"><span class="caps">Admit 50–199</span><h3>Growth</h3><div class="price"><s>£799</s>£479.40</div><div class="per">per month, first 3-month commitment</div><div class="tear"></div>
+          <ul><li>Everything in Starter</li><li>Multi-team intelligence</li><li>Cross-team pattern analysis</li><li>Advanced manager routing</li></ul><div class="ann">Annual: £4,794 first year, then £7,990/year</div></div>
+        <div class="ticket"><span class="caps">Admit 200–499</span><h3>Scale</h3><div class="price"><s>£1,599</s>£959.40</div><div class="per">per month, first 3-month commitment</div><div class="tear"></div>
+          <ul><li>Everything in Growth</li><li>Organisation-wide synthesis</li><li>Senior leadership dashboard</li><li>Priority support</li></ul><div class="ann">Annual: £9,594 first year, then £15,990/year</div></div>
+        <div class="ticket"><span class="caps">Admit 500+</span><h3>Enterprise</h3><div class="price">Custom</div><div class="per">pricing shaped to you</div><div class="tear"></div>
+          <ul><li>Everything in Scale</li><li>Bespoke implementation</li><li>Dedicated success manager</li><li>SLA and compliance options</li></ul><div class="ann">Private viewing by appointment</div></div>
+      </div>
+      <p class="terms">Monthly plans have a minimum initial commitment of 3 months. Annual plans cover 12 months for the price of 10, including renewals. The 40% opening discount applies only to the first commitment; normal pricing applies after that. Renewal and cancellation terms are confirmed before commitment.</p>
+      <div class="ctas">
+        <a class="btn fill" href="https://app.riton.co.uk/signup">Create company account</a>
+        <a class="btn" href="https://calendly.com/nexus-kcg/30min" target="_blank" rel="noopener">Book a private viewing · 20 min</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><h4>Opening hours</h4>Weekly. Every week.</div>
+    <div><h4>Location</h4>Built in the UK.<br>Hosted in the EU.</div>
+    <div><h4>Visitor services</h4><a href="https://app.riton.co.uk/auth">Sign in</a><br><a href="https://riton.co.uk/faq">FAQ</a></div>
+    <div><h4>Small print</h4><a href="https://riton.co.uk/legal#privacy">Privacy</a> · <a href="https://riton.co.uk/legal#terms">Terms</a> · <a href="https://riton.co.uk/legal#dpa">DPA</a><br>© 2026 NexusKCG Ltd.</div>
+  </div>
+</footer>
+<script src="../shared/switcher.js" defer></script>
+</body>
+</html>

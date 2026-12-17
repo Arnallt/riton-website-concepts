@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>RITON: look where they're looking</title>
+<meta name="description" content="RITON turns anonymous employee signals into patterns, and patterns into action plans.">
+<link rel="icon" href="../shared/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,300..700,100&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--linen:#F5F0E6;--ink:#13232A;--teal:#2C7A8C;--sky:#07212A;--gold:#E8B54A;--serif:Fraunces,Georgia,serif}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;background:#07212A}
+body{margin:0;color:var(--ink);font:400 16px/1.6 "DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+p{margin:0}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block}
+main,header,footer{position:relative;z-index:1}
+
+header{position:fixed;inset:0 0 auto;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:18px clamp(18px,4vw,40px);transition:color .4s}
+header img{height:19px;width:auto;transition:filter .4s}
+header.night img{filter:brightness(0) invert(.94)}
+header.night{color:#EAF1F1}
+header a.cta{font-weight:500;font-size:14.5px;text-decoration:none;padding:9px 16px;border-radius:999px;border:1px solid currentColor}
+
+.panel{min-height:100svh;display:flex;align-items:center;padding:14vh clamp(20px,7vw,100px)}
+.panel.center{justify-content:center;text-align:center}
+.night{color:#EAF1F1}
+.k{font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;opacity:.7}
+h1,h2{font-family:var(--serif);font-weight:350;font-variation-settings:"SOFT" 100;letter-spacing:-.02em;line-height:1.02;margin:0;text-wrap:balance}
+h1{font-size:clamp(46px,8vw,112px)}
+h2{font-size:clamp(36px,5.6vw,76px)}
+.lede{font-size:clamp(17px,1.5vw,20px);max-width:32em;margin-top:22px;opacity:.85}
+.center .lede{margin-inline:auto}
+.btn{display:inline-flex;align-items:center;height:50px;padding:0 24px;border-radius:999px;font-weight:600;text-decoration:none;font-size:15.5px}
+.btn.gold{background:var(--gold);color:#15232A}
+.btn.ghost{border:1px solid currentColor}
+.btn:hover{filter:brightness(1.05)}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.center .ctas{justify-content:center}
+
+/* hero: dusk, everyone looking up */
+.hero{min-height:100svh;display:grid;grid-template-rows:1fr auto;padding:18vh clamp(20px,6vw,80px) 0;text-align:center}
+.hero .lineup{display:flex;justify-content:center;align-items:flex-end;margin-top:40px}
+.hero .lineup img{width:clamp(78px,17vw,250px);margin-inline:-1.6vw;transform-origin:bottom center}
+.hero .lineup img:nth-child(odd){transform:translateY(6%)}
+
+.side{max-width:560px}
+.night .side,.night.center>div{background:rgba(3,19,34,.55);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);padding:clamp(18px,3vw,32px);border-radius:22px}
+.side.right{margin-left:auto}
+.rv{opacity:0;transform:translateY(24px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+.lenses{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:28px}
+.lenses div{border:1px solid rgba(234,241,241,.22);border-radius:14px;padding:14px 16px;background:rgba(7,33,42,.35);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.lenses b{display:block;font-family:var(--serif);font-weight:400;font-size:22px}
+.lenses span{font-size:14px;opacity:.75}
+
+.map{margin-top:30px;border-radius:20px;background:rgba(245,240,230,.96);color:var(--ink);padding:24px;box-shadow:0 30px 80px -30px rgba(0,0,0,.6)}
+.map .t{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--teal)}
+.map h3{font-family:var(--serif);font-weight:400;font-size:26px;line-height:1.15;margin:12px 0 16px}
+.map dl{display:grid;grid-template-columns:110px 1fr;gap:10px 16px;margin:0;font-size:15px}
+.map dt{opacity:.6}
+.map dd{margin:0}
+.map .vis{margin-top:18px;padding-top:16px;border-top:1px solid #E2DACB;display:flex;align-items:center;gap:14px;font-size:14px}
+.map .bar{flex:1;height:6px;border-radius:9px;background:#E6DED0;overflow:hidden}
+.map .bar i{display:block;height:100%;width:64%;background:var(--teal);border-radius:9px}
+
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin-top:48px;text-align:left}
+.stats b{display:block;font-family:var(--serif);font-weight:350;font-size:clamp(36px,4.4vw,58px);line-height:1;color:var(--gold)}
+.stats span{display:block;margin-top:10px;opacity:.8}
+.stats small{display:block;margin-top:4px;opacity:.5;font-size:12.5px}
+@media (max-width:760px){.stats{grid-template-columns:1fr;gap:28px}.lenses{grid-template-columns:1fr}}
+
+.steps{list-style:none;padding:0;margin:36px 0 0;display:grid;gap:22px;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;gap:14px}
+.steps li::before{content:counter(s);width:34px;height:34px;border-radius:50%;border:1px solid rgba(234,241,241,.45);display:grid;place-items:center;font-size:14px}
+.steps h3{margin:4px 0 4px;font-size:17px;font-weight:600}
+.steps p{opacity:.75;font-size:15px}
+
+/* dawn: pricing on linen */
+.dawn{padding:16vh clamp(20px,6vw,80px) 10vh;color:var(--ink)}
+.dawn .head{text-align:center;max-width:820px;margin:0 auto 56px}
+.plans{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;max-width:1200px;margin:0 auto}
+.plan{background:rgba(255,253,248,.8);border:1px solid #E3D9C6;border-radius:22px;padding:24px;display:flex;flex-direction:column;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.plan h3{margin:0;font-family:var(--serif);font-weight:400;font-size:28px}
+.plan .s{opacity:.65;font-size:14px}
+.plan .p{margin-top:18px;font-family:var(--serif);font-size:38px;line-height:1;font-variant-numeric:lining-nums tabular-nums}
+.plan .p small{font-family:"DM Sans",sans-serif;font-size:14px;opacity:.65}
+.plan .was{opacity:.55;text-decoration:line-through;font-size:14px;margin-top:4px}
+.plan .a{font-size:13px;opacity:.7;margin-top:10px}
+.plan ul{list-style:none;padding:0;margin:18px 0 0;font-size:14px;display:grid;gap:7px}
+.plan li::before{content:"✦ ";color:var(--teal)}
+.plan.feat{background:var(--ink);color:#EAF1F1;border-color:var(--ink)}
+.plan.feat li::before{color:var(--gold)}
+@media (max-width:1000px){.plans{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.plans{grid-template-columns:1fr}}
+.terms{max-width:820px;margin:26px auto 0;font-size:13px;opacity:.65;text-align:center}
+
+footer{color:var(--ink);padding:30px clamp(20px,6vw,80px) 110px;display:flex;flex-wrap:wrap;gap:12px 24px;font-size:13.5px;border-top:1px solid rgba(19,35,42,.12)}
+footer nav{display:flex;gap:18px;margin-left:auto}
+footer a{text-decoration:none;opacity:.75}footer a:hover{opacity:1}
+
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<header id="hdr">
+  <img src="../shared/img/logo-steel.png" alt="RITON" width="87" height="19">
+  <a class="cta" href="#dawn">Opening offer</a>
+</header>
+
+<main>
+  <section class="hero" id="hero" data-tone="day">
+    <div>
+      <div class="k">See every room. All at once.</div>
+      <h1 style="margin-top:18px">Your people can already see it.</h1>
+      <p class="lede" style="margin-inline:auto">Performance and retention problems build quietly, long before they reach you. RITON turns what employees see and leaders can't into anonymous signals, patterns and plans.</p>
+      <div class="ctas" style="justify-content:center">
+        <a class="btn ghost" href="#night">Look up ↓</a>
+      </div>
+    </div>
+    <div class="lineup" aria-hidden="true">
+      <img src="../shared/img/orbit-1.png" alt=""><img src="../shared/img/orbit-2.png" alt=""><img src="../shared/img/orbit-3.png" alt=""><img src="../shared/img/orbit-4.png" alt=""><img src="../shared/img/orbit-5.png" alt="">
+    </div>
+  </section>
+
+  <section class="panel night" id="night" data-tone="night">
+    <div class="side rv">
+      <div class="k">Week 51 · 7:00pm</div>
+      <h2 style="margin-top:14px">Every week, small signals go up.</h2>
+      <p class="lede">Each one takes sixty seconds on any device. Each one is anonymous by architecture: no names stored, no raw submissions, no teams visible to anyone. Not even your company admin can trace them back.</p>
+    </div>
+  </section>
+
+  <section class="panel night" data-tone="night">
+    <div class="side right rv">
+      <h2>One star is a point. Several make a constellation.</h2>
+      <p class="lede">RITON reads every signal across four lenses at once, and finds the shapes no single manager could see from where they stand.</p>
+      <div class="lenses">
+        <div><b>Team</b><span>where it's happening</span></div>
+        <div><b>Seniority</b><span>who it's happening to</span></div>
+        <div><b>Category</b><span>what it's about</span></div>
+        <div><b>Manager</b><span>where it starts</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel night" data-tone="night">
+    <div class="side rv">
+      <h2>Every constellation comes with a map.</h2>
+      <div class="map">
+        <div class="t"><span>Finding · example</span><span>Priority 1</span></div>
+        <h3>"The Promotion Gap": senior people in three teams can't see a next step</h3>
+        <dl><dt>Owner</dt><dd>Chief People Officer</dd><dt>Plan</dt><dd>Publish the levels, add a progression review, name a sponsor for each senior.</dd><dt>Timeline</dt><dd>60 days</dd><dt>Success</dt><dd>Progression signals fall quarter on quarter</dd></dl>
+        <div class="vis"><span>Health score</span><span class="bar"><i></i></span><b>64</b></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel night center" data-tone="night">
+    <div class="rv" style="max-width:1100px">
+      <h2>Seen from the ground, it looks like this.</h2>
+      <div class="stats">
+        <div><b>6–9 months</b><span>of salary: the average cost to replace an employee</span><small>Workable</small></div>
+        <div><b>~18%</b><span>of salary lost to disengagement-driven productivity gaps</span><small>Gallup research</small></div>
+        <div><b>60%</b><span>of employees have never spoken up about workplace issues</span><small>Harvard Business Review</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel night" data-tone="night">
+    <div class="side right rv">
+      <h2>From signal to sunrise.</h2>
+      <ol class="steps">
+        <li><div><h3>Employees share freely</h3><p>There's no risk, so you get the real view instead of the version that's safe to say in a town hall.</p></div></li>
+        <li><div><h3>RITON finds the pattern</h3><p>It clusters submissions weekly and ranks findings by impact, with a root cause rather than a symptom.</p></div></li>
+        <li><div><h3>The right leader acts</h3><p>The plan goes to whoever can execute it. When things change, employees see it in their outcomes feed.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="dawn" id="dawn" data-tone="day">
+    <div class="head">
+      <div class="k">Opening offer · before the January 2027 launch</div>
+      <h2 style="margin-top:14px">Your team has something to say this week.</h2>
+      <p class="lede" style="margin-inline:auto">Get 40% off your first commitment. We're onboarding a small first cohort of UK companies. Built in the UK, hosted in the EU, GDPR-native from day one.</p>
+    </div>
+    <div class="plans">
+      <div class="plan"><h3>Starter</h3><div class="s">0–49 employees</div><div class="p">£239.40<small> /mo</small></div><div class="was">£399/month</div><div class="a">Annual: £2,394 first year, then £3,990/year</div>
+        <ul><li>Unlimited employee submissions</li><li>Weekly AI analysis</li><li>Prioritised action plans</li><li>Manager routing</li><li>Organisational health score</li><li>Employee outcomes feed</li></ul></div>
+      <div class="plan feat"><h3>Growth</h3><div class="s">50–199 employees</div><div class="p">£479.40<small> /mo</small></div><div class="was">£799/month</div><div class="a">Annual: £4,794 first year, then £7,990/year</div>
+        <ul><li>Everything in Starter</li><li>Multi-team intelligence</li><li>Cross-team pattern analysis</li><li>Advanced manager routing</li></ul></div>
+      <div class="plan"><h3>Scale</h3><div class="s">200–499 employees</div><div class="p">£959.40<small> /mo</small></div><div class="was">£1,599/month</div><div class="a">Annual: £9,594 first year, then £15,990/year</div>
+        <ul><li>Everything in Growth</li><li>Organisation-wide synthesis</li><li>Senior leadership dashboard</li><li>Priority support</li></ul></div>
+      <div class="plan"><h3>Enterprise</h3><div class="s">500+ employees</div><div class="p">Custom</div><div class="was">&nbsp;</div><div class="a">Shaped around your organisation</div>
+        <ul><li>Everything in Scale</li><li>Bespoke implementation</li><li>Dedicated success manager</li><li>SLA and compliance options</li></ul></div>
+    </div>
+    <p class="terms">Monthly plans have a minimum initial commitment of 3 months, then roll monthly. Annual plans cover 12 months for the price of 10, including renewals. The 40% opening discount applies only to the first commitment; normal pricing applies after that. Renewal and cancellation terms are confirmed before commitment.</p>
+    <div class="ctas" style="justify-content:center">
+      <a class="btn" style="background:var(--ink);color:#F5F0E6" href="https://app.riton.co.uk/signup">Create company account</a>
+      <a class="btn ghost" href="https://calendly.com/nexus-kcg/30min" target="_blank" rel="noopener">Book a 20-minute call</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span>© 2026 NexusKCG Ltd. Anonymous intelligence. Real change.</span>
+  <nav aria-label="Footer"><a href="https://app.riton.co.uk/auth">Sign in</a><a href="https://riton.co.uk/faq">FAQ</a><a href="https://riton.co.uk/legal#privacy">Privacy</a><a href="https://riton.co.uk/legal#terms">Terms</a></nav>
+</footer>
+
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const cv = document.getElementById('sky'), ctx = cv.getContext('2d');
+let W = 0, H = 0, dpr = 1;
+
+// Seeded random so the sky is the same on every visit
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const comments = ['Scope changes every Thursday', 'No path past senior', 'My 1:1 keeps getting cancelled', 'Feedback goes nowhere', 'Meetings eat the whole day', 'Good ideas get buried', 'Onboarding felt rushed', 'Too many last-minute changes', 'We promise what we haven\'t built', 'Nobody explains the targets', 'Recognition is inconsistent', 'Hiring is slowing us down', 'Leadership feels far away', 'Handover from sales is broken'];
+const stars = Array.from({ length: 170 }, (_, i) => ({ x: rnd(), y: rnd() * .92, r: .5 + rnd() * 1.4, tw: rnd() * 6.28, label: i < comments.length ? comments[i] : null }));
+// Three constellations (normalised coordinates) that draw in as patterns are found
+const groups = [
+  { name: 'The Thursday Scope', pts: [[.12, .2], [.19, .13], [.27, .18], [.25, .29], [.16, .31]] },
+  { name: 'The Promotion Gap', pts: [[.62, .1], [.7, .17], [.79, .12], [.86, .21], [.78, .3], [.68, .27]] },
+  { name: 'The Silent One-to-One', pts: [[.4, .5], [.48, .43], [.56, .52], [.5, .62], [.42, .6]] },
+];
+const lerp = (a, b, t) => a + (b - a) * t;
+const clamp = (v) => Math.max(0, Math.min(1, v));
+const mix = (c1, c2, t) => `rgb(${c1.map((c, i) => Math.round(lerp(c, c2[i], t))).join(',')})`;
+const DUSK_TOP = [196, 222, 226], DUSK_BOT = [247, 236, 214], NIGHT_TOP = [3, 19, 34], NIGHT_BOT = [12, 48, 60], DAWN_TOP = [246, 238, 224], DAWN_BOT = [250, 226, 186];
+
+function size() {
+  dpr = Math.min(2, devicePixelRatio || 1);
+  W = innerWidth; H = innerHeight;
+  cv.width = W * dpr; cv.height = H * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+
+const heroEl = document.getElementById('hero'), dawnEl = document.getElementById('dawn');
+let nightIn = 0, dawnIn = 0, mid = 0;
+function readScroll() {
+  const vh = innerHeight, hb = heroEl.getBoundingClientRect().bottom, dt = dawnEl.getBoundingClientRect().top;
+  nightIn = clamp(1 - (hb - vh * .35) / (vh * .55));   // dusk → night as the hero leaves
+  dawnIn = clamp((vh - dt) / (vh * .75));             // night → dawn as pricing arrives
+  const start = heroEl.offsetTop + heroEl.offsetHeight - vh * .4, end = dawnEl.offsetTop - vh * .6;
+  mid = clamp((scrollY - start) / Math.max(1, end - start)); // progress through the night panels
+}
+
+function draw(time) {
+  const night = nightIn * (1 - dawnIn);
+  const dawn = dawnIn > 0;
+  const top = dawn ? mix(DAWN_TOP, NIGHT_TOP, night) : mix(DUSK_TOP, NIGHT_TOP, night);
+  const bot = dawn ? mix(DAWN_BOT, NIGHT_BOT, night) : mix(DUSK_BOT, NIGHT_BOT, night);
+  const g = ctx.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, top); g.addColorStop(1, bot);
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+
+  const starA = nightIn * (1 - dawnIn);
+  const labelA = clamp(mid / .08) * (1 - clamp((mid - .22) / .08));
+  const linkT = clamp((mid - .2) / .3);   // constellation lines draw in
+  const dim = 1 - .55 * linkT;           // background stars dim as patterns emerge
+  const t = time / 1000;
+
+  ctx.font = '500 11px "DM Sans", system-ui, sans-serif';
+  for (const s of stars) {
+    const tw = reduce ? 1 : .7 + .3 * Math.sin(t * 1.3 + s.tw);
+    const a = starA * tw * dim;
+    if (a <= .01) continue;
+    const x = s.x * W, y = s.y * H;
+    ctx.fillStyle = `rgba(236,244,244,${a})`;
+    ctx.beginPath(); ctx.arc(x, y, s.r, 0, 6.283); ctx.fill();
+    if (s.label && labelA > .01 && W > 640) {
+      ctx.fillStyle = `rgba(236,244,244,${labelA * .7})`;
+      ctx.fillText(s.label, x + 6, y + 4);
+    }
+  }
+
+  if (linkT > 0) {
+    groups.forEach((gr, gi) => {
+      const local = clamp(linkT * 1.6 - gi * .3);
+      if (local <= 0) return;
+      const pts = gr.pts.map(([x, y]) => [x * W, y * H]);
+      const segs = pts.length - 1, drawn = local * segs;
+      ctx.strokeStyle = `rgba(232,181,74,${.75 * starA})`; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.moveTo(...pts[0]);
+      for (let i = 1; i <= segs; i++) {
+        const f = clamp(drawn - (i - 1));
+        if (f <= 0) break;
+        ctx.lineTo(lerp(pts[i - 1][0], pts[i][0], f), lerp(pts[i - 1][1], pts[i][1], f));
+      }
+      ctx.stroke();
+      pts.forEach(([x, y]) => {
+        ctx.fillStyle = `rgba(255,224,150,${starA})`;
+        ctx.beginPath(); ctx.arc(x, y, 2.6, 0, 6.283); ctx.fill();
+        ctx.fillStyle = `rgba(232,181,74,${.18 * starA})`;
+        ctx.beginPath(); ctx.arc(x, y, 9, 0, 6.283); ctx.fill();
+      });
+      if (local > .9) {
+        const [lx, ly] = pts.reduce((m, q) => (q[1] > m[1] ? q : m));
+        ctx.fillStyle = `rgba(255,224,150,${starA * clamp((local - .9) * 10)})`;
+        ctx.font = 'italic 400 15px Fraunces, Georgia, serif';
+        ctx.fillText(gr.name, lx - 30, ly + 26);
+        ctx.font = '500 11px "DM Sans", system-ui, sans-serif';
+      }
+    });
+  }
+}
+
+// Header + section tone follow the sky
+const hdr = document.getElementById('hdr');
+function tone() {
+  hdr.classList.toggle('night', nightIn * (1 - dawnIn) > .5);
+}
+
+let needs = true;
+function loop(time) {
+  if (needs || !reduce) { draw(time); needs = false; }
+  requestAnimationFrame(loop);
+}
+addEventListener('scroll', () => { readScroll(); tone(); needs = true; }, { passive: true });
+addEventListener('resize', () => { size(); readScroll(); needs = true; });
+size(); readScroll(); tone();
+requestAnimationFrame(loop);
+
+const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .2 });
+document.querySelectorAll('.rv').forEach((el) => io.observe(el));
+</script>
+<script src="../shared/switcher.js" defer></script>
+</body>
+</html>

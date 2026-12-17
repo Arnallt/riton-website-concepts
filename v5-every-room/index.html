@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>RITON: see every room, all at once</title>
+<meta name="description" content="Every room in your company knows something. RITON sees every room at once and sends the plan to the one that can fix it.">
+<link rel="icon" href="../shared/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--night:#0A1F26;--facade:#12313A;--win:#18414C;--lit:#F7EBD2;--glow:#F3C567;--ink:#0E1C21;--linen:#F3EFE6;--teal:#2C7A8C;--mustard:#E2A93B;--rust:#C0392B}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--night);color:#E8EEEE;font:400 16px/1.55 "Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--glow);outline-offset:3px}
+p{margin:0}
+h1,h2,h3{margin:0;letter-spacing:-.025em;line-height:1.02;text-wrap:balance}
+
+.top{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:16px clamp(18px,3vw,36px);background:linear-gradient(var(--night),rgba(10,31,38,0))}
+.top img{height:19px;width:auto}
+.top a{font-weight:600;font-size:14px;text-decoration:none;background:var(--glow);color:var(--ink);padding:9px 14px;border-radius:8px}
+
+/* story: sticky building + scrolling steps */
+.story{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:0 clamp(20px,4vw,64px);padding:0 clamp(18px,4vw,56px)}
+.stage{position:sticky;top:0;height:100svh;display:grid;place-items:center;padding:70px 0 24px}
+.steps{padding:30vh 0 40vh}
+.step{min-height:78vh;display:flex;flex-direction:column;justify-content:center;opacity:.25;transition:opacity .5s}
+.step.on{opacity:1}
+.step .where{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--glow)}
+.step h2{font-size:clamp(32px,4.2vw,60px);font-weight:600;margin-top:12px}
+.step p{font-size:clamp(16px,1.4vw,19px);color:#A8BCC0;margin-top:16px;max-width:30em}
+.step blockquote{margin:18px 0 0;font-size:clamp(22px,2.4vw,30px);font-weight:500;line-height:1.2;color:#fff;border-left:3px solid var(--glow);padding-left:16px}
+
+/* the building */
+.building{width:min(100%,560px,calc((100svh - 120px) * .55));position:relative}
+.roof{display:flex;justify-content:center;margin-bottom:-2px}
+.sign{background:#0E262E;border:2px solid #26505B;border-bottom:0;padding:8px 16px 6px;border-radius:10px 10px 0 0;font-weight:700;letter-spacing:.2em;font-size:clamp(10px,1.4vw,13px);color:#4C7782;display:flex;gap:12px;align-items:center;transition:color .6s,text-shadow .6s}
+.sign b{font-variant-numeric:tabular-nums;color:inherit;letter-spacing:0;font-size:1.25em}
+.building.all .sign{color:var(--glow);text-shadow:0 0 14px rgba(243,197,103,.55)}
+.facade{background:var(--facade);border:2px solid #26505B;border-radius:6px 6px 0 0;padding:clamp(6px,1.4vw,12px);display:grid;grid-template-columns:1fr 1fr;gap:clamp(6px,1.2vw,10px);position:relative}
+.floor-label{position:absolute;left:-30px;font-size:11px;color:#4C7782;font-weight:600;transform:translateY(-50%)}
+.room{position:relative;aspect-ratio:1.55;background:var(--win);border-radius:4px;overflow:hidden;transition:background .6s,box-shadow .6s,opacity .6s}
+.room::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(33.3% - 1px),rgba(10,31,38,.55) calc(33.3% - 1px) 33.3%);pointer-events:none;opacity:.6;transition:opacity .6s}
+.room .name{position:absolute;left:8px;top:6px;font-size:clamp(9px,1.1vw,11.5px);font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#4C7782;z-index:2;transition:color .6s}
+.room img{position:absolute;bottom:0;left:50%;width:46%;transform:translate(-50%,12%);opacity:0;transition:opacity .6s,transform .6s}
+.room .bubble{position:absolute;right:6px;top:24%;max-width:52%;background:#fff;color:var(--ink);font-size:clamp(8.5px,1.05vw,11.5px);line-height:1.25;font-weight:500;padding:6px 8px;border-radius:8px 8px 2px 8px;opacity:0;transform:scale(.9);transform-origin:bottom right;transition:opacity .4s .2s,transform .4s .2s;z-index:2}
+.room.lit{background:var(--lit);box-shadow:0 0 0 1px #F9DFA6,0 0 34px rgba(243,197,103,.35)}
+.room.lit::after{opacity:.12}
+.room.lit .name{color:#7A6A4A}
+.room.lit img{opacity:1;transform:translate(-50%,6%)}
+.room.talk .bubble{opacity:1;transform:none}
+.room.dim{opacity:.45}
+.room.target{box-shadow:0 0 0 3px var(--glow),0 0 50px rgba(243,197,103,.6)}
+.ground{height:10px;background:#26505B;border-radius:0 0 4px 4px;margin:0 -12px}
+svg.links{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3;overflow:visible}
+svg.links path{fill:none;stroke:var(--rust);stroke-width:2.5;stroke-dasharray:6 6;stroke-linecap:round;opacity:0;transition:opacity .6s}
+.building.links-on svg.links path{opacity:.9;animation:march 1.2s linear infinite}
+@keyframes march{to{stroke-dashoffset:-24}}
+.legend{position:absolute;right:0;bottom:-30px;font-size:12px;color:#E99080;opacity:0;transition:opacity .6s}
+.building.links-on .legend{opacity:1}
+
+.plancard{margin-top:22px;background:var(--linen);color:var(--ink);border-radius:14px;padding:18px 20px;max-width:460px}
+.plancard dl{display:grid;grid-template-columns:92px 1fr;gap:6px 14px;margin:10px 0 0;font-size:14.5px}
+.plancard dt{color:#6B716F}.plancard dd{margin:0}
+.plancard .h{font-weight:600;font-size:17px;line-height:1.25}
+
+@media (max-width:900px){
+  .story{grid-template-columns:1fr;padding:0 16px}
+  .stage{height:56svh;padding:64px 0 8px;z-index:5;background:linear-gradient(var(--night) 85%,rgba(10,31,38,0))}
+  .building{width:min(100%,calc((56svh - 84px) * .55))}
+  .floor-label{display:none}
+  .steps{padding:6vh 0 30vh}
+  .step{min-height:60svh;justify-content:flex-start;padding-top:4vh}
+}
+
+/* after the story */
+.light{background:var(--linen);color:var(--ink)}
+.sec{padding:120px clamp(20px,5vw,72px)}
+.wrap{max-width:1160px;margin:0 auto}
+.k{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--teal)}
+.sec h2{font-size:clamp(34px,4.6vw,62px);font-weight:600;margin-top:12px;max-width:18ch}
+.lede{color:#5D6461;font-size:18px;margin-top:16px;max-width:36em}
+
+.directory{margin-top:56px;border-top:2px solid var(--ink)}
+.dir{display:grid;grid-template-columns:90px 1fr 1.4fr;gap:20px;padding:20px 0;border-bottom:1px solid #D8D2C5;align-items:baseline}
+.dir .fl{font-size:28px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--teal)}
+.dir h3{font-size:20px;font-weight:600;letter-spacing:-.01em}
+.dir p{color:#5D6461}
+@media (max-width:720px){.dir{grid-template-columns:60px 1fr}.dir p{grid-column:2}}
+
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:56px}
+.stat{background:#fff;border-radius:16px;padding:24px;border:1px solid #E2DCCF}
+.stat b{display:block;font-size:clamp(30px,3.4vw,44px);font-weight:700;letter-spacing:-.03em}
+.stat span{display:block;color:#5D6461;margin-top:6px}
+.stat small{display:block;color:#8D918C;font-size:12px;margin-top:8px}
+@media (max-width:760px){.stats{grid-template-columns:1fr}}
+
+/* lift: pick a floor = pick a plan */
+.lift{display:grid;grid-template-columns:auto 1fr;gap:clamp(20px,4vw,48px);margin-top:56px;align-items:start}
+.panel{background:#1A2A2F;border-radius:20px;padding:18px;display:grid;gap:10px;box-shadow:inset 0 2px 0 #2C4047}
+.panel button{all:unset;cursor:pointer;width:clamp(64px,8vw,84px);aspect-ratio:1;border-radius:50%;background:#2A3C42;color:#C9D6D8;display:grid;place-items:center;text-align:center;font-weight:700;font-size:13px;line-height:1.1;box-shadow:inset 0 -3px 0 #16252A;transition:background .2s,color .2s,box-shadow .2s}
+.panel button small{display:block;font-weight:500;font-size:10.5px;opacity:.75;margin-top:2px}
+.panel button[aria-pressed=true]{background:var(--glow);color:var(--ink);box-shadow:0 0 18px rgba(243,197,103,.6),inset 0 -3px 0 #c99b3e}
+.panel button:focus-visible{outline:2px solid var(--glow);outline-offset:3px}
+.display{background:#fff;border:1px solid #E2DCCF;border-radius:20px;padding:clamp(22px,3vw,36px);min-height:100%}
+.display .lcd{display:inline-block;font-weight:700;font-variant-numeric:tabular-nums;background:var(--ink);color:var(--glow);padding:4px 10px;border-radius:6px;font-size:13px;letter-spacing:.12em}
+.display h3{font-size:clamp(28px,3.2vw,40px);font-weight:600;margin-top:14px}
+.display .size{color:#5D6461}
+.display .price{font-size:clamp(40px,5vw,60px);font-weight:700;letter-spacing:-.03em;margin-top:18px;font-variant-numeric:tabular-nums}
+.display .price small{font-size:16px;font-weight:500;color:#5D6461;letter-spacing:0}
+.display .was{color:#8D918C;text-decoration:line-through}
+.display .ann{color:#5D6461;margin-top:8px;font-size:15px}
+.display ul{list-style:none;padding:0;margin:22px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:8px 20px;font-size:15px}
+.display li::before{content:"■ ";color:var(--teal);font-size:10px;vertical-align:2px}
+@media (max-width:640px){.lift{grid-template-columns:1fr}.panel{grid-template-columns:repeat(4,1fr);justify-items:center}.display ul{grid-template-columns:1fr}}
+.terms{color:#6B716F;font-size:13px;margin-top:22px;max-width:860px}
+.btn{display:inline-flex;align-items:center;height:50px;padding:0 22px;border-radius:10px;font-weight:600;text-decoration:none}
+.btn.dark{background:var(--ink);color:#fff}
+.btn.out{border:1.5px solid var(--ink)}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+
+.end{background:var(--night);text-align:center;padding:140px 20px}
+.end h2{font-size:clamp(36px,5.4vw,72px);font-weight:600;max-width:16ch;margin:0 auto}
+.end p{color:#A8BCC0;margin-top:16px;font-size:18px}
+.end .ctas{justify-content:center}
+.end .btn.dark{background:var(--glow);color:var(--ink)}
+.end .btn.out{border-color:#5D7E86;color:#fff}
+
+footer{background:var(--night);color:#6F8A90;font-size:13.5px;padding:24px clamp(20px,5vw,72px) 110px;display:flex;flex-wrap:wrap;gap:12px 24px;border-top:1px solid #1C3B44}
+footer nav{display:flex;gap:18px;margin-left:auto}
+footer a{text-decoration:none}footer a:hover{color:#fff}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <img src="../shared/img/logo-linen.png" alt="RITON" width="87" height="19">
+  <a href="#plans">Opening offer: 40% off</a>
+</header>
+
+<main>
+  <div class="story">
+    <div class="stage">
+      <div class="building" id="building" role="img" aria-label="Cross-section of an office building. Rooms light up one by one as each team's concern is heard, then all at once.">
+        <div class="roof"><div class="sign">RITON · HEALTH <b id="score">--</b></div></div>
+        <div class="facade" id="facade">
+          <div class="room" data-room="board"><span class="name">4F · Leadership</span><img src="../shared/img/geo-3.png" alt=""><span class="bubble">Everything looks fine from here.</span></div>
+          <div class="room" data-room="product"><span class="name">4F · Product</span><img src="../shared/img/orbit-4.png" alt=""><span class="bubble">My 1:1 has been cancelled nine weeks running.</span></div>
+          <div class="room" data-room="eng"><span class="name">3F · Engineering</span><img src="../shared/img/geo-4.png" alt=""><span class="bubble">Scope changes every Thursday.</span></div>
+          <div class="room" data-room="design"><span class="name">3F · Design</span><img src="../shared/img/orbit-1.png" alt=""></div>
+          <div class="room" data-room="cs"><span class="name">2F · Customer Success</span><img src="../shared/img/geo-2.png" alt=""><span class="bubble">We promise what we haven't built.</span></div>
+          <div class="room" data-room="mkt"><span class="name">2F · Marketing</span><img src="../shared/img/orbit-3.png" alt=""></div>
+          <div class="room" data-room="sales"><span class="name">1F · Sales</span><img src="../shared/img/geo-5.png" alt=""><span class="bubble">Nobody explains how targets are set.</span></div>
+          <div class="room" data-room="fin"><span class="name">1F · Finance</span><img src="../shared/img/orbit-2.png" alt=""></div>
+          <div class="room" data-room="ops"><span class="name">GF · Operations</span><img src="../shared/img/geo-1.png" alt=""><span class="bubble">"Next cycle," three cycles running.</span></div>
+          <div class="room" data-room="people"><span class="name">GF · People</span><img src="../shared/img/orbit-5.png" alt=""></div>
+          <svg class="links" id="links" aria-hidden="true"><path id="linkPath" d=""/></svg>
+        </div>
+        <div class="ground"></div>
+        <div class="legend">Pattern: delivery promises, across 3 floors</div>
+      </div>
+    </div>
+
+    <div class="steps">
+      <section class="step" data-light="" data-talk="">
+        <div class="where">6:04pm · Every floor</div>
+        <h1 style="font-size:clamp(38px,5vw,72px);font-weight:600;margin-top:12px">Every room in your company knows something.</h1>
+        <p>Performance and retention problems build quietly inside teams, long before they reach you. By the time they surface, the damage is done.</p>
+      </section>
+      <section class="step" data-light="eng" data-talk="eng">
+        <div class="where">Third floor · Engineering</div>
+        <h2>The sprint changes, again.</h2>
+        <blockquote>"Scope changes every Thursday, and nobody says why."</blockquote>
+      </section>
+      <section class="step" data-light="eng cs" data-talk="cs">
+        <div class="where">Second floor · Customer Success</div>
+        <h2>The promise lands on someone else's desk.</h2>
+        <blockquote>"We promise what we haven't built. I take the call when it breaks."</blockquote>
+      </section>
+      <section class="step" data-light="eng cs sales" data-talk="sales">
+        <div class="where">First floor · Sales</div>
+        <h2>The target arrives without a reason.</h2>
+        <blockquote>"Nobody explains how targets are set."</blockquote>
+      </section>
+      <section class="step" data-light="eng cs sales product ops" data-talk="product ops">
+        <div class="where">Fourth floor & ground floor</div>
+        <h2>Two more rooms, two more things nobody says out loud.</h2>
+        <p>60% of employees have never spoken up about workplace issues. Not because they don't care, but because their name would be on it.</p>
+      </section>
+      <section class="step" data-light="board" data-talk="board" data-dim="1">
+        <div class="where">Fourth floor · Leadership</div>
+        <h2>From the top floor, you see none of it.</h2>
+        <p>Annual surveys age fast. Exit interviews are a post-mortem. Town halls only surface what's safe to ask in public.</p>
+      </section>
+      <section class="step" data-light="all" data-talk="" data-links="1">
+        <div class="where">RITON · weekly</div>
+        <h2>See every room. All at once.</h2>
+        <p>Anonymous signals from every floor, read across team, seniority, category and manager together. Three rooms, one root cause, which no single manager could see from their own floor.</p>
+      </section>
+      <section class="step" data-light="all" data-talk="" data-target="eng">
+        <div class="where">Routed · Head of Engineering</div>
+        <h2>Then the plan goes to the room that can fix it.</h2>
+        <div class="plancard">
+          <div class="h">Delivery promises are made before scope is agreed</div>
+          <dl><dt>Owner</dt><dd>Head of Engineering, with Sales</dd><dt>Plan</dt><dd>Lock scope at planning; product sign-off before commitments; weekly intake review</dd><dt>Timeline</dt><dd>30 days</dd><dt>Success</dt><dd>Mid-sprint changes halve</dd></dl>
+        </div>
+        <p style="font-size:13px">Example finding for illustration.</p>
+      </section>
+    </div>
+  </div>
+
+  <section class="light sec">
+    <div class="wrap">
+      <div class="k">Floor directory</div>
+      <h2>Everything RITON does, floor by floor.</h2>
+      <p class="lede">Anonymous by architecture: names are never stored with submissions, not even your company admin can see the exact words, and patterns are shown, never individuals.</p>
+      <div class="directory">
+        <div class="dir"><div class="fl">GF</div><h3>Anonymous by architecture</h3><p>Identity separation is built into the system, not set in a policy. Submissions and identities never touch.</p></div>
+        <div class="dir"><div class="fl">1F</div><h3>Cross-dimension analysis</h3><p>Team, seniority, category and manager read together, to find what sits where they intersect.</p></div>
+        <div class="dir"><div class="fl">2F</div><h3>Routed to the right person</h3><p>Each plan goes to whoever has the scope to fix it, not to a general inbox.</p></div>
+        <div class="dir"><div class="fl">3F</div><h3>Built-in implementation plans</h3><p>Concrete steps, an owner role, a realistic timeline and a measurable success metric.</p></div>
+        <div class="dir"><div class="fl">4F</div><h3>Continuous pulse</h3><p>A weekly rhythm instead of an annual guess, with a trend line that flags decline while there's time to act.</p></div>
+        <div class="dir"><div class="fl">Roof</div><h3>Organisational health score</h3><p>A single 1–100 score, updated weekly: how the organisation feels, and whether it's improving.</p></div>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>6–9 months' salary</b><span>Average cost to replace an employee</span><small>Workable</small></div>
+        <div class="stat"><b>~18% of salary</b><span>Lost to disengagement-driven productivity gaps</span><small>Gallup research</small></div>
+        <div class="stat"><b>60% of employees</b><span>Have never spoken up about workplace issues</span><small>Harvard Business Review</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="light sec" id="plans" style="padding-top:20px">
+    <div class="wrap">
+      <div class="k">Pick your floor</div>
+      <h2>How big is your building?</h2>
+      <p class="lede">Opening offer: 40% off your first commitment, for a small first cohort of UK companies before the January 2027 launch.</p>
+      <div class="lift">
+        <div class="panel" role="group" aria-label="Choose company size">
+          <button type="button" data-tier="0" aria-pressed="false">0–49<small>people</small></button>
+          <button type="button" data-tier="1" aria-pressed="true">50–199<small>people</small></button>
+          <button type="button" data-tier="2" aria-pressed="false">200–499<small>people</small></button>
+          <button type="button" data-tier="3" aria-pressed="false">500+<small>people</small></button>
+        </div>
+        <div class="display" aria-live="polite">
+          <span class="lcd" id="dLcd">FLOOR 1</span>
+          <h3 id="dName">Growth</h3>
+          <div class="size" id="dSize">50–199 employees</div>
+          <div class="price" id="dPrice"></div>
+          <div class="was" id="dWas"></div>
+          <div class="ann" id="dAnn"></div>
+          <ul id="dList"></ul>
+          <div class="ctas"><a class="btn dark" id="dCta" href="https://app.riton.co.uk/signup">Get started</a><a class="btn out" href="https://calendly.com/nexus-kcg/30min" target="_blank" rel="noopener">Book a 20-minute call</a></div>
+        </div>
+      </div>
+      <p class="terms">Monthly plans have a minimum initial commitment of 3 months, then roll monthly. Annual plans cover 12 months for the price of 10, including renewals. The 40% opening discount applies only to the first commitment; normal pricing applies after that. Renewal and cancellation terms are confirmed before commitment.</p>
+    </div>
+  </section>
+
+  <section class="end">
+    <h2>Your team has something to say this week.</h2>
+    <p>Give them the channel. We'll give you the read.</p>
+    <div class="ctas"><a class="btn dark" href="https://app.riton.co.uk/signup">Create company account</a><a class="btn out" href="https://riton.co.uk/demo">Try the live demo</a></div>
+  </section>
+</main>
+
+<footer>
+  <span>© 2026 NexusKCG Ltd. Built in the UK. Hosted in the EU. GDPR-native from day one.</span>
+  <nav aria-label="Footer"><a href="https://app.riton.co.uk/auth">Sign in</a><a href="https://riton.co.uk/faq">FAQ</a><a href="https://riton.co.uk/legal#privacy">Privacy</a><a href="https://riton.co.uk/legal#terms">Terms</a></nav>
+</footer>
+
+<script>
+const building = document.getElementById('building');
+const rooms = [...document.querySelectorAll('.room')];
+const byName = (n) => rooms.find((r) => r.dataset.room === n);
+const score = document.getElementById('score');
+
+// Draw the pattern line through the three linked rooms
+function drawLinks() {
+  const f = document.getElementById('facade').getBoundingClientRect();
+  const pts = ['eng', 'cs', 'sales'].map((n) => { const r = byName(n).getBoundingClientRect(); return [r.left - f.left + r.width * .5, r.top - f.top + r.height * .45]; });
+  document.getElementById('linkPath').setAttribute('d', `M${pts[0]} Q${pts[0][0] + 70},${(pts[0][1] + pts[1][1]) / 2} ${pts[1]} T${pts[2]}`);
+}
+
+function apply(step) {
+  const light = step.dataset.light, talk = (step.dataset.talk || '').split(' ').filter(Boolean);
+  const all = light === 'all';
+  const lit = all ? rooms.map((r) => r.dataset.room) : light.split(' ').filter(Boolean);
+  rooms.forEach((r) => {
+    const n = r.dataset.room;
+    r.classList.toggle('lit', lit.includes(n));
+    r.classList.toggle('talk', talk.includes(n));
+    r.classList.toggle('dim', !!step.dataset.dim && n !== 'board');
+    r.classList.toggle('target', step.dataset.target === n);
+  });
+  building.classList.toggle('all', all);
+  building.classList.toggle('links-on', !!step.dataset.links || !!step.dataset.target);
+  score.textContent = all ? '64' : '--';
+  if (all) drawLinks();
+}
+
+const steps = [...document.querySelectorAll('.step')];
+const io = new IntersectionObserver((entries) => {
+  entries.forEach((e) => {
+    if (!e.isIntersecting) return;
+    steps.forEach((s) => s.classList.toggle('on', s === e.target));
+    apply(e.target);
+  });
+}, { rootMargin: '-45% 0px -45% 0px' });
+steps.forEach((s) => io.observe(s));
+addEventListener('resize', () => { if (building.classList.contains('all')) drawLinks(); });
+
+// Lift panel = pricing
+const tiers = [
+  { lcd: 'GROUND', name: 'Starter', size: '0–49 employees', price: '£239.40<small> /month</small>', was: '£399/month', ann: 'First 3-month commitment. Annual: £2,394 for your first year, then £3,990/year.', list: ['Unlimited employee submissions', 'Weekly AI analysis', 'Prioritised action plans', 'Manager routing', 'Organisational health score', 'Employee outcomes feed'] },
+  { lcd: 'FLOOR 1', name: 'Growth', size: '50–199 employees', price: '£479.40<small> /month</small>', was: '£799/month', ann: 'First 3-month commitment. Annual: £4,794 for your first year, then £7,990/year.', list: ['Everything in Starter', 'Multi-team intelligence', 'Cross-team pattern analysis', 'Advanced manager routing'] },
+  { lcd: 'FLOOR 2', name: 'Scale', size: '200–499 employees', price: '£959.40<small> /month</small>', was: '£1,599/month', ann: 'First 3-month commitment. Annual: £9,594 for your first year, then £15,990/year.', list: ['Everything in Growth', 'Organisation-wide synthesis', 'Senior leadership dashboard', 'Priority support'] },
+  { lcd: 'PENTHOUSE', name: 'Enterprise', size: '500+ employees', price: 'Custom pricing', was: '', ann: 'Shaped around your organisation.', list: ['Everything in Scale', 'Bespoke implementation', 'Dedicated success manager', 'SLA and compliance options'], cta: ['Get in touch', 'https://calendly.com/nexus-kcg/30min'] },
+];
+const $ = (id) => document.getElementById(id);
+function pick(i) {
+  const t = tiers[i];
+  document.querySelectorAll('.panel button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.tier == i));
+  $('dLcd').textContent = t.lcd; $('dName').textContent = t.name; $('dSize').textContent = t.size;
+  $('dPrice').innerHTML = t.price; $('dWas').textContent = t.was; $('dAnn').textContent = t.ann;
+  $('dList').innerHTML = t.list.map((l) => `<li>${l}</li>`).join('');
+  const [label, href] = t.cta || ['Get started', 'https://app.riton.co.uk/signup'];
+  $('dCta').textContent = label; $('dCta').href = href;
+}
+document.querySelectorAll('.panel button').forEach((b) => b.addEventListener('click', () => pick(+b.dataset.tier)));
+pick(1);
+</script>
+<script src="../shared/switcher.js" defer></script>
+</body>
+</html>

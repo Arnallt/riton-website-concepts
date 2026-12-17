@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>RITON: know which team you're about to lose</title>
+<meta name="description" content="RITON collects anonymous employee signals, finds patterns and delivers prioritised action plans to leaders who can act on them.">
+<link rel="icon" href="../shared/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F5F4EF;--paper:#FFFFFF;--ink:#0E1A1E;--muted:#5E625F;--line:#DDD9CF;--teal:#2C7A8C;--teal-d:#1F5E6C;--navy:#07212A;--mustard:#E2A93B;--rust:#C0392B;--r:12px;
+  --mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 Geist,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{width:min(1160px,100% - 40px);margin-inline:auto}
+.num{font-variant-numeric:tabular-nums}
+.mono{font-family:var(--mono)}
+.eyebrow{font:500 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--teal)}
+h1,h2,h3{margin:0;letter-spacing:-.02em;line-height:1.08;text-wrap:balance}
+h2{font-size:clamp(28px,4vw,44px);font-weight:600}
+p{margin:0}
+.btn{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 18px;border-radius:10px;font-weight:600;font-size:15px;text-decoration:none;transition:background .15s,transform .1s}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:var(--teal);color:#fff}.btn-primary:hover{background:var(--teal-d)}
+.btn-ghost{border:1px solid var(--line);background:var(--paper)}.btn-ghost:hover{border-color:#bdb8ab}
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+
+/* offer bar + nav */
+.offer{background:var(--navy);color:#E9EEF0;font-size:13.5px;text-align:center;padding:9px 16px}
+.offer a{color:#9FD3DF;text-underline-offset:3px}
+header.nav{position:sticky;top:0;z-index:20;background:rgba(245,244,239,.86);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid transparent;transition:border-color .2s}
+header.nav.scrolled{border-color:var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:28px;height:64px}
+.nav img{height:22px;width:auto}
+.nav nav{display:flex;gap:22px;font-size:14.5px;color:var(--muted)}
+.nav nav a{text-decoration:none}.nav nav a:hover{color:var(--ink)}
+.nav .right{margin-left:auto;display:flex;gap:10px;align-items:center}
+.nav .signin{font-size:14.5px;text-decoration:none;color:var(--muted);padding:0 8px}
+@media (max-width:860px){.nav nav{display:none}.nav .signin{display:none}}
+
+/* hero */
+.hero{padding:72px 0 56px}
+.hero .wrap{display:grid;grid-template-columns:1.02fr 1fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(38px,5.4vw,64px);font-weight:700;letter-spacing:-.035em}
+.hero h1 em{font-style:normal;color:var(--teal)}
+.hero .lede{margin-top:20px;font-size:18.5px;color:var(--muted);max-width:34em}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.proof{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:28px;font-size:13.5px;color:var(--muted)}
+.proof span{display:inline-flex;align-items:center;gap:7px}
+.proof svg{color:var(--teal)}
+@media (max-width:960px){.hero .wrap{grid-template-columns:1fr;gap:40px}.hero{padding-top:48px}}
+
+/* dashboard mock */
+.dash{background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:0 1px 0 rgba(0,0,0,.02),0 24px 60px -28px rgba(7,33,42,.35);overflow:hidden;font-size:13.5px}
+.dash-top{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line);color:var(--muted);font-size:12.5px}
+.dash-top b{color:var(--ink);font-weight:600}
+.dash-top .pill{margin-left:auto;font:500 11px/1 var(--mono);padding:5px 8px;border-radius:6px;background:#EEF5F7;color:var(--teal)}
+.dash-body{display:grid;grid-template-columns:150px 1fr;gap:0}
+.score{padding:18px 16px;border-right:1px solid var(--line)}
+.score .big{font-size:44px;font-weight:600;letter-spacing:-.03em;line-height:1}
+.score .delta{font:500 12px var(--mono);color:var(--rust);margin-top:6px}
+.score svg{margin-top:14px;width:100%;height:44px}
+.score small{display:block;color:var(--muted);font-size:11.5px;margin-top:4px}
+.findings{padding:8px}
+.finding{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;padding:10px;border-radius:10px}
+.finding+.finding{border-top:1px solid #F0EEE8}
+.finding:hover{background:#FAF9F5}
+.sev{width:8px;height:8px;border-radius:50%;margin-top:6px}
+.finding h4{margin:0;font-size:13.5px;font-weight:600;letter-spacing:-.005em}
+.meta{grid-column:2;display:flex;flex-wrap:wrap;gap:6px;color:var(--muted);font-size:11.5px}
+.meta span{font-family:var(--mono);background:#F4F3EE;border-radius:5px;padding:2px 6px}
+.dash-foot{display:flex;align-items:center;gap:10px;padding:10px 16px;border-top:1px solid var(--line);background:#FBFAF7;color:var(--muted);font-size:12px}
+.faces{display:flex}
+.faces img{width:26px;height:26px;border-radius:50%;object-fit:cover;object-position:50% 12%;background:#E8E5DC;border:2px solid #FBFAF7;margin-left:-7px;filter:blur(2.2px) grayscale(.4)}
+.faces img:first-child{margin-left:0}
+@media (max-width:520px){.dash-body{grid-template-columns:1fr}.score{border-right:0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:auto 1fr;gap:0 16px;align-items:center}.score svg{grid-row:span 3;margin:0}}
+.caption{margin-top:10px;font-size:12px;color:var(--muted);text-align:right}
+
+.strip{border-block:1px solid var(--line);padding:16px 0;color:var(--muted);font-size:14px}
+.strip .wrap{display:flex;flex-wrap:wrap;gap:10px 36px;justify-content:center}
+
+section{padding:96px 0}
+.head{max-width:720px;margin-bottom:44px}
+.head p{margin-top:14px;color:var(--muted);font-size:17.5px}
+.head .eyebrow{display:block;margin-bottom:14px}
+
+/* calculator */
+.calc{display:grid;grid-template-columns:1fr 1.1fr;background:var(--paper);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.calc .in{padding:32px;display:grid;gap:26px;align-content:start}
+.field label{display:flex;justify-content:space-between;font-weight:500;font-size:14.5px;margin-bottom:10px}
+.field output{font-family:var(--mono);color:var(--teal)}
+input[type=range]{width:100%;accent-color:var(--teal);height:28px}
+.money{display:flex;align-items:center;border:1px solid var(--line);border-radius:10px;padding:0 12px;height:46px;background:#FBFAF7}
+.money span{color:var(--muted)}
+.money input{all:unset;flex:1;padding-left:6px;font-family:var(--mono);font-size:16px;width:100%}
+.calc .out{background:var(--navy);color:#E7EDEF;padding:32px;display:grid;gap:22px;align-content:start}
+.calc .out .k{font-size:13px;color:#93AAB2}
+.calc .out .v{font-size:clamp(30px,4vw,44px);font-weight:600;letter-spacing:-.03em;color:#fff;line-height:1.1;margin-top:4px}
+.calc .out .v.small{font-size:24px}
+.calc .vs{border-top:1px solid rgba(255,255,255,.12);padding-top:20px}
+.calc .ratio{font-size:17px;color:#fff}
+.calc .ratio b{color:var(--mustard);font-weight:600}
+.calc .fine{font-size:12px;color:#7F97A0;line-height:1.5}
+@media (max-width:860px){.calc{grid-template-columns:1fr}.calc .in,.calc .out{padding:24px}}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--ink);margin-top:56px}
+.stat{padding:22px 24px 0 0}
+.stat+.stat{padding-left:24px;border-left:1px solid var(--line)}
+.stat b{display:block;font-size:30px;font-weight:600;letter-spacing:-.03em}
+.stat span{color:var(--muted);font-size:14.5px}
+.src{margin-top:16px;font-size:12px;color:var(--muted)}
+@media (max-width:700px){.stats{grid-template-columns:1fr}.stat+.stat{border-left:0;padding-left:0;border-top:1px solid var(--line)}.stat{padding-bottom:18px}}
+
+/* comparison */
+.cmp-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:16px;background:var(--paper)}
+table.cmp{width:100%;min-width:760px;border-collapse:collapse;font-size:14.5px}
+.cmp th,.cmp td{padding:15px 16px;text-align:center;border-bottom:1px solid #EEEBE3}
+.cmp th{font-weight:500;color:var(--muted);font-size:13px}
+.cmp th:first-child,.cmp td:first-child{text-align:left;position:sticky;left:0;background:var(--paper)}
+.cmp tr:last-child td{border-bottom:0}
+.cmp .us{background:#EEF5F7;color:var(--teal-d);font-weight:600}
+.cmp th.us{color:var(--teal-d)}
+.yes{color:var(--teal)}.no{color:#B9B4A8}.part{color:var(--mustard)}
+
+/* architecture */
+.arch{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;gap:14px}
+.node{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px}
+.node h3{font-size:16px;font-weight:600}
+.node p{color:var(--muted);font-size:14px;margin-top:6px}
+.node .tag{font:500 11px var(--mono);color:var(--teal);text-transform:uppercase;letter-spacing:.06em;display:block;margin-bottom:8px}
+.split{display:grid;gap:12px}
+.node.vault{background:#F4F3EE;border-style:dashed}
+.arrow{color:#A29D90;font-family:var(--mono)}
+@media (max-width:900px){.arch{grid-template-columns:1fr}.arrow{transform:rotate(90deg);justify-self:center}}
+.wall{margin-top:16px;display:flex;align-items:center;gap:10px;font-size:14px;color:var(--muted)}
+.wall i{flex:1;height:0;border-top:2px dashed var(--rust);opacity:.5}
+
+/* steps + video */
+.how{display:grid;grid-template-columns:1.25fr 1fr;gap:48px;align-items:start}
+.video{border-radius:16px;overflow:hidden;background:var(--navy);aspect-ratio:16/9}
+.video video{width:100%;height:100%;display:block;object-fit:cover}
+ol.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+ol.steps li{counter-increment:s;padding:20px 0 20px 52px;position:relative;border-top:1px solid var(--line)}
+ol.steps li:last-child{border-bottom:1px solid var(--line)}
+ol.steps li::before{content:"0" counter(s);position:absolute;left:0;top:20px;font:500 14px var(--mono);color:var(--teal)}
+ol.steps h3{font-size:18px;font-weight:600}
+ol.steps p{color:var(--muted);margin-top:6px;font-size:15px}
+@media (max-width:900px){.how{grid-template-columns:1fr}}
+
+/* capabilities: dense list instead of identical cards */
+.caps{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
+.cap{padding:26px 26px 30px 0;border-bottom:1px solid var(--line)}
+.cap:not(:nth-child(3n+1)){padding-left:26px;border-left:1px solid var(--line)}
+.cap h3{font-size:16.5px;font-weight:600}
+.cap p{color:var(--muted);font-size:14.5px;margin-top:8px}
+@media (max-width:860px){.caps{grid-template-columns:1fr}.cap:not(:nth-child(3n+1)){padding-left:0;border-left:0}}
+
+/* pricing */
+.toggle{display:inline-flex;padding:4px;border-radius:10px;background:#EAE7DF;margin-bottom:28px}
+.toggle button{all:unset;cursor:pointer;padding:8px 14px;border-radius:7px;font-size:14px;font-weight:500;color:var(--muted)}
+.toggle button[aria-pressed=true]{background:var(--paper);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.toggle button:focus-visible{outline:2px solid var(--teal)}
+.tiers{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.tier{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column}
+.tier.hl{border-color:var(--teal);box-shadow:0 0 0 1px var(--teal)}
+.tier h3{font-size:17px;font-weight:600}
+.tier .size{color:var(--muted);font-size:13.5px;margin-top:2px}
+.tier .was{margin-top:18px;color:var(--muted);text-decoration:line-through;font-size:14px;min-height:21px}
+.tier .price{font-size:34px;font-weight:600;letter-spacing:-.03em;line-height:1.1}
+.tier .price small{font-size:14px;font-weight:500;color:var(--muted);letter-spacing:0}
+.tier .note{font-size:12.5px;color:var(--muted);margin-top:6px;min-height:38px}
+.tier ul{list-style:none;padding:0;margin:18px 0 22px;display:grid;gap:8px;font-size:14px}
+.tier li{padding-left:20px;position:relative}
+.tier li::before{content:"";position:absolute;left:2px;top:7px;width:9px;height:5px;border-left:2px solid var(--teal);border-bottom:2px solid var(--teal);transform:rotate(-45deg)}
+.tier .btn{margin-top:auto;justify-content:center}
+.terms{margin-top:18px;font-size:12.5px;color:var(--muted);max-width:820px}
+@media (max-width:1000px){.tiers{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.tiers{grid-template-columns:1fr}}
+
+.final{background:var(--navy);color:#fff;border-radius:24px;padding:64px 48px;display:grid;grid-template-columns:1.3fr 1fr;gap:32px;align-items:center;overflow:hidden;position:relative}
+.final h2{font-size:clamp(30px,4vw,46px)}
+.final p{color:#A9BCC2;margin-top:14px;font-size:17px}
+.final .ctas{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.final .btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.25)}
+.final .row{display:flex;justify-content:flex-end;align-items:flex-end;gap:0;margin:-30px -48px -64px 0}
+.final .row img{width:28%;max-width:150px;margin-left:-4%}
+@media (max-width:860px){.final{grid-template-columns:1fr;padding:44px 24px}.final .row{margin:0 -24px -44px;justify-content:center}}
+
+footer{padding:56px 0 110px;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:18px 32px;align-items:center}
+footer img{height:18px;width:auto}
+footer nav{display:flex;gap:18px;flex-wrap:wrap;margin-left:auto}
+footer a{text-decoration:none}footer a:hover{color:var(--ink)}
+</style>
+</head>
+<body>
+
+<div class="offer">Pre-launch: 40% off your first commitment. Launch is January 2027. <a href="#pricing">See the opening offer</a></div>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="#top" aria-label="RITON home"><img src="../shared/img/logo-steel.png" alt="RITON" width="101" height="22"></a>
+    <nav aria-label="Primary">
+      <a href="#cost">Cost of silence</a><a href="#architecture">Anonymity</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="https://riton.co.uk/faq">FAQ</a>
+    </nav>
+    <div class="right">
+      <a class="signin" href="https://app.riton.co.uk/auth">Sign in</a>
+      <a class="btn btn-primary" href="https://calendly.com/nexus-kcg/30min" target="_blank" rel="noopener">Book a call</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Anonymous intelligence for 30–500 person companies</span>
+      <h1 style="margin-top:16px">Know which team you're about to lose, and <em>what to do about it</em> this week.</h1>
+      <p class="lede">RITON collects anonymous signals from your people, finds the patterns across every team, and sends each finding to the leader who can fix it, with a plan, an owner and a metric attached.</p>
+      <div class="ctas">
+        <a class="btn btn-primary" href="https://app.riton.co.uk/signup">Create company account →</a>
+        <a class="btn btn-ghost" href="https://riton.co.uk/demo">Try the live demo</a>
+      </div>
+      <div class="proof">
+        <span><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3 3 7-7" stroke="currentColor" stroke-width="2"/></svg>Names never stored with submissions</span>
+        <span><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3 3 7-7" stroke="currentColor" stroke-width="2"/></svg>Patterns, never individuals</span>
+        <span><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3 3 7-7" stroke="currentColor" stroke-width="2"/></svg>Action plans, not reports</span>
+      </div>
+    </div>
+
+    <figure style="margin:0">
+      <div class="dash" role="img" aria-label="Example RITON leadership view: health score 64, three prioritised findings with owners, timelines and metrics">
+        <div class="dash-top"><b>Leadership view</b> · Week 51 <span class="pill">3 new findings</span></div>
+        <div class="dash-body">
+          <div class="score">
+            <small>Health score</small>
+            <div class="big num">64</div>
+            <div class="delta">▼ 3 vs wk 50</div>
+            <svg viewBox="0 0 120 44" preserveAspectRatio="none" aria-hidden="true"><polyline fill="none" stroke="#2C7A8C" stroke-width="2" points="0,14 15,12 30,16 45,15 60,20 75,22 90,21 105,28 120,31"/><polyline fill="rgba(44,122,140,.08)" stroke="none" points="0,14 15,12 30,16 45,15 60,20 75,22 90,21 105,28 120,31 120,44 0,44"/></svg>
+            <small>12-week trend</small>
+          </div>
+          <div class="findings">
+            <div class="finding"><i class="sev" style="background:var(--rust)"></i><h4>Scope changes after sprint planning are burning out mid-level engineers</h4>
+              <div class="meta"><span>3 teams</span><span>Owner: Head of Eng</span><span>30 days</span><span>Metric: carry-over &lt;15%</span></div></div>
+            <div class="finding"><i class="sev" style="background:var(--mustard)"></i><h4>No visible path from senior to lead in Product</h4>
+              <div class="meta"><span>Seniority: senior</span><span>Owner: CPO</span><span>60 days</span></div></div>
+            <div class="finding"><i class="sev" style="background:var(--teal)"></i><h4>1:1s cancelled most weeks in Support</h4>
+              <div class="meta"><span>1 manager</span><span>Owner: Support lead</span><span>14 days</span></div></div>
+          </div>
+        </div>
+        <div class="dash-foot">
+          <div class="faces" aria-hidden="true"><img src="../shared/img/geo-1.png" alt=""><img src="../shared/img/geo-4.png" alt=""><img src="../shared/img/geo-2.png" alt=""><img src="../shared/img/geo-5.png" alt=""></div>
+          Built from anonymous submissions. No names, no raw text.
+        </div>
+      </div>
+      <figcaption class="caption">Example data for illustration.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<div class="strip"><div class="wrap"><span>Built in the UK</span><span>Hosted in the EU</span><span>GDPR-native from day one</span><span>Takes employees 60 seconds</span></div></div>
+
+<section id="cost">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">The cost of silence</span>
+      <h2>Price the problem before you price the tool.</h2>
+      <p>Replacing an employee costs 6–9 months of their salary. Put in your own numbers and set that against a year of RITON.</p>
+    </div>
+    <div class="calc">
+      <div class="in">
+        <div class="field">
+          <label for="hc">Headcount <output id="hcOut" class="num">120</output></label>
+          <input type="range" id="hc" min="10" max="600" step="5" value="120">
+        </div>
+        <div class="field">
+          <label for="sal">Average salary</label>
+          <div class="money"><span>£</span><input id="sal" inputmode="numeric" value="45,000" aria-label="Average salary in pounds"></div>
+        </div>
+        <div class="field">
+          <label for="lv">People who left in the last 12 months <output id="lvOut" class="num">9</output></label>
+          <input type="range" id="lv" min="0" max="120" step="1" value="9">
+        </div>
+      </div>
+      <div class="out" aria-live="polite">
+        <div><div class="k">What those departures cost you</div><div class="v num" id="loss">£202,500 – £303,750</div></div>
+        <div class="vs">
+          <div class="k" id="tierName">RITON Growth (50–199 people), first year on the annual plan</div>
+          <div class="v small num" id="price">£4,794</div>
+        </div>
+        <p class="ratio" id="ratio">A year of RITON costs <b>about 21%</b> of replacing one person.</p>
+        <p class="fine">Replacement cost uses the 6–9 months' salary range (Workable). It leaves out the ~18% of salary lost to disengagement-driven productivity gaps (Gallup). Opening-offer annual price shown: 12 months for the price of 10, with 40% off the first commitment.</p>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>6–9 months' salary</b><span>Average cost to replace an employee</span></div>
+      <div class="stat"><b>~18% of salary</b><span>Lost to disengagement-driven productivity gaps</span></div>
+      <div class="stat"><b>60% of employees</b><span>Have never spoken up about workplace issues</span></div>
+    </div>
+    <p class="src">Sources: Workable; Gallup research; Harvard Business Review.</p>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">Why your current tools miss it</span>
+      <h2>Surveys report. Exit interviews explain. Neither one fixes anything.</h2>
+      <p>None of these were designed to give a continuous, actionable read on what your people actually know. That's a category gap, not a product gap.</p>
+    </div>
+    <div class="cmp-scroll" tabindex="0" role="region" aria-label="Comparison table">
+      <table class="cmp">
+        <thead><tr><th scope="col"></th><th scope="col">Annual survey</th><th scope="col">Exit interview</th><th scope="col">Town hall</th><th scope="col">Open door</th><th scope="col" class="us">RITON</th></tr></thead>
+        <tbody>
+          <tr><td>Hears it before people leave</td><td class="part">Once a year</td><td class="no">After</td><td class="part">Sometimes</td><td class="part">If they dare</td><td class="us">Weekly</td></tr>
+          <tr><td>Anonymous by architecture</td><td class="part">By policy</td><td class="no">No</td><td class="no">No</td><td class="no">No</td><td class="us">Yes</td></tr>
+          <tr><td>Patterns across team, seniority, category and manager</td><td class="part">Averages</td><td class="no">No</td><td class="no">No</td><td class="no">No</td><td class="us">All four at once</td></tr>
+          <tr><td>Each finding has a plan, owner, timeline and metric</td><td class="no">No</td><td class="no">No</td><td class="no">No</td><td class="no">No</td><td class="us">Yes</td></tr>
+          <tr><td>Employees see what changed</td><td class="no">Rarely</td><td class="no">No</td><td class="part">Sometimes</td><td class="no">No</td><td class="us">Outcomes feed</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="architecture" style="background:#EFEDE6">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">Anonymous by architecture</span>
+      <h2>Identity separation is built into the system, not set in a policy.</h2>
+      <p>The moment someone submits, who they are and what they said are split apart. Not even your company admin can see the exact words or trace them back.</p>
+    </div>
+    <div class="arch">
+      <div class="node"><span class="tag">01 · Submit</span><h3>An employee shares</h3><p>60 seconds, any device. No raw submission is ever shown to anyone at the company.</p></div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div class="split">
+        <div class="node vault"><span class="tag">Identity</span><h3>Kept apart</h3><p>Never stored alongside the submission.</p></div>
+        <div class="node"><span class="tag">Signal</span><h3>Content only</h3><p>Grouped by team, seniority, category and manager.</p></div>
+      </div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div class="node"><span class="tag">03 · Act</span><h3>A finding with a plan</h3><p>Sent to the leader who has the scope to fix it. Patterns only, never individuals.</p></div>
+    </div>
+    <div class="wall"><i></i>Submissions and identities never touch<i></i></div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap how">
+    <div>
+      <div class="head" style="margin-bottom:28px">
+        <span class="eyebrow">How it works</span>
+        <h2>Three steps from signal to solution.</h2>
+      </div>
+      <div class="video"><video src="../shared/how-it-works.mp4" controls preload="metadata" playsinline aria-label="How RITON works, 2 minute video"></video></div>
+    </div>
+    <ol class="steps">
+      <li><h3>Employees share freely</h3><p>No names, no raw submissions, no visible teams. With no risk attached, you get the real view, not a filtered one.</p></li>
+      <li><h3>RITON reads every submission</h3><p>Every week, it clusters across team, seniority, category and manager at once, so root causes surface instead of symptoms.</p></li>
+      <li><h3>Leaders get action plans</h3><p>Each finding comes with a concrete plan, a suggested owner, a timeline and a success metric, sent to whoever is best placed to act.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="head"><span class="eyebrow">What you get</span><h2>The view across the whole organisation.</h2></div>
+    <div class="caps">
+      <div class="cap"><h3>Cross-dimension analysis</h3><p>Team, seniority, category and manager, read together, to find what sits where they intersect.</p></div>
+      <div class="cap"><h3>Routed to the right person</h3><p>Each plan goes to whoever has the scope to fix it, not to a general inbox.</p></div>
+      <div class="cap"><h3>Continuous pulse</h3><p>A weekly rhythm instead of an annual guess, with a trend line that flags decline while there's still time to act.</p></div>
+      <div class="cap"><h3>Built-in implementation plans</h3><p>Concrete steps, an owner role, a realistic timeline and a measurable success metric.</p></div>
+      <div class="cap"><h3>Organisational health score</h3><p>A single 1–100 score, updated weekly, showing how the organisation feels and whether it's improving.</p></div>
+      <div class="cap"><h3>Employee outcomes feed</h3><p>When something is fixed, employees see that it happened. Not who raised it, just that it changed.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing" style="padding-top:24px">
+  <div class="wrap">
+    <div class="head"><span class="eyebrow">Pricing</span><h2>40% off your first commitment.</h2><p>We're onboarding a small first cohort of UK companies before the January 2027 launch.</p></div>
+    <div class="toggle" role="group" aria-label="Billing period">
+      <button type="button" aria-pressed="true" data-period="m">Monthly</button>
+      <button type="button" aria-pressed="false" data-period="a">Annual · 12 for 10</button>
+    </div>
+    <div class="tiers">
+      <div class="tier"><h3>Starter</h3><div class="size">0–49 employees</div>
+        <div class="was num" data-m="£399/month" data-a="£3,990/year"></div>
+        <div class="price num" data-m="£239.40<small> /month</small>" data-a="£2,394<small> first year</small>"></div>
+        <div class="note" data-m="40% off your first 3-month commitment" data-a="Then £3,990/year. 12 months for the price of 10."></div>
+        <ul><li>Unlimited employee submissions</li><li>Weekly AI analysis</li><li>Prioritised action plans</li><li>Manager routing</li><li>Organisational health score</li><li>Employee outcomes feed</li></ul>
+        <a class="btn btn-ghost" href="https://app.riton.co.uk/signup">Get started</a></div>
+      <div class="tier hl"><h3>Growth</h3><div class="size">50–199 employees</div>
+        <div class="was num" data-m="£799/month" data-a="£7,990/year"></div>
+        <div class="price num" data-m="£479.40<small> /month</small>" data-a="£4,794<small> first year</small>"></div>
+        <div class="note" data-m="40% off your first 3-month commitment" data-a="Then £7,990/year. 12 months for the price of 10."></div>
+        <ul><li>Everything in Starter</li><li>Multi-team intelligence</li><li>Cross-team pattern analysis</li><li>Advanced manager routing</li></ul>
+        <a class="btn btn-primary" href="https://app.riton.co.uk/signup">Get started</a></div>
+      <div class="tier"><h3>Scale</h3><div class="size">200–499 employees</div>
+        <div class="was num" data-m="£1,599/month" data-a="£15,990/year"></div>
+        <div class="price num" data-m="£959.40<small> /month</small>" data-a="£9,594<small> first year</small>"></div>
+        <div class="note" data-m="40% off your first 3-month commitment" data-a="Then £15,990/year. 12 months for the price of 10."></div>
+        <ul><li>Everything in Growth</li><li>Organisation-wide synthesis</li><li>Senior leadership dashboard</li><li>Priority support</li></ul>
+        <a class="btn btn-ghost" href="https://app.riton.co.uk/signup">Get started</a></div>
+      <div class="tier"><h3>Enterprise</h3><div class="size">500+ employees</div>
+        <div class="was"></div>
+        <div class="price">Custom</div>
+        <div class="note">Shaped around your organisation.</div>
+        <ul><li>Everything in Scale</li><li>Bespoke implementation</li><li>Dedicated success manager</li><li>SLA and compliance options</li></ul>
+        <a class="btn btn-ghost" href="https://calendly.com/nexus-kcg/30min" target="_blank" rel="noopener">Get in touch</a></div>
+    </div>
+    <p class="terms">Monthly plans have a minimum initial commitment of 3 months, then roll monthly. Annual plans cover 12 months for the price of 10, including renewals. The 40% opening discount applies only to the first commitment; normal pricing applies after that. Start date, renewal, cancellation and payment terms are confirmed before you commit.</p>
+  </div>
+</section>
+
+<section style="padding-top:24px">
+  <div class="wrap">
+    <div class="final">
+      <div>
+        <h2>Your team has something to say this week.</h2>
+        <p>Give them the channel. We'll give you the read.</p>
+        <div class="ctas">
+          <a class="btn btn-primary" href="https://app.riton.co.uk/signup">Create company account →</a>
+          <a class="btn btn-ghost" href="https://calendly.com/nexus-kcg/30min" target="_blank" rel="noopener">Book a 20-minute call</a>
+        </div>
+      </div>
+      <div class="row" aria-hidden="true"><img src="../shared/img/geo-2.png" alt=""><img src="../shared/img/geo-3.png" alt=""><img src="../shared/img/geo-5.png" alt=""></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="../shared/img/logo-steel.png" alt="RITON" width="83" height="18">
+    <span>Anonymous intelligence. Real change. © 2026 NexusKCG Ltd.</span>
+    <nav aria-label="Footer"><a href="https://riton.co.uk/faq">FAQ</a><a href="https://riton.co.uk/legal#privacy">Privacy</a><a href="https://riton.co.uk/legal#terms">Terms</a><a href="https://riton.co.uk/legal#dpa">DPA</a></nav>
+  </div>
+</footer>
+
+<script>
+// Sticky nav border on scroll
+const nav = document.getElementById('nav');
+addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 8), { passive: true });
+
+// Cost-of-silence calculator
+const tiers = [
+  { max: 49, name: 'RITON Starter (0–49 people)', first: 2394 },
+  { max: 199, name: 'RITON Growth (50–199 people)', first: 4794 },
+  { max: 499, name: 'RITON Scale (200–499 people)', first: 9594 },
+  { max: Infinity, name: 'RITON Enterprise (500+ people)', first: null },
+];
+const $ = (id) => document.getElementById(id);
+const gbp = (n) => '£' + Math.round(n).toLocaleString('en-GB');
+function calc() {
+  const hc = +$('hc').value, lv = +$('lv').value;
+  const sal = Math.max(0, parseInt($('sal').value.replace(/[^\d]/g, '')) || 0);
+  $('hcOut').textContent = hc; $('lvOut').textContent = lv;
+  $('loss').textContent = lv === 0 || sal === 0 ? '£0' : `${gbp(lv * sal * 6 / 12)} – ${gbp(lv * sal * 9 / 12)}`;
+  const t = tiers.find((t) => hc <= t.max);
+  if (t.first === null) {
+    $('tierName').textContent = t.name;
+    $('price').textContent = 'Custom pricing';
+    $('ratio').innerHTML = 'Talk to us about a plan shaped around your organisation.';
+    return;
+  }
+  $('tierName').textContent = t.name + ', first year on the annual plan';
+  $('price').textContent = gbp(t.first);
+  const oneReplacement = sal * 6 / 12; // low end of the 6–9 month range
+  $('ratio').innerHTML = oneReplacement
+    ? `A year of RITON costs <b>about ${Math.max(1, Math.round(t.first / oneReplacement * 100))}%</b> of replacing one person.`
+    : 'Enter a salary to compare.';
+}
+['hc', 'lv', 'sal'].forEach((id) => $(id).addEventListener('input', calc));
+$('sal').addEventListener('blur', () => { const n = parseInt($('sal').value.replace(/[^\d]/g, '')) || 0; $('sal').value = n.toLocaleString('en-GB'); calc(); });
+calc();
+
+// Monthly / annual pricing toggle
+function setPeriod(p) {
+  document.querySelectorAll('.toggle button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.period === p));
+  document.querySelectorAll('[data-m]').forEach((el) => { el.innerHTML = el.dataset[p]; });
+}
+document.querySelectorAll('.toggle button').forEach((b) => b.addEventListener('click', () => setPeriod(b.dataset.period)));
+setPeriod('m');
+</script>
+<script src="../shared/switcher.js" defer></script>
+</body>
+</html>

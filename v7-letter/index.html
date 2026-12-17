@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>RITON: some letters never get sent</title>
+<meta name="description" content="RITON removes the signature and delivers the letter. Anonymous employee signals, turned into action plans.">
+<link rel="icon" href="../shared/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Caveat:wght@500;600&family=Libre+Franklin:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--desk:#123038;--desk2:#0D252C;--paper:#FBF8F1;--ink:#1E2222;--muted:#666A66;--teal:#2C7A8C;--pen:#1F6F82;--rust:#B23A2A;--mono:"Courier Prime","Courier New",monospace;--hand:Caveat,"Segoe Print",cursive;--sans:"Libre Franklin",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:radial-gradient(ellipse at 50% 0%,#1A4049,var(--desk) 45%,var(--desk2));background-attachment:fixed;color:#E7EEEE;font:400 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:2px solid #F0C35C;outline-offset:3px}
+p{margin:0}
+
+.top{display:flex;justify-content:space-between;align-items:center;padding:20px clamp(18px,4vw,44px)}
+.top img{height:19px;width:auto}
+.top a{font-weight:600;font-size:14px;text-decoration:none;border-bottom:1px solid currentColor}
+
+.intro{text-align:center;padding:8vh 20px 4vh}
+.intro h1{font:700 clamp(38px,6.4vw,84px)/1 var(--sans);letter-spacing:-.035em;margin:0;text-wrap:balance}
+.intro p{font-size:clamp(17px,1.6vw,20px);color:#A9BFC3;max-width:34em;margin:18px auto 0}
+
+/* envelope */
+.envelope{width:min(760px,calc(100% - 32px));margin:6vh auto 0;aspect-ratio:1.75;background:#EFE6D2;border-radius:6px;position:relative;box-shadow:0 30px 60px -20px rgba(0,0,0,.55);color:var(--ink);overflow:hidden;transform:rotate(-1.2deg)}
+.envelope::before{content:"";position:absolute;inset:0;background:linear-gradient(to bottom right,transparent 49.6%,rgba(0,0,0,.06) 50%,transparent 50.4%),linear-gradient(to bottom left,transparent 49.6%,rgba(0,0,0,.06) 50%,transparent 50.4%);background-size:100% 100%;pointer-events:none;opacity:.6}
+.stamps{position:absolute;top:6%;right:4%;display:flex;gap:6px}
+.stamp{width:clamp(48px,9vw,82px);aspect-ratio:.82;background:#fff;padding:5px;
+  /* opaque centre + perforated edge only */
+  -webkit-mask:linear-gradient(#000 0 0) content-box,radial-gradient(circle 3px,#0000 97%,#000) -3px -3px/8px 8px;mask:linear-gradient(#000 0 0) content-box,radial-gradient(circle 3px,#0000 97%,#000) -3px -3px/8px 8px}
+.stamp div{width:100%;height:100%;background:#D9EAEE;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;position:relative}
+.stamp:nth-child(2) div{background:#F6E0B0}
+.stamp:nth-child(3) div{background:#E5DCEB}
+.stamp img{width:108%;max-width:none}
+.stamp span{position:absolute;top:2px;left:4px;font:700 9px var(--sans);color:var(--ink)}
+.postmark{position:absolute;top:10%;right:24%;width:clamp(80px,14vw,130px);aspect-ratio:1;border:2px solid rgba(30,34,34,.55);border-radius:50%;display:grid;place-items:center;text-align:center;font:700 clamp(8px,1vw,10px)/1.3 var(--sans);letter-spacing:.12em;color:rgba(30,34,34,.6);transform:rotate(-14deg)}
+.postmark::after{content:"";position:absolute;left:100%;top:30%;width:90px;height:40%;background:repeating-linear-gradient(transparent 0 6px,rgba(30,34,34,.45) 6px 8px)}
+.addr{position:absolute;left:12%;top:48%;font:400 clamp(15px,2.2vw,22px)/1.5 var(--mono)}
+.addr .bar{display:inline-block;background:var(--ink);color:transparent;border-radius:2px;width:9em}
+.addr small{display:block;font-size:.7em;color:var(--muted)}
+
+/* the letter */
+.letter-wrap{position:relative;width:min(1100px,100%);margin:14vh auto 0;padding:0 16px}
+.page{background:var(--paper);color:var(--ink);width:min(720px,100%);margin:0 auto;padding:clamp(28px,6vw,72px) clamp(22px,6vw,76px);box-shadow:0 30px 60px -24px rgba(0,0,0,.6),0 0 0 1px rgba(0,0,0,.04);position:relative;font:400 clamp(15.5px,1.4vw,17.5px)/1.75 var(--mono)}
+.page::before{content:"";position:absolute;left:clamp(14px,3vw,40px);top:0;bottom:0;border-left:1px solid rgba(178,58,42,.25)}
+.page .date{text-align:right;color:var(--muted)}
+.para{position:relative;margin-top:1.3em}
+/* inline background so the bar wraps across lines with the text */
+.x{background:linear-gradient(#111,#111) no-repeat 0 55%/0% 88%;-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 2px;transition:background-size .55s cubic-bezier(.6,0,.3,1);transition-delay:calc(var(--d,0) * 220ms + 200ms)}
+.para.redact .x{background-size:100% 88%}
+.note{position:absolute;left:calc(100% + 34px);top:0;width:230px;font:600 21px/1.15 var(--hand);color:#BFE2EA;opacity:0;transform:translateX(-8px);transition:opacity .6s .8s,transform .6s .8s}
+.note::before{content:"";position:absolute;right:calc(100% + 8px);top:.6em;width:24px;border-top:1.5px solid currentColor}
+.para.redact .note{opacity:1;transform:none}
+.sign{margin-top:2em}
+.sig{font:600 34px var(--hand);color:#1A1A1A;margin-top:4px;position:relative;display:inline-block}
+.sig .x{background-position:0 60%}
+.truth{margin-top:2.4em;padding-top:1.2em;border-top:1px dashed #C9C1B0;font:400 14.5px/1.6 var(--sans);color:var(--muted)}
+.truth b{color:var(--ink)}
+@media (max-width:1180px){
+  .note{position:static;display:block;width:auto;margin:8px 0 0;color:var(--pen);font-size:21px;transform:none}
+  .note::before{display:none}
+}
+
+/* the reply */
+.sec{padding:16vh 16px 0}
+.sec-head{text-align:center;max-width:780px;margin:0 auto 6vh}
+.sec-head .k{font:600 12.5px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#8FC6D2}
+.sec-head h2{font:700 clamp(32px,4.6vw,58px)/1.02 var(--sans);letter-spacing:-.03em;margin:12px 0 0;text-wrap:balance}
+.sec-head p{color:#A9BFC3;margin-top:14px;font-size:17.5px}
+.memo{background:#fff;color:var(--ink);width:min(760px,100%);margin:0 auto;padding:clamp(26px,5vw,56px);box-shadow:0 30px 60px -24px rgba(0,0,0,.6);transform:rotate(.5deg);font-size:15.5px}
+.memo .lh{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid var(--ink);padding-bottom:14px}
+.memo .lh img{height:18px;width:auto}
+.memo .lh span{font:600 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.memo table{width:100%;border-collapse:collapse;margin-top:18px}
+.memo th{text-align:left;vertical-align:top;width:130px;font:600 12px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:12px 12px 12px 0;border-bottom:1px solid #E7E2D7}
+.memo td{padding:12px 0;border-bottom:1px solid #E7E2D7}
+.memo h3{font:700 22px/1.2 var(--sans);letter-spacing:-.01em;margin:20px 0 0}
+.memo .fine{font-size:12.5px;color:var(--muted);margin-top:14px}
+.ps{width:min(520px,calc(100% - 32px));margin:-24px auto 0;position:relative;z-index:2;background:#FFF6C9;color:var(--ink);padding:20px 22px;transform:rotate(-2deg);box-shadow:0 14px 30px -12px rgba(0,0,0,.5);font:600 24px/1.2 var(--hand)}
+.ps small{display:block;font:600 11.5px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#8B7A2A;margin-bottom:6px}
+@media (max-width:640px){.memo th{width:90px}}
+
+.enclosures{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;width:min(1000px,100%);margin:0 auto}
+.enc{background:var(--paper);color:var(--ink);padding:22px;box-shadow:0 18px 40px -20px rgba(0,0,0,.6)}
+.enc:nth-child(1){transform:rotate(-1deg)}.enc:nth-child(3){transform:rotate(1.2deg)}
+.enc b{display:block;font:700 clamp(30px,3.4vw,42px)/1 var(--sans);letter-spacing:-.03em}
+.enc span{display:block;margin-top:8px;font-size:15px}
+.enc small{display:block;margin-top:10px;color:var(--muted);font:400 12.5px var(--mono)}
+@media (max-width:760px){.enclosures{grid-template-columns:1fr}.enc{transform:none!important}}
+
+/* reply slip (pricing) */
+.slip{width:min(1000px,100%);margin:0 auto;background:var(--paper);color:var(--ink);padding:clamp(22px,4vw,44px);position:relative;border:2px dashed #9F978A;box-shadow:0 30px 60px -24px rgba(0,0,0,.6)}
+.slip .cut{position:absolute;top:-16px;left:24px;background:var(--desk);color:#E7EEEE;font-size:20px;padding:0 8px;line-height:28px}
+.slip h3{font:700 24px var(--sans);margin:0;letter-spacing:-.01em}
+.slip .sub{color:var(--muted);margin-top:6px}
+.opts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0}
+.opt label{display:flex;flex-direction:column;height:100%;border:1.5px solid #CFC7B7;padding:16px;cursor:pointer;background:#fff;transition:border-color .15s,box-shadow .15s}
+.opt label .box{width:22px;height:22px;border:2px solid var(--ink);margin-bottom:12px;display:grid;place-items:center;font:700 18px var(--hand)}
+.opt input:checked+label{border-color:var(--teal);box-shadow:0 0 0 2px var(--teal)}
+.opt input:checked+label .box::after{content:"✓";color:var(--teal);font-size:24px;line-height:1}
+.opt input:focus-visible+label{outline:2px solid var(--teal);outline-offset:2px}
+.opt .n{font:700 19px var(--sans)}
+.opt .s{color:var(--muted);font-size:13.5px}
+.opt .p{font:700 26px var(--mono);margin-top:12px;font-variant-numeric:tabular-nums}
+.opt .w{color:var(--muted);text-decoration:line-through;font-size:13.5px}
+.opt ul{list-style:none;padding:0;margin:12px 0 0;font-size:13.5px;display:grid;gap:4px}
+.opt .a{margin-top:auto;padding-top:12px;font:400 12.5px var(--mono);color:var(--muted)}
+@media (max-width:900px){.opts{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.opts{grid-template-columns:1fr}}
+.slip .terms{font-size:12.5px;color:var(--muted);margin-top:16px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;height:50px;padding:0 22px;font:600 15px var(--sans);text-decoration:none;border-radius:4px}
+.btn.ink{background:var(--ink);color:#fff}
+.btn.line{border:1.5px solid var(--ink)}
+.btn:hover{background:var(--teal);color:#fff;border-color:var(--teal)}
+
+footer{padding:16vh 20px 110px;text-align:center;color:#8EA7AC;font-size:13.5px}
+footer .stamps-row{display:flex;justify-content:center;gap:8px;margin-bottom:28px}
+footer .stamps-row .stamp{width:64px}
+footer nav{display:flex;justify-content:center;gap:18px;margin-top:10px}
+footer a{text-decoration:none}footer a:hover{color:#fff}
+
+@media (prefers-reduced-motion:reduce){.x,.note{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <img src="../shared/img/logo-linen.png" alt="RITON" width="87" height="19">
+  <a href="#reply">Reply slip: 40% off</a>
+</header>
+
+<main>
+  <section class="intro">
+    <h1>Some letters never get sent.</h1>
+    <p>Because the sender would have to sign them. RITON takes the signature off, and makes sure the letter reaches someone who can act on it.</p>
+    <div class="envelope" aria-hidden="true">
+      <div class="postmark">RITON<br>WEEK 51<br>LONDON</div>
+      <div class="stamps">
+        <div class="stamp"><div><span>1st</span><img src="../shared/img/orbit-1.png" alt=""></div></div>
+        <div class="stamp"><div><span>1st</span><img src="../shared/img/orbit-3.png" alt=""></div></div>
+        <div class="stamp"><div><span>1st</span><img src="../shared/img/orbit-5.png" alt=""></div></div>
+      </div>
+      <div class="addr">To: The Leadership Team<br>From: <span class="bar">nobody</span><small>Private and confidential</small></div>
+    </div>
+  </section>
+
+  <div class="letter-wrap">
+    <article class="page" aria-label="An example anonymous letter, with identifying details redacted">
+      <p class="date">Thursday, 11:48pm</p>
+      <p class="para" style="margin-top:2em">Dear leadership team,</p>
+      <p class="para">My name is <span class="x" style="--d:0">Daniel Okafor</span> and I've been a <span class="x" style="--d:1">senior engineer in the Payments squad</span> since <span class="x" style="--d:2">March 2023</span>.
+        <span class="note">Names are never stored with submissions.</span></p>
+      <p class="para">I'm writing because <span class="x" style="--d:0">our manager, Tom,</span> changes the sprint scope every Thursday afternoon, after planning is done. Nobody explains why. We work late to catch up, and it's started to show in what we ship.
+        <span class="note">It goes to the leader who can fix it, not into a blame file.</span></p>
+      <p class="para">I haven't said this in our retro because <span class="x" style="--d:0">I'm the only senior left on the team</span>, and it would be obvious who said it. <span class="x" style="--d:1">Two people I joined with</span> have already left for the same reason.
+        <span class="note">Team and seniority are only read as part of a wider pattern.</span></p>
+      <p class="para">I like this company. I'd like to stay. But I don't think I'll be here next summer if this carries on.</p>
+      <div class="para sign">Yours sincerely,<div class="sig"><span class="x" style="--d:0">Daniel</span></div>
+        <span class="note">Signed: anonymous. By architecture, not by policy.</span></div>
+      <p class="truth"><b>One more thing:</b> in RITON, even this letter is never shown as written. No raw submissions are visible to anyone, and not even your company admin can see the exact words. Leadership receives something else entirely. ↓</p>
+    </article>
+  </div>
+
+  <section class="sec">
+    <div class="sec-head">
+      <div class="k">What actually lands on the desk</div>
+      <h2>Not a letter. A pattern, a plan, and a name to own it.</h2>
+      <p>Every week RITON reads every submission across team, seniority, category and manager at once, so one letter becomes part of a picture no single manager could see.</p>
+    </div>
+    <div class="memo">
+      <div class="lh"><img src="../shared/img/logo-steel.png" alt="RITON"><span>Finding · Priority 1 · Example</span></div>
+      <h3>Sprint scope changes after planning are pushing senior engineers out</h3>
+      <table>
+        <tr><th scope="row">Where</th><td>Engineering, across three squads; mid-level and senior</td></tr>
+        <tr><th scope="row">Root cause</th><td>Unplanned requests have no intake route, so they land mid-sprint</td></tr>
+        <tr><th scope="row">Owner</th><td>Head of Engineering</td></tr>
+        <tr><th scope="row">Plan</th><td>1. Lock scope at planning. 2. Create one named intake for new requests. 3. Review carry-over in every retro.</td></tr>
+        <tr><th scope="row">Timeline</th><td>30 days</td></tr>
+        <tr><th scope="row">Success</th><td>Mid-sprint scope changes halve; carry-over below 15%</td></tr>
+      </table>
+      <p class="fine">Illustrative example. Each finding includes a concrete implementation plan, a suggested owner, a timeline and a measurable success metric.</p>
+    </div>
+    <div class="ps"><small>P.S. · Outcomes feed</small>Sprint scope now locks at planning. Thanks to whoever raised it. (We'll never know who.)</div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head">
+      <div class="k">Enclosures</div>
+      <h2>Why the letter was never sent before.</h2>
+    </div>
+    <div class="enclosures">
+      <div class="enc"><b>60%</b><span>of employees have never spoken up about workplace issues.</span><small>Harvard Business Review</small></div>
+      <div class="enc"><b>6–9 months</b><span>of salary: the average cost to replace an employee.</span><small>Workable</small></div>
+      <div class="enc"><b>~18%</b><span>of salary lost to disengagement-driven productivity gaps.</span><small>Gallup research</small></div>
+    </div>
+  </section>
+
+  <section class="sec" id="reply">
+    <div class="sec-head">
+      <div class="k">Reply slip</div>
+      <h2>Your team has something to say this week.</h2>
+      <p>Opening offer: 40% off your first commitment, for a small first cohort of UK companies before the January 2027 launch. Built in the UK, hosted in the EU, GDPR-native from day one.</p>
+    </div>
+    <form class="slip" onsubmit="return false" aria-label="Choose a plan">
+      <span class="cut" aria-hidden="true">✂</span>
+      <h3>Please tick one box.</h3>
+      <p class="sub">Monthly prices shown are for your first 3-month commitment.</p>
+      <div class="opts">
+        <div class="opt"><input type="radio" name="plan" id="p1"><label for="p1"><span class="box"></span><span class="n">Starter</span><span class="s">0–49 employees</span><span class="p">£239.40</span><span class="w">£399/month</span>
+          <ul><li>Unlimited submissions</li><li>Weekly AI analysis</li><li>Prioritised action plans</li><li>Manager routing</li><li>Health score · outcomes feed</li></ul><span class="a">Annual: £2,394 yr 1, then £3,990/yr</span></label></div>
+        <div class="opt"><input type="radio" name="plan" id="p2" checked><label for="p2"><span class="box"></span><span class="n">Growth</span><span class="s">50–199 employees</span><span class="p">£479.40</span><span class="w">£799/month</span>
+          <ul><li>Everything in Starter</li><li>Multi-team intelligence</li><li>Cross-team pattern analysis</li><li>Advanced manager routing</li></ul><span class="a">Annual: £4,794 yr 1, then £7,990/yr</span></label></div>
+        <div class="opt"><input type="radio" name="plan" id="p3"><label for="p3"><span class="box"></span><span class="n">Scale</span><span class="s">200–499 employees</span><span class="p">£959.40</span><span class="w">£1,599/month</span>
+          <ul><li>Everything in Growth</li><li>Organisation-wide synthesis</li><li>Senior leadership dashboard</li><li>Priority support</li></ul><span class="a">Annual: £9,594 yr 1, then £15,990/yr</span></label></div>
+        <div class="opt"><input type="radio" name="plan" id="p4"><label for="p4"><span class="box"></span><span class="n">Enterprise</span><span class="s">500+ employees</span><span class="p">Custom</span><span class="w">&nbsp;</span>
+          <ul><li>Everything in Scale</li><li>Bespoke implementation</li><li>Dedicated success manager</li><li>SLA and compliance options</li></ul><span class="a">By appointment</span></label></div>
+      </div>
+      <p class="terms">Monthly plans have a minimum initial commitment of 3 months, then roll monthly. Annual plans cover 12 months for the price of 10, including renewals. The 40% opening discount applies only to the first commitment; normal pricing applies after that. Renewal and cancellation terms are confirmed before commitment.</p>
+      <div class="ctas">
+        <a class="btn ink" id="slipGo" href="https://app.riton.co.uk/signup">Post it: create company account</a>
+        <a class="btn line" href="https://calendly.com/nexus-kcg/30min" target="_blank" rel="noopener">Book a 20-minute call</a>
+      </div>
+    </form>
+  </section>
+</main>
+
+<footer>
+  <div class="stamps-row" aria-hidden="true">
+    <div class="stamp"><div><img src="../shared/img/orbit-1.png" alt=""></div></div><div class="stamp"><div><img src="../shared/img/orbit-2.png" alt=""></div></div><div class="stamp"><div><img src="../shared/img/orbit-3.png" alt=""></div></div><div class="stamp"><div><img src="../shared/img/orbit-4.png" alt=""></div></div><div class="stamp"><div><img src="../shared/img/orbit-5.png" alt=""></div></div>
+  </div>
+  © 2026 NexusKCG Ltd. Anonymous intelligence. Real change.
+  <nav aria-label="Footer"><a href="https://app.riton.co.uk/auth">Sign in</a><a href="https://riton.co.uk/faq">FAQ</a><a href="https://riton.co.uk/legal#privacy">Privacy</a><a href="https://riton.co.uk/legal#terms">Terms</a><a href="https://riton.co.uk/legal#dpa">DPA</a></nav>
+</footer>
+
+<script>
+// Redact identifying details as each paragraph scrolls into view
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const paras = document.querySelectorAll('.para');
+if (reduce) paras.forEach((p) => p.classList.add('redact'));
+else {
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('redact'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -40% 0px' });
+  paras.forEach((p) => io.observe(p));
+}
+// Reply slip: Enterprise goes to a call, other plans to sign-up
+const go = document.getElementById('slipGo');
+document.querySelectorAll('input[name=plan]').forEach((r) => r.addEventListener('change', () => {
+  const ent = document.getElementById('p4').checked;
+  go.href = ent ? 'https://calendly.com/nexus-kcg/30min' : 'https://app.riton.co.uk/signup';
+  go.textContent = ent ? 'Post it: get in touch' : 'Post it: create company account';
+  ent ? go.setAttribute('target', '_blank') : go.removeAttribute('target');
+}));
+</script>
+<script src="../shared/switcher.js" defer></script>
+</body>
+</html>
