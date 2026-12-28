@@ -14,7 +14,7 @@ const sheets = [...document.querySelectorAll('.sheet')], tabs = [...document.que
 function showFinding(i, made) {
   sheets.forEach((s, k) => s.classList.toggle('on', k === i)); groups.forEach((g, k) => g.classList.toggle('on', k === i));
   tabs.forEach((t, k) => t.setAttribute('aria-pressed', k === i));
-  $('#finding-title').textContent = made ? 'The finding you just made, opened up.' : 'One finding, opened up.';
+  $('#finding-title').textContent = made ? 'What changes, now that you know.' : 'What changes once you know.';
 }
 for (const el of [...tabs, ...groups]) el.onclick = () => showFinding(+el.dataset.i, fusedOrder.includes(+el.dataset.i));
 const fusedOrder = [];
@@ -22,8 +22,8 @@ showFinding(0);
 
 /* ---------- the nine comments ---------- */
 const FINDINGS = [
-  { lines: ['Customer dates are promised', 'before engineering has', 'estimated the work'], x: 143, y: 47, slant: 0, edge: [[[0, 0], [286, 0], [215, 124], [72, 124]]] },
-  { lines: ['1:1s get', 'cancelled, so', 'feedback waits', 'for reviews'], x: 250.5, y: 160, slant: -0.577, edge: [[[286, 0], [358, 124], [286, 248], [143, 248], [215, 124]]] },
+  { lines: ['Dates are promised', 'before the work', 'is estimated'], x: 143, y: 47, slant: 0, edge: [[[0, 0], [286, 0], [215, 124], [72, 124]]] },
+  { lines: ['1:1s are', 'cancelled, so', 'feedback waits', 'for reviews'], x: 250.5, y: 160, slant: -0.577, edge: [[[286, 0], [358, 124], [286, 248], [143, 248], [215, 124]]] },
   { lines: ['Work between', 'teams has no', 'owner, so', 'it waits'], x: 250.5, y: 308, slant: 0.577, edge: [[[143, 248], [286, 248], [358, 372], [215, 372]], [[72, 124], [143, 248], [1, 248]]] },
 ];
 const hero = $('#hero'), stage = $('#stage'), canvas = $('#clay'), hint = $('#hint-text'), live = $('#live'), sortBtn = $('#sort');
@@ -134,12 +134,12 @@ function play() {
 
   /* ----- what happens ----- */
   const say = (visible, spoken = visible) => { hint.textContent = visible; live.textContent = spoken; };
-  const idleHint = () => matchMedia('(pointer: coarse)').matches ? 'Drag or tap comments until three that agree meet.' : 'Push three comments that agree together.';
+  const idleHint = () => matchMedia('(pointer: coarse)').matches ? 'Drag or tap to bring together three people saying the same thing.' : 'Bring together three people saying the same thing.';
 
   function link(i, j) {
     if (links.has(key(i, j))) return; links.add(key(i, j)); bodyOf(i).goal = bodyOf(j).goal = null;
     const t = theme(i); if (mates(t).filter((m) => links.has(key(m, t * 3 + (m % 3 + 1) % 3))).length > 1) return fuse(t);
-    say('Two agree. One more makes a finding.');
+    say('Two people say it. One more.');
   }
   function fuse(t) {
     if (bodies.some((b) => b.theme === t && b.ids.length > 1)) return;
@@ -152,7 +152,7 @@ function play() {
     const focused = mates(t).some((i) => buttons[i] === document.activeElement);
     mates(t).forEach((i) => { buttons[i].hidden = true; }); findingBtns[t].hidden = false; if (focused) findingBtns[t].focus({ preventScroll: true });
     showFinding(t, true);
-    say('That’s a finding. Leaders get this sentence, not the comments.', `Finding made: ${FINDINGS[t].lines.join(' ')}. Leaders get this sentence, not the comments. ${fusedOrder.length} of 3.`);
+    say('Now you know. The comments stay private.', `Problem found: ${FINDINGS[t].lines.join(' ')}. The comments stay private. ${fusedOrder.length} of 3.`);
     if (fusedOrder.length === 3) { state = 'closing'; sortBtn.style.visibility = 'hidden'; reduce.matches ? lock() : later(lock, 1500); }
     wake();
   }
@@ -161,7 +161,7 @@ function play() {
     [...bodies].sort((a, b) => a.theme - b.theme).forEach((b, n) => { b.ghost = true; b.rest = 0; later(() => { b.goal = { ...slotOf(b), k: 7.5 }; wake(); }, reduce.matches ? 0 : n * 90); });
     if (reduce.matches) bodies.forEach((b) => Object.assign(b, slotOf(b), { goal: null }));
     sortBtn.textContent = 'Start again'; sortBtn.style.visibility = '';
-    say('Nine comments, three findings. Pick one to open it.', 'All three findings made. Together they form the RITON R. Choose a finding to open it in full.');
+    say('Nine complaints. Three problems to fix. Open one.', 'All three findings made. Together they form the RITON R. Choose a finding to open it in full.');
     wake();
   }
   function send(i) { // a tap or Enter: go to the comments that agree

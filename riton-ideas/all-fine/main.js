@@ -37,7 +37,7 @@
     const under = slot.querySelector('.under'), words = slot.querySelector('.strip').innerHTML;
     const el = document.createElement('button');
     el.type = 'button'; el.className = 'tape';
-    el.innerHTML = `<span class="face">${words}<span class="vh">. Peel to see the finding.</span></span><span class="lift" aria-hidden="true"><span class="flap"><span class="ghost">${words}</span></span></span>`;
+    el.innerHTML = `<span class="face">${words}<span class="vh">. Peel to see what is behind it.</span></span><span class="lift" aria-hidden="true"><span class="flap"><span class="ghost">${words}</span></span></span>`;
     slot.append(el);
     under.tabIndex = -1; under.setAttribute('aria-hidden', 'true');
     const face = el.firstChild, lift = el.lastChild, flap = lift.firstChild;

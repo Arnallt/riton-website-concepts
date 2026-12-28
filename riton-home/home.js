@@ -10,9 +10,9 @@ menu.addEventListener('click', (e) => e.target.closest('a') && (menu.classList.r
 
 // ---- comment board: drag comments into their cluster; three make a finding
 const FINDINGS = {
-  release: 'Finding: release dates are set before work is estimated. Owner: Head of Product.',
-  manager: 'Finding: managers lack time for 1:1s and clear expectations. Owner: Head of People.',
-  handover: 'Finding: work between two teams has no owner. Owner: COO.',
+  release: 'Fix: no date goes out without an estimate. Owner: Head of Product.',
+  manager: 'Fix: one protected hour a week for 1:1s. Owner: Head of People.',
+  handover: 'Fix: every handover has a named owner. Owner: COO.',
 };
 const out = document.getElementById('board-out'), board = document.getElementById('board');
 const counts = { release: 0, manager: 0, handover: 0 };
@@ -38,9 +38,9 @@ function place(chip, well) {
   counts[t]++;
   well.querySelector('.well-count').textContent = `${counts[t]} / 3`;
   if (counts[t] === 3) { well.classList.add('hot'); out.textContent = FINDINGS[t]; window.dispatchEvent(new CustomEvent('riton:finding')); }
-  else out.textContent = counts[t] === 1 ? 'One comment is a contact, not a finding yet.' : 'Two. One more and it’s a pattern.';
+  else out.textContent = counts[t] === 1 ? 'One person says it.' : 'Two people say it.';
   const next = chips.find((c) => !c.classList.contains('placed'));
-  if (!next) out.textContent = 'Three findings, each with an owner. That’s your Monday list.';
+  if (!next) out.textContent = 'Three problems. Three owners. That is your Monday.';
   else if (document.activeElement === chip) next.focus();
 }
 

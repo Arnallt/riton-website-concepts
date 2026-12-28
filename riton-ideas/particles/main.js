@@ -21,7 +21,7 @@ const WORDS = [
   ['Nobody owns the work between our two teams', 'Tickets bounce between teams for days', 'We hear about changes from customers'],
 ];
 const hasHover = matchMedia('(hover:hover)').matches;
-const IDLE = hasHover ? 'Move across the field. Comments that say the same thing pull together.' : 'Tap the field. Comments that say the same thing pull together.';
+const IDLE = hasHover ? 'Move across the field. Find what people agree on.' : 'Tap the field. Find what people agree on.';
 
 const small = innerWidth < 700, n = small ? 9 : 16, LOOSE = small ? 300 : 950;
 const PER = n * n * 3, GROUPED = PER * 3, N = GROUPED + LOOSE;
@@ -199,7 +199,7 @@ function step(dt) {
     active = hand.want >= 0 ? hand.want : pickKind(hand.x, hand.y);
     if (active >= 0) { reachAt[active] = now; hand.ax = hand.x; hand.ay = hand.y; hand.avx = hand.avy = 0; }
   }
-  if (!hand.by && active >= 0 && now - hand.off > .9) { release(active); active = -1; say('Let go too soon and it falls apart. A few alike aren’t enough.'); }
+  if (!hand.by && active >= 0 && now - hand.off > .9) { release(active); active = -1; say('Not enough people yet. Stay a little longer.'); }
 
   // the hand's own spring, so a held group trails the cursor
   const stepHand = 90 * dt; hand.avx += (hand.x - hand.ax) * stepHand; hand.avy += (hand.y - hand.ay) * stepHand;
@@ -219,7 +219,7 @@ function step(dt) {
 
       formedAt[k] = now; active = -1; nextAt = now + 1.1;
       if (hand.by === 'key' || hand.by === 'tap') { setBy(''); lastInput = now; }
-    } else say(count[k] < PER / 3 ? 'One on its own stays quiet.' : count[k] < PER * 2 / 3 ? 'A few alike. Not enough yet.' : 'Nearly a pattern.');
+    } else say(count[k] < PER / 3 ? 'One person says it.' : count[k] < PER * 2 / 3 ? 'A few people say it.' : 'Many people say it.');
   }
 
   for (let k = 0; k < 3; k++) {
@@ -228,7 +228,7 @@ function step(dt) {
       docked[k] = true; for (let i = k * PER; i < (k + 1) * PER; i++) mode[i] = 2;
       mark(k, true); const left = 3 - docked.filter(Boolean).length;
       const title = finds[k].querySelector('.find').textContent;
-      say(left ? `Enough of them agree. That’s a finding. ${left} to go.` : 'Three findings. The one-offs stay loose.');
+      say(left ? `One decision. ${left} to go.` : 'Three decisions. Each has an owner.');
       sayEl.textContent = `Finding: ${title}.`;
       if (!left) closeAt = now + 1;
     }
@@ -327,12 +327,12 @@ function play() {
 function goStatic() {
   root.classList.remove('live', 'gl', 'done'); play(); scatterBtn.hidden = true;
   frags.forEach(f => f.s.classList.remove('on')); finds.forEach((li, k) => { mark(k, true); const b = li.querySelector('button'); if (b) b.disabled = true; });
-  statusEl.textContent = 'Comments that say the same thing lock together. One-offs stay loose.';
+  statusEl.textContent = 'Several people saying the same thing. That is where to start.';
 }
 function goLive() {
   if (!initGL()) return goStatic();
   root.classList.add('live', 'gl'); finds.forEach((li, k) => { mark(k, docked[k]); li.querySelector('button').disabled = false; });
-  scatterBtn.hidden = !done; root.classList.toggle('done', done); say(done ? 'Three findings. The one-offs stay loose.' : IDLE);
+  scatterBtn.hidden = !done; root.classList.toggle('done', done); say(done ? 'Three decisions. Each has an owner.' : IDLE);
   lastInput = now; layout(); play();
 }
 if (!calm.matches) {

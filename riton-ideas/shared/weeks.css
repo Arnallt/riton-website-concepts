@@ -1,0 +1,10 @@
+/* Week 1, week 2, week 8: the same result block on every idea. Colours and fonts come from the page. */
+.weeks{list-style:none;margin:clamp(1.5rem,3vw,2.5rem) 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid currentColor;text-align:left}
+.weeks li{margin:0;padding:1rem 1.25rem 0 0;display:block;border:0;background:none}
+.weeks small{display:block;font-size:.875rem;font-weight:600;opacity:.75}
+.weeks b{display:block;margin:.5rem 0 .4rem;font-family:Funnel,"Funnel Display",system-ui,sans-serif;font-weight:600;font-size:clamp(1.6rem,2.7vw,2.6rem);line-height:1.1;letter-spacing:-.02em;text-wrap:balance}
+.weeks span{display:block;font-size:1rem;line-height:1.45}
+.weeks li:last-child{border-top:8px solid #D4A84B;margin-top:-2px;padding-top:calc(1rem - 6px)}
+@media (max-width:700px){.weeks{grid-template-columns:1fr}.weeks li{padding:1rem 0}.weeks li+li{border-top:1px solid color-mix(in srgb,currentColor 25%,transparent)}.weeks li:last-child{border-top:8px solid #D4A84B;margin:0}}
+h1>span,h2>span{display:block}
+.sheets .weeks b{font-size:1.4rem}

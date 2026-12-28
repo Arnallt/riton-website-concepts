@@ -4,10 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>RITON: hear what’s going wrong at work, and know what to do next</title>
-<meta name="description" content="RITON turns anonymous employee feedback into weekly findings, each with a plan and an owner, then shows your people what changed.">
+<title>RITON: you should not be the last to know</title>
+<meta name="description" content="Each week: the problem, its cause, an owner and a deadline. Then your people see what changed.">
 <link rel="icon" href="../riton/assets/favicon.svg">
 <link rel="stylesheet" href="home.css">
+<link rel="stylesheet" href="../riton-ideas/shared/weeks.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -33,9 +34,9 @@
 <section class="hero" aria-labelledby="hero-title">
   <div class="stage"><picture><source srcset="img/hero.webp" type="image/webp"><img src="img/hero.jpg" alt="A clay RITON R stands between a scatter of loose clay pebbles and three neat stacks sorted by colour, the tallest topped with a small flag." width="2400" height="860" fetchpriority="high"></picture></div>
   <div class="hero-copy wrap">
-    <h1 id="hero-title">Hear what’s going wrong.<br>Know what to do next.</h1>
+    <h1 id="hero-title">You should not be the last to know.</h1>
     <div class="hero-side">
-    <p class="lede">Your people tell RITON what’s getting in the way, anonymously. Each week you get a short list of findings, each with a plan and an owner. Then your people see what changed.</p>
+    <p class="lede">By Monday: the problem, its cause, an owner and a deadline. Then your people see what changed.</p>
     <div class="ctas">
       <a class="btn btn-primary" href="https://riton.co.uk/pilot">Book a demo</a>
       <a class="btn btn-ghost" href="#finding">View sample finding</a>
@@ -44,7 +45,7 @@
   </div>
 
   <div class="board" id="board" aria-describedby="board-help">
-    <p class="board-label"><span class="tag">Illustrative example</span> <span id="board-help">Drag the comments into the group they belong to. Three that say the same thing make a finding.</span></p>
+    <p class="board-label"><span class="tag">Illustrative example</span> <span id="board-help">Drag each comment to its problem. Three people saying the same thing puts it on your list.</span></p>
     <div class="wells">
       <div class="well" data-theme="release" tabindex="-1"><span class="well-name">Release planning</span><span class="well-count" aria-live="polite">0 / 3</span></div>
       <div class="well" data-theme="manager"><span class="well-name">Manager support</span><span class="well-count" aria-live="polite">0 / 3</span></div>
@@ -69,34 +70,34 @@
 <section class="finding" id="finding" aria-labelledby="finding-title">
   <div class="wrap split">
     <div>
-      <p class="eyebrow">What lands on your desk</p>
-      <h2 id="finding-title">One finding, the way RITON writes it.</h2>
-      <p>Not a word cloud or a sentiment score. A short, prioritised list each week, and every item comes with a root cause, a plan and someone to own it.</p>
-      <p class="note">RITON is new, so there are no customer logos here yet. When there’s proof worth showing, it goes in this spot.</p>
+      <h2 id="finding-title">What changes once you know.</h2>
+      <p>RITON is new and has no client results to publish yet. This is an example.</p>
     </div>
     <article class="card-finding" aria-label="Illustrative example finding">
       <header><span class="tag">Illustrative example</span><span class="urg">Urgency: high</span></header>
-      <h3>Customer dates are promised before engineering has estimated the work</h3>
+      <h3>Dates are promised before the work is estimated</h3>
       <dl>
         <div><dt>Where</dt><dd>Product, Engineering</dd></div>
-        <div><dt>Root cause</dt><dd>Delivery dates are agreed in sales conversations. The estimate arrives after the commitment, and the team absorbs the gap.</dd></div>
+        <div><dt>Cause</dt><dd>Dates are agreed on sales calls. The estimate comes later.</dd></div>
       </dl>
       <ol class="plan">
-        <li><b>Head of Product</b> adds an estimate sign-off before any date reaches a customer. <i>2 weeks</i></li>
-        <li><b>Sales lead</b> quotes a range, not a date, until sign-off. <i>3 weeks</i></li>
-        <li><b>Engineering managers</b> check next quarter’s dates against estimates. <i>4 weeks</i></li>
+        <li><b>Head of Product</b> signs off an estimate before any date goes out. <i>2 weeks</i></li>
+        <li><b>Sales lead</b> quotes a range until sign-off. <i>3 weeks</i></li>
+        <li><b>Engineering managers</b> check next quarter’s dates. <i>4 weeks</i></li>
       </ol>
-      <p class="metric"><b>Success measure</b> Fewer weekend releases mentioned over the next 8 weeks.</p>
-      <p class="update"><b>What employees see</b> “Customer dates now need an engineering estimate first.”</p>
     </article>
   </div>
+  <div class="wrap"><ol class="weeks" aria-label="What changed, week by week. Illustrative example.">
+        <li><small>Week 1</small><b>Releases take the weekend.</b><span>Six people raise it.</span></li>
+        <li><small>Week 2</small><b>Estimates come before dates.</b><span>The Head of Product makes the change.</span></li>
+        <li><small>Week 8</small><b>Off the list.</b><span>It has stopped coming up.</span></li>
+      </ol></div>
 </section>
 
 <!-- 03 PRODUCT WALKTHROUGH: labelled still until the film exists -->
 <section class="walk" aria-labelledby="walk-title">
   <div class="wrap">
-    <p class="eyebrow">Product walkthrough</p>
-    <h2 id="walk-title">From a sentence typed at 11pm to a change on Monday.</h2>
+    <h2 id="walk-title">Your Monday, on one screen.</h2>
     <div class="still" role="img" aria-label="Illustrative still of the RITON weekly view: a health summary, three prioritised findings and an outcomes feed">
       <span class="tag tag-float">Illustrative still, not the live product</span>
       <div class="still-side"><b>This week</b><span>Findings</span><span>Plans</span><span>Outcomes</span></div>
@@ -104,33 +105,31 @@
         <div class="still-row hi"><i>1</i>Dates promised before estimates<em>High</em></div>
         <div class="still-row"><i>2</i>1:1s cancelled in two teams<em>Medium</em></div>
         <div class="still-row"><i>3</i>Unowned work between teams<em>Medium</em></div>
-        <div class="still-feed"><b>Outcomes feed</b><span>Estimate sign-off added before customer dates.</span></div>
+        <div class="still-feed"><b>Outcomes feed</b><span>Estimates now come before dates.</span></div>
       </div>
     </div>
-    <p class="small">The product film is in production. Until it’s ready, this still and the sample finding above show the shape of it.</p>
+    <p class="small">What is wrong. Who owns it. What has changed.</p>
   </div>
 </section>
 
 <!-- 05 HOW IT WORKS (04 is the finding above, moved into slot 2 per the map) -->
 <section class="how" id="how" aria-labelledby="how-title">
   <div class="wrap">
-    <p class="eyebrow">How RITON works</p>
-    <h2 id="how-title">Share. Understand. Act. Close the loop.</h2>
+    <h2 id="how-title">From said to fixed.</h2>
     <ol class="steps">
-      <li><span class="n">01</span><img src="img/share.webp" alt="" width="1200" height="1000"><h3>Share</h3><p>Employees write what’s getting in the way, whenever it happens. Their identity is kept apart from what they write.</p></li>
-      <li><span class="n">02</span><img src="img/understand.webp" alt="" width="1200" height="1000"><h3>Understand</h3><p>Each week RITON looks for patterns across submissions. One comment on its own doesn’t become a finding.</p></li>
-      <li><span class="n">03</span><img src="img/act.webp" alt="" width="1200" height="1000"><h3>Act</h3><p>Findings come prioritised, each with a root cause and a three-step plan with an owner, a timeline and a success measure.</p></li>
-      <li><span class="n">04</span><h3>Close the loop</h3><p>An outcomes feed shows your people what changed, not who raised it.</p></li>
+      <li><span class="n">01</span><img src="img/share.webp" alt="" width="1200" height="1000"><h3>Share</h3><p>Your people say what is wrong. It takes a minute.</p></li>
+      <li><span class="n">02</span><img src="img/understand.webp" alt="" width="1200" height="1000"><h3>Understand</h3><p>Several people raise it. RITON finds the cause.</p></li>
+      <li><span class="n">03</span><img src="img/act.webp" alt="" width="1200" height="1000"><h3>Act</h3><p>One owner. Three steps. A deadline.</p></li>
+      <li><span class="n">04</span><h3>Close the loop</h3><p>Your people see what changed, not who raised it.</p></li>
     </ol>
-    <a class="arrow" href="../riton/how-it-works/">How it works, in full</a>
+    <a class="arrow" href="../riton/how-it-works/">How it works</a>
   </div>
 </section>
 
 <!-- 06 CHARACTERS -->
 <section class="cast" aria-labelledby="cast-title">
   <div class="wrap">
-    <p class="eyebrow">Meet the characters</p>
-    <h2 id="cast-title">Five people you already employ.</h2>
+    <h2 id="cast-title">You should not learn this in an exit interview.</h2>
     <ul class="faces">
       <li><img src="../shared/img/orbit-1.png" alt=""><p>“I said it in the town hall. Nothing happened.”</p></li>
       <li><img src="../shared/img/orbit-2.png" alt=""><p>“I’d tell you, if I knew it wouldn’t come back to me.”</p></li>
@@ -138,7 +137,7 @@
       <li><img src="../shared/img/orbit-4.png" alt=""><p>“I’m new. I don’t know who to ask.”</p></li>
       <li><img src="../shared/img/orbit-5.png" alt=""><p>“I’m already looking. Nobody’s noticed.”</p></li>
     </ul>
-    <p class="small">Illustrative characters. Their lines are written for this page, not taken from real submissions.</p>
+    <p class="small">Illustrative characters and lines.</p>
   </div>
 </section>
 
@@ -146,14 +145,13 @@
 <section class="trust" id="trust" aria-labelledby="trust-title">
   <div class="wrap split">
     <div>
-      <p class="eyebrow">Trust</p>
-      <h2 id="trust-title">Who sees what, in plain English.</h2>
+      <h2 id="trust-title"><span>You see the problem.</span> <span>Not the person.</span></h2>
       <ul class="facts">
-        <li><b>Your sign-in</b> (work email, team, role level) sits in a separate table from what you write, with no direct link between the two.</li>
-        <li><b>Managers and HR see findings</b>, not individual submissions. One exception: a risk to someone’s life.</li>
-        <li><b>For analysis</b>, text goes to Anthropic (USA) without names, emails or user IDs. Team and seniority go with it.</li>
+        <li><b>Identity</b> is stored apart from the words, with no direct link.</li>
+        <li><b>Managers and HR</b> do not see individual submissions. One exception: a risk to someone’s life.</li>
+        <li><b>For analysis</b>, text, team and seniority go to Anthropic (USA). No names, emails or user IDs.</li>
         <li><b>Stored</b> in UK and EU data centres (Supabase). Submissions are deleted after 12 months.</li>
-        <li><b>Small teams</b> can narrow things down. We’d rather say so than promise otherwise.</li>
+        <li><b>Small teams:</b> someone may still guess who raised it.</li>
       </ul>
       <a class="arrow" href="../riton/trust/">Trust centre</a>
     </div>
@@ -178,17 +176,16 @@
 <!-- 08 EXPLORE -->
 <section class="explore" id="explore" aria-labelledby="explore-title">
   <div class="wrap">
-    <p class="eyebrow">Explore</p>
-    <h2 id="explore-title">Read before you book.</h2>
-    <a class="resource" href="https://riton.co.uk/knowledge"><b>Nothing to Report</b><span>RITON’s blog on why problems stay hidden at work, and what to do about it.</span></a>
+    <h2 id="explore-title">Further reading.</h2>
+    <a class="resource" href="https://riton.co.uk/knowledge"><b>Nothing to Report</b><span>Why leaders hear about problems late, and what to do about it.</span></a>
   </div>
 </section>
 
 <!-- 09 FINAL CONVERSION -->
 <section class="final" aria-labelledby="final-title">
   <div class="wrap">
-    <h2 id="final-title">See what your people already know.</h2>
-    <p>A short call: we show you RITON on a sample organisation and answer the hard questions about anonymity.</p>
+    <h2 id="final-title">What would you want to know first?</h2>
+    <p>We will show you RITON on a sample organisation. Bring your hardest question on anonymity.</p>
     <a class="btn btn-primary btn-lg" href="https://riton.co.uk/pilot">Book a demo</a>
   </div>
 </section>

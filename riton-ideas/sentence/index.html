@@ -4,13 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>RITON: follow one sentence to a change at work</title>
-<meta name="description" content="RITON turns anonymous employee feedback into weekly findings, each with a cause, a plan and an owner, then shows your people what changed.">
+<title>RITON: said at 11pm, on your desk by Monday</title>
+<meta name="description" content="Each week: the problem, its cause, an owner and a deadline. Then your people see what changed.">
 <meta name="theme-color" content="#07212C">
 <link rel="icon" href="../../riton/assets/favicon.svg">
 <link rel="preload" href="../shared/funnel-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../shared/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../shared/weeks.css">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -32,9 +33,9 @@
 
 <main id="main">
 <section class="hero wrap" aria-labelledby="h1">
-  <h1 id="h1">Follow one sentence from a phone at 11pm to a change at work.</h1>
+  <h1 id="h1"><span>Said at 11pm.</span> <span>On your desk by Monday.</span></h1>
   <div class="hero-row">
-    <p class="lede">Your people tell RITON what’s getting in the way, anonymously. You get findings with a plan and an owner. They see what changed.</p>
+    <p class="lede">The problem, its cause, an owner and a deadline. Then your people see what changed.</p>
     <div class="ctas">
       <a class="btn btn-gold" href="https://riton.co.uk/pilot">Book a demo</a>
       <a class="btn btn-line" href="#finding">View sample finding</a>
@@ -42,7 +43,7 @@
   </div>
 
   <form class="composer" id="composer" action="#how" autocomplete="off">
-    <div class="composer-top"><label for="say">What’s getting in the way at work?</label><p id="local"><span class="js-only">Type your own or pick one. </span>It stays in this browser. Nothing is sent or saved.</p></div>
+    <div class="composer-top"><label for="say">What is going wrong at work?</label><p id="local"><span class="js-only">Type your own or pick one. </span>Nothing is sent or saved.</p></div>
     <div class="field">
       <textarea id="say" rows="1" maxlength="140" spellcheck="false" enterkeyhint="go" aria-describedby="local" placeholder="Type a sentence">We find out the launch date from the customer.</textarea>
     </div>
@@ -56,7 +57,7 @@
 <!-- One set of elements: a readable list by default, choreographed on a pinned stage when main.js adds .live -->
 <section class="journey" id="how" aria-labelledby="how-title">
   <div class="stage">
-    <h2 id="how-title" class="wrap">What happens to the sentence</h2>
+    <h2 id="how-title" class="wrap">From said to fixed</h2>
     <p class="static-eg wrap">Illustrative example</p>
     <div class="stage-bar wrap" hidden>
       <div class="jump" role="group" aria-label="Jump to a step">
@@ -67,7 +68,7 @@
     </div>
     <ol class="steps">
       <li class="s1">
-        <div class="cap"><h3>Share</h3><p>Sam’s name, email and ID stay behind, in a separate place. Team and seniority travel on with the sentence.</p></div>
+        <div class="cap"><h3>Share</h3><p>One person says it. Their name, email and ID are stored apart. Team and seniority go with it.</p></div>
         <div class="art">
           <p class="line lead" data-say dir="auto">We find out the launch date from the customer.</p>
           <p class="who"><span class="kept">Engineering</span> <span class="kept">Mid-level</span> <i class="br"></i><span class="id">Sam Taylor</span> <span class="id">sam@example.com</span> <span class="id">ID 4471</span></p>
@@ -75,7 +76,7 @@
         </div>
       </li>
       <li class="s2">
-        <div class="cap"><h3>Understand</h3><p>On its own, it doesn’t become a finding. Each week RITON looks for others saying the same thing. Leaders don’t see these sentences.</p></div>
+        <div class="cap"><h3>Understand</h3><p>Two more say the same. You do not see these sentences.</p></div>
         <div class="art">
           <p class="line again" data-say dir="auto">We find out the launch date from the customer.</p>
           <p class="tags again"><span class="kept">Engineering</span> <span class="kept">Mid-level</span></p>
@@ -84,14 +85,14 @@
         </div>
       </li>
       <li class="s3">
-        <div class="cap"><h3>Act</h3><p>The exact words fall away. What reaches leaders is one finding, with a cause, a plan and an owner.</p></div>
+        <div class="cap"><h3>Act</h3><p>You see the problem, its cause and who will fix it.</p></div>
         <div class="art">
           <i class="rule"></i><i class="rule"></i><i class="rule"></i>
           <div class="result">
-            <p class="result-title">Customer dates are promised before engineering has estimated the work</p>
+            <p class="result-title">Dates are promised before the work is estimated</p>
             <dl>
-              <div><dt>Cause</dt><dd>Dates are agreed in sales conversations. The estimate comes afterwards.</dd></div>
-              <div><dt>Plan</dt><dd>No date reaches a customer until engineering has signed off an estimate.</dd></div>
+              <div><dt>Cause</dt><dd>Dates are agreed on sales calls. The estimate comes later.</dd></div>
+              <div><dt>Plan</dt><dd>No date goes out without an estimate.</dd></div>
               <div><dt>Owner</dt><dd>Head of Product, within 2 weeks.</dd></div>
             </dl>
             <p class="own" hidden>Your own sentence was not analysed. This finding comes from our example about launch dates.</p>
@@ -99,7 +100,7 @@
         </div>
       </li>
       <li class="s4">
-        <div class="cap"><h3>Close the loop</h3><p>The change goes back to everyone who works there. They see what changed, not who raised it.</p></div>
+        <div class="cap"><h3>Close the loop</h3><p>Everyone sees what changed. Nobody sees who raised it.</p></div>
         <div class="art">
           <p class="update">Customer dates now need an engineering estimate first.</p>
           <div class="shelf blank"><p>Who raised it: not shown</p><div class="slots" aria-hidden="true"><span>Sam Taylor</span> <span>sam@example.com</span> <span>ID 4471</span></div></div>
@@ -112,27 +113,28 @@
 <section class="finding" id="finding" aria-labelledby="finding-title">
   <div class="wrap">
     <div class="intro">
-      <h2 id="finding-title">The finding, in full</h2>
-      <p>Each week you get a short list of these, most urgent first. RITON is new, so you’ll find this here instead of customer logos.</p>
+      <h2 id="finding-title">What changed</h2>
+      <p>RITON is new and has no client results to publish yet. This is an example.</p>
     </div>
     <article class="sheet" aria-labelledby="f-t">
       <p class="sheet-top"><b>Illustrative example</b><span class="own" hidden>Your own sentence was not analysed. This is our example about launch dates.</span></p>
-      <h3 id="f-t">Customer dates are promised before engineering has estimated the work</h3>
+      <h3 id="f-t">Dates are promised before the work is estimated</h3>
+      <ol class="weeks" aria-label="What changed, week by week. Illustrative example.">
+        <li><small>Week 1</small><b>Releases take the weekend.</b><span>Six people raise it.</span></li>
+        <li><small>Week 2</small><b>Estimates come before dates.</b><span>The Head of Product makes the change.</span></li>
+        <li><small>Week 8</small><b>Off the list.</b><span>It has stopped coming up.</span></li>
+      </ol>
       <dl class="facts">
-        <div class="cause"><dt>Root cause</dt><dd>Delivery dates are agreed in sales conversations. The estimate arrives after the commitment, and the team absorbs the gap.</dd></div>
+        <div class="cause"><dt>Cause</dt><dd>Dates are agreed on sales calls. The estimate comes later.</dd></div>
         <div><dt>Urgency</dt><dd>High</dd></div>
         <div><dt>Where</dt><dd>Product, Engineering</dd></div>
       </dl>
       <h4>The plan</h4>
       <ol class="plan">
-        <li><b>Head of Product</b><span>Adds an estimate sign-off before any date reaches a customer.</span><i>2 weeks</i></li>
-        <li><b>Sales lead</b><span>Quotes a range, not a date, until sign-off.</span><i>3 weeks</i></li>
-        <li><b>Engineering managers</b><span>Check next quarter’s dates against estimates.</span><i>4 weeks</i></li>
+        <li><b>Head of Product</b><span>Signs off an estimate before any date goes out.</span><i>2 weeks</i></li>
+        <li><b>Sales lead</b><span>Quotes a range until sign-off.</span><i>3 weeks</i></li>
+        <li><b>Engineering managers</b><span>Check next quarter’s dates.</span><i>4 weeks</i></li>
       </ol>
-      <dl class="ends">
-        <div><dt>You’ll know it worked when</dt><dd>Fewer weekend releases are mentioned over the next 8 weeks.</dd></div>
-        <div><dt>What employees will see</dt><dd>“Customer dates now need an engineering estimate first.”</dd></div>
-      </dl>
     </article>
   </div>
 </section>
@@ -140,8 +142,8 @@
 <section class="product" id="product" aria-labelledby="product-title">
   <div class="wrap">
     <div class="intro">
-      <h2 id="product-title">Sam’s screen, and yours</h2>
-      <p>The sentence is on one. Only the finding is on the other.</p>
+      <h2 id="product-title"><span>Their Thursday night.</span> <span>Your Monday morning.</span></h2>
+      <p>What is wrong. Who owns it. What has changed.</p>
     </div>
     <figure>
       <div class="screens">
@@ -155,28 +157,28 @@
         <div class="desk">
           <div class="side"><b>This week</b><span>Findings</span><span>Plans</span><span>Outcomes</span></div>
           <div class="pane">
-            <p class="scr-h">Findings this week</p>
+            <p class="scr-h">To fix this week</p>
             <ul>
               <li class="on"><span>Dates promised before estimates</span><em>High</em></li>
               <li><span>1:1s cancelled in two teams</span><em>Medium</em></li>
               <li><span>Unowned work between teams</span><em>Medium</em></li>
             </ul>
             <div class="detail">
-              <p class="open-t">Customer dates are promised before engineering has estimated the work</p>
-              <p>Next step: Head of Product adds an estimate sign-off. Due in 2 weeks.</p>
+              <p class="open-t">Dates are promised before the work is estimated</p>
+              <p>Owner: Head of Product. Due in 2 weeks.</p>
             </div>
             <p class="feed"><b>Ready to share with everyone</b> Customer dates now need an engineering estimate first.</p>
           </div>
         </div>
       </div>
-      <figcaption>Illustrative stills, not the live product. <a href="../../riton/how-it-works/">How it works, step by step</a></figcaption>
+      <figcaption>Illustrative stills, not the live product. <a href="../../riton/how-it-works/">How it works</a></figcaption>
     </figure>
   </div>
 </section>
 
 <section class="cast" aria-labelledby="cast-title">
   <div class="wrap">
-    <h2 id="cast-title">Five people with a sentence they haven’t sent</h2>
+    <h2 id="cast-title">You should not learn this in an exit interview.</h2>
     <ul>
       <li><img src="../../shared/img/orbit-1.png" alt="" width="338" height="378" loading="lazy"><p>I said it in the town hall. Nothing happened.</p></li>
       <li><img src="../../shared/img/orbit-2.png" alt="" width="323" height="379" loading="lazy"><p>I’d tell you, if I knew it wouldn’t come back to me.</p></li>
@@ -184,43 +186,43 @@
       <li><img src="../../shared/img/orbit-4.png" alt="" width="319" height="379" loading="lazy"><p>I’m new. I don’t know who to ask.</p></li>
       <li><img src="../../shared/img/orbit-5.png" alt="" width="289" height="392" loading="lazy"><p>I’m already looking. Nobody’s noticed.</p></li>
     </ul>
-    <p class="small">Illustrative characters. Their lines were written for this page.</p>
+    <p class="small">Illustrative characters and lines.</p>
   </div>
 </section>
 
 <section class="trust" id="trust" aria-labelledby="trust-title">
   <div class="wrap">
     <div class="intro">
-      <h2 id="trust-title">Who sees what</h2>
-      <p>The same journey, piece by piece. Leaders means managers and HR.</p>
+      <h2 id="trust-title"><span>You see the problem.</span> <span>Not the person.</span></h2>
+      <p>Leaders means managers and HR.</p>
     </div>
     <table>
       <thead><tr><th scope="col">Piece</th><th scope="col">Where it’s kept</th><th scope="col">Sent for analysis?</th><th scope="col">Do leaders see it?</th></tr></thead>
       <tbody>
-        <tr><th scope="row">Name, email and ID</th><td data-h="Where it’s kept">In a separate table from the words, with no direct link between the two</td><td data-h="Sent for analysis?"><b>No</b></td><td data-h="Do leaders see it?"><b>No</b>, not next to what was written</td></tr>
+        <tr><th scope="row">Name, email and ID</th><td data-h="Where it’s kept">Separate table. No direct link</td><td data-h="Sent for analysis?"><b>No</b></td><td data-h="Do leaders see it?"><b>No</b>, not next to the words</td></tr>
         <tr><th scope="row">Team and seniority</th><td data-h="Where it’s kept">With the words</td><td data-h="Sent for analysis?"><b>Yes</b></td><td data-h="Do leaders see it?"><b>Partly.</b> A finding can name teams</td></tr>
-        <tr><th scope="row"><span class="row-note">The exact words, for example</span><span class="quote" data-say dir="auto">We find out the launch date from the customer.</span></th><td data-h="Where it’s kept">UK and EU data centres. Deleted after 12 months</td><td data-h="Sent for analysis?"><b>Yes</b>, to Anthropic in the USA</td><td data-h="Do leaders see it?"><b>No.</b> One exception: a risk to life</td></tr>
-        <tr class="gold"><th scope="row">The finding</th><td data-h="Where it’s kept">For as long as you subscribe, plus 30 days</td><td data-h="Sent for analysis?">It’s the result</td><td data-h="Do leaders see it?"><b>Yes</b></td></tr>
+        <tr><th scope="row"><span class="row-note">The exact words, for example</span><span class="quote" data-say dir="auto">We find out the launch date from the customer.</span></th><td data-h="Where it’s kept">UK and EU data centres. Deleted after 12 months</td><td data-h="Sent for analysis?"><b>Yes</b>, to Anthropic in the USA</td><td data-h="Do leaders see it?"><b>No</b>, unless there is a risk to life</td></tr>
+        <tr class="gold"><th scope="row">The finding</th><td data-h="Where it’s kept">Subscription plus 30 days</td><td data-h="Sent for analysis?">It’s the result</td><td data-h="Do leaders see it?"><b>Yes</b></td></tr>
       </tbody>
     </table>
-    <div class="caveat"><p>In a very small team, a detail can still give someone away. We’d rather say so than promise otherwise.</p><a class="more" href="../../riton/trust/">Read the trust centre</a></div>
+    <div class="caveat"><p>In a very small team, someone may still guess who raised it.</p><a class="more" href="../../riton/trust/">Read the trust centre</a></div>
   </div>
 </section>
 
 <section class="explore" id="explore" aria-labelledby="explore-title">
   <div class="wrap">
     <h2 id="explore-title">Explore</h2>
-    <a href="https://riton.co.uk/knowledge"><span class="big">Nothing to Report <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></span><span>RITON’s blog on why problems stay hidden at work, and what to do about it.</span></a>
+    <a href="https://riton.co.uk/knowledge"><span class="big">Nothing to Report <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></span><span>Why leaders hear about problems late, and what to do about it.</span></a>
   </div>
 </section>
 
 <section class="final" aria-labelledby="final-title">
   <div class="wrap">
-    <h2 id="final-title">Someone at your company could be typing this tonight.</h2>
+    <h2 id="final-title">Would anyone tell you this?</h2>
     <p class="echo" data-say dir="auto">We find out the launch date from the customer.</p>
     <div class="final-row">
       <a class="btn btn-gold" href="https://riton.co.uk/pilot">Book a demo</a>
-      <p>A short call. We’ll show you RITON on a sample organisation and answer the hard questions about anonymity.</p>
+      <p>We will show you RITON on a sample organisation. Bring your hardest question on anonymity.</p>
     </div>
   </div>
 </section>
