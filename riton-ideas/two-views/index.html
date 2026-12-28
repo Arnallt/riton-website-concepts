@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>RITON: they write it, you see the finding</title>
+<meta name="description" content="RITON turns anonymous employee feedback into weekly findings with a plan and an owner. Managers see the finding, not the individual submission.">
+<link rel="icon" href="../../riton/assets/favicon.svg">
+<link rel="preload" href="../shared/funnel-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <a class="logo" href="#main" aria-label="RITON home"><img src="../../riton/assets/logo-steel.png" alt="RITON" width="112" height="24"></a>
+  <button class="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
+  <nav id="menu" aria-label="Main">
+    <a href="#product">Product</a>
+    <a href="#finding">Solutions</a>
+    <a href="#explore">Resources</a>
+    <a href="#trust">Trust</a>
+    <a href="../../riton/pricing/">Pricing</a>
+    <a class="signin" href="https://app.riton.co.uk/auth">Sign in</a>
+  </nav>
+  <a class="btn small" href="https://riton.co.uk/pilot">Book a demo</a>
+</header>
+
+<main id="main">
+<section class="hero" aria-label="What they wrote, what you see">
+  <div class="scene" id="scene">
+
+    <!-- Your side: underneath, always whole -->
+    <div class="layer day" role="group" aria-label="The manager’s side. Illustrative example.">
+      <picture><source media="(max-width: 760px)" srcset="img/day-m.webp"><img class="room" src="img/day.webp" alt="" width="2400" height="1200" fetchpriority="high"></picture>
+      <div class="half one">
+        <p class="head">You don’t see that.</p>
+        <p class="who"><span class="gone"></span><small>No name or email comes with it</small></p>
+        <p class="say"><span>Weekend releases keep coming back.</span> <span>Dates are agreed on sales calls,</span> <span>before an estimate exists.</span></p>
+        <p class="team"><b>Engineering, senior</b><small>Analysed too. In a small team, it can narrow things down.</small></p>
+        <p class="count"><svg viewBox="0 0 124 18" preserveAspectRatio="xMinYMid" aria-hidden="true"><path d="M0 0h20L10 17zM21 0h20L31 17zM42 0h20L52 17zM63 0h20L73 17zM84 0h20L94 17zM105 0h19L115 17z"/></svg><small>From 6 similar submissions. You can’t open any of them.</small></p>
+      </div>
+      <div class="half two">
+        <p class="head" aria-hidden="true">You see this.</p>
+        <p class="who"><b class="flag">Finding</b><small>Urgency: high</small></p>
+        <p class="say"><span>Customer dates are promised</span> <span>before engineering has</span> <span>estimated the work.</span></p>
+        <p class="team"><b>Product, Engineering</b><small>Where the pattern shows up</small></p>
+        <p class="count next"><b>Head of Product, 2 weeks</b><small>First step: estimate sign-off before dates go out</small></p>
+        <p class="when"><b>Monday, 08:30</b> <span>Illustrative example</span></p>
+      </div>
+    </div>
+
+    <!-- Their side: on top, clipped at the line -->
+    <div class="layer night" id="night" role="group" aria-label="The employee’s side. Illustrative example.">
+      <picture><source media="(max-width: 760px)" srcset="img/night-m.webp"><img class="room" src="img/night.webp" alt="" width="2400" height="1200" fetchpriority="high"></picture>
+      <div class="half one">
+        <h1 class="head">They wrote this. <span class="vh">You see the finding.</span></h1>
+        <p class="who"><b>Priya Nair, priya@example.com</b><small>Account, stored apart from the message</small></p>
+        <p class="say"><span>That’s three weekends in a row.</span> <span>Sales had promised the client a date</span> <span>before anyone asked how long it’d take.</span></p>
+        <p class="team"><b>Engineering, senior</b><small>Goes with the message</small></p>
+        <p class="count"><svg viewBox="0 0 124 18" preserveAspectRatio="xMinYMid" aria-hidden="true"><path d="M0 0h20L10 17z"/><path class="others" d="M22 .5h18L31 16zM43 .5h18L52 16zM64 .5h18L73 16zM85 .5h18L94 16zM106 .5h17L115 16z"/></svg><small>One submission. On its own, it doesn’t become a finding.</small></p>
+        <p class="when"><b>Thursday, 23:14</b> <span>Illustrative example</span></p>
+      </div>
+      <div class="half two">
+        <p class="head">Later, they see this.</p>
+        <p class="who"><b>Outcomes feed</b><small>What changed, not who raised it</small></p>
+        <p class="say"><span>Customer dates now</span> <span>need an engineering</span> <span>estimate first.</span></p>
+      </div>
+    </div>
+
+    <div class="seam" id="seam">
+      <input type="range" id="range" min="0" max="100" step="1" value="50" aria-label="Move the line between the employee’s side and the manager’s side">
+      <span class="grip" aria-hidden="true"><svg viewBox="0 0 34 24" width="28" height="20"><path d="M14 0v24L0 12zM20 0v24l14-12z"/></svg></span>
+    </div>
+  </div>
+
+  <div class="strip">
+    <p class="lede">RITON turns anonymous feedback into a weekly finding, with a plan and an owner. <span class="move">Move the line. Their words stay on their side.</span></p>
+    <p class="except">One exception: a serious and immediate <a href="#exception">risk to life</a>.</p>
+    <div class="ctas">
+      <a class="btn" href="https://riton.co.uk/pilot">Book a demo</a>
+      <a class="btn ghost" href="#finding">View sample finding</a>
+    </div>
+  </div>
+</section>
+
+<section class="finding" id="finding" aria-labelledby="finding-t">
+  <div class="wrap">
+    <div class="intro">
+      <h2 id="finding-t">Your side of the line, in full.</h2>
+      <p>Each week you get a short list like this one, in priority order. RITON is new, so there are no customer logos to show yet. This is what it writes.</p>
+    </div>
+    <article class="sheet" aria-label="Illustrative example finding">
+      <header><span>Illustrative example</span><span>Product, Engineering</span><span>Urgency: high</span></header>
+      <h3>Customer dates are promised before engineering has estimated the work</h3>
+      <div class="cause"><h4>Root cause</h4><p>Delivery dates are agreed in sales conversations. The estimate arrives after the commitment, and the team absorbs the gap.</p></div>
+      <ol class="plan">
+        <li><b>Head of Product</b><span>Adds an estimate sign-off before any date reaches a customer.</span><i>2 weeks</i></li>
+        <li><b>Sales lead</b><span>Quotes a range, not a date, until sign-off.</span><i>3 weeks</i></li>
+        <li><b>Engineering managers</b><span>Check next quarter’s dates against estimates.</span><i>4 weeks</i></li>
+      </ol>
+      <div class="measure"><h4>Success measure</h4><p>Fewer weekend releases mentioned over the next 8 weeks.</p></div>
+    </article>
+  </div>
+</section>
+
+<section class="product" id="product" aria-labelledby="product-t">
+  <div class="wrap">
+    <div class="intro">
+      <h2 id="product-t">Thursday night on their phone. Monday morning on your laptop.</h2>
+      <p>People write when something happens. RITON reads across the week and hands you the pattern.</p>
+    </div>
+    <figure class="screens">
+      <div class="laptop">
+        <div class="bar"><b>This week</b><span>Findings</span><span>Outcomes</span><span>Members</span></div>
+        <div class="desk">
+          <ul class="list">
+            <li class="on"><b>Customer dates are promised before estimates</b><span>Product, Engineering</span><em>High</em></li>
+            <li><b>1:1s are cancelled and not rebooked</b><span>Operations</span><em>Medium</em></li>
+            <li><b>Work between two teams has no owner</b><span>Support, Product</span><em>Medium</em></li>
+          </ul>
+          <div class="detail">
+            <p class="meta">6 employee signals contributed to this finding</p>
+            <h3>Customer dates are promised before estimates</h3>
+            <dl>
+              <div><dt>Owner</dt><dd>Head of Product</dd></div>
+              <div><dt>Status</dt><dd>Under review</dd></div>
+              <div><dt>Next step</dt><dd>Estimate sign-off, 2 weeks</dd></div>
+            </dl>
+            <div class="tell"><b>Employee-facing summary</b><p>Customer dates now need an engineering estimate first.</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="phone">
+        <b>Your space to share</b>
+        <p class="q">What’s been on your mind at work this week?</p>
+        <p class="a">That’s three weekends in a row. Sales had promised the client a date before anyone asked how long it’d take.</p>
+        <p class="q">What would have helped?</p>
+        <p class="a typing">Being asked first<i></i></p>
+      </div>
+      <figcaption>Illustrative stills, not the live product. The product film is on its way.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="how" id="how" aria-labelledby="how-t">
+  <div class="wrap">
+    <h2 id="how-t">It starts with them, and it ends with them.</h2>
+    <div class="lanes" aria-hidden="true"><span>Your people</span><span>RITON</span><span>You</span></div>
+    <ol class="steps">
+      <li class="l1"><h3>Share</h3><p>Someone writes what’s getting in the way. It takes about a minute, on any device.</p></li>
+      <li class="l2"><h3>Understand</h3><p>Each week RITON looks for patterns across submissions. It needs at least three to run.</p></li>
+      <li class="l3"><h3>Act</h3><p>You get findings in priority order. Each has a root cause, a three-step plan and a suggested owner.</p></li>
+      <li class="l1 back"><h3>Close the loop</h3><p>An outcomes feed shows your people what changed, not who raised it.</p></li>
+    </ol>
+    <a class="more" href="../../riton/how-it-works/">How it works, in full</a>
+  </div>
+</section>
+
+<section class="cast" aria-labelledby="cast-t">
+  <div class="wrap">
+    <h2 id="cast-t">Five people on the other side of the line.</h2>
+    <ul>
+      <li><img src="../../shared/img/orbit-1.png" alt="" loading="lazy"><p>“I said it in the town hall. Nothing happened.”</p></li>
+      <li><img src="../../shared/img/orbit-2.png" alt="" loading="lazy"><p>“I’d tell you, if I knew it wouldn’t come back to me.”</p></li>
+      <li><img src="../../shared/img/orbit-3.png" alt="" loading="lazy"><p>“I’ve seen this fail before.”</p></li>
+      <li><img src="../../shared/img/orbit-4.png" alt="" loading="lazy"><p>“I’m new. I don’t know who to ask.”</p></li>
+      <li><img src="../../shared/img/orbit-5.png" alt="" loading="lazy"><p>“I’m already looking. Nobody’s noticed.”</p></li>
+    </ul>
+    <p class="fine">Illustrative characters. Their lines were written for this page.</p>
+  </div>
+</section>
+
+<section class="trust" id="trust" aria-labelledby="trust-t">
+  <div class="wrap">
+    <div class="intro">
+      <h2 id="trust-t">Who sees what.</h2>
+      <p>There’s a third side: the provider that runs the analysis. Here is what reaches each one, including the parts that aren’t tidy.</p>
+    </div>
+    <table>
+      <thead><tr><td></td><th scope="col">The employee</th><th scope="col">Managers and HR</th><th scope="col">Analysis provider <small>Anthropic, USA</small></th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Name and work email</th><td data-h="The employee">Uses a work email to sign in</td><td data-h="Managers and HR" class="no">Not shown with any feedback</td><td data-h="Analysis provider" class="no">Not sent</td></tr>
+        <tr><th scope="row">The words</th><td data-h="The employee">Writes them. Once sent, they can’t be retrieved on request</td><td data-h="Managers and HR" class="no">Not shown, with one exception below</td><td data-h="Analysis provider" class="yes">Sent as text, without a name, email or user ID</td></tr>
+        <tr><th scope="row">Team and seniority</th><td data-h="The employee">Set on their account</td><td data-h="Managers and HR" class="yes">Can appear in a finding, as part of a pattern</td><td data-h="Analysis provider" class="yes">Sent with the text</td></tr>
+        <tr><th scope="row">The finding</th><td data-h="The employee">Sees what changed, not who raised it</td><td data-h="Managers and HR" class="yes gold">Sees it, with the plan and owner</td><td data-h="Analysis provider" class="yes">Drafts it from the text</td></tr>
+      </tbody>
+    </table>
+    <div class="exception" id="exception">
+      <h3>The one exception</h3>
+      <p>If a submission points to a serious and immediate risk to life, RITON will use reasonable endeavours to tell your company’s designated HR contact.</p>
+    </div>
+    <div class="notes">
+      <p><b>Small teams.</b> Team and seniority can narrow down who might have said something. We’d rather say so than promise otherwise.</p>
+      <p><b>Storage.</b> Accounts and submissions sit in separate tables with no direct link, in UK and EU data centres (Supabase). Submissions are deleted after 12 months.</p>
+      <p><b>Terms.</b> Customers may not use RITON’s output to try to identify an employee.</p>
+    </div>
+    <a class="more" href="../../riton/trust/">Read the trust centre</a>
+  </div>
+</section>
+
+<section class="explore" id="explore" aria-labelledby="explore-t">
+  <div class="wrap">
+    <h2 id="explore-t">Read before you book.</h2>
+    <a href="https://riton.co.uk/knowledge"><b>Nothing to Report</b><span>RITON’s blog on why problems stay hidden at work, and what to do about it.</span></a>
+  </div>
+</section>
+
+<section class="final" aria-labelledby="final-t">
+  <img class="room" src="img/day.webp" alt="" width="2400" height="1200" loading="lazy">
+  <div class="wrap">
+    <h2 id="final-t">Come and see both sides.</h2>
+    <p>We’ll show you RITON on a sample organisation and answer the hard questions about anonymity.</p>
+    <a class="btn" href="https://riton.co.uk/pilot">Book a demo</a>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <img src="../../riton/assets/logo-linen.png" alt="RITON" width="112" height="24">
+    <nav aria-label="Footer">
+      <a href="../../riton/pricing/">Pricing</a><a href="../../riton/faq/">FAQ</a><a href="../../riton/trust/">Trust</a><a href="https://riton.co.uk/knowledge">Knowledge</a>
+      <a href="https://riton.co.uk/legal#privacy">Privacy</a><a href="https://riton.co.uk/legal#terms">Terms</a><a href="https://riton.co.uk/legal#dpa">DPA</a><a href="mailto:hello@riton.co.uk">hello@riton.co.uk</a>
+    </nav>
+    <p>RITON is operated by NexusKCG Ltd, company no. 17215737.</p>
+  </div>
+</footer>
+<script src="main.js" defer></script>
+</body>
+</html>

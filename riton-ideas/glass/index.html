@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>RITON: see the pattern, not the person</title>
+<meta name="description" content="RITON reads what your people write anonymously and gives you a short weekly list of findings, each with a plan and an owner.">
+<link rel="icon" href="../../riton/assets/favicon.svg">
+<link rel="preload" href="../shared/funnel-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<noscript><style>.hint{display:none}.pick{color:inherit!important}.pick{cursor:default}.menu-btn{display:none!important}#menu{display:flex!important;position:static!important;flex-wrap:wrap}</style></noscript>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <a class="logo" href="./" aria-label="RITON home"><img src="../../riton/assets/logo-steel.png" alt="RITON" width="120" height="26"></a>
+  <nav aria-label="Main">
+    <button class="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
+    <ul id="menu">
+      <li><a href="#product">Product</a></li>
+      <li><a href="#finding">Solutions</a></li>
+      <li><a href="#explore">Resources</a></li>
+      <li><a href="#trust">Trust</a></li>
+      <li><a href="../../riton/pricing/">Pricing</a></li>
+      <li class="menu-only"><a href="https://app.riton.co.uk/auth">Sign in</a></li>
+    </ul>
+  </nav>
+  <a class="signin" href="https://app.riton.co.uk/auth">Sign in</a>
+  <a class="btn btn-sm" href="https://riton.co.uk/pilot">Book a demo</a>
+</header>
+
+<main id="main">
+<section class="hero" aria-labelledby="hero-title" data-scene="wait">
+  <canvas id="lens" aria-hidden="true"></canvas>
+  <div class="hero-copy">
+    <h1 id="hero-title">See the pattern, not the person.</h1>
+    <p>Your people write anonymously. Each week RITON gives you a short list of findings, each with a plan and an owner.</p>
+    <div class="cta"><a class="btn" href="https://riton.co.uk/pilot">Book a demo</a><a class="link" href="#finding">View sample finding</a></div>
+  </div>
+  <div class="stage"><picture><source media="(max-width:899px)" srcset="lens-still-s.webp"><img src="lens-still.webp" width="1786" height="1492" alt="A clear glass RITON R in front of a wall of blurred, broken comment text. Through the glass, one finding is readable: Dates are promised before the work is estimated." fetchpriority="high"></picture></div>
+  <div class="strip">
+    <p class="hint-wrap"><b>Illustrative examples</b><span class="hint">Drag the glass, or choose a finding.</span></p>
+    <div class="picks" role="group" aria-label="Move the lens to a finding">
+      <button class="pick" aria-pressed="true" data-lines="Dates are promised|before the work|is estimated" data-where="Product,|Engineering" data-step="Sign off each|estimate first">Dates are promised before the work is estimated</button>
+      <button class="pick" aria-pressed="false" data-lines="One-to-ones get|cancelled when|work gets busy" data-where="Operations,|Support" data-step="Protect one|slot a week">One-to-ones get cancelled when work gets busy</button>
+      <button class="pick" aria-pressed="false" data-lines="Nobody owns the|work that sits|between two teams" data-where="Sales,|Delivery" data-step="Name one|owner for it">Nobody owns the work that sits between two teams</button>
+    </div>
+    <p class="sr" id="lens-live" aria-live="polite"></p>
+  </div>
+</section>
+
+<section class="finding" id="finding" aria-labelledby="finding-title">
+  <div class="wrap">
+    <div class="lead">
+      <h2 id="finding-title">What lands on your desk</h2>
+      <p>The first finding from the glass, written out in full. RITON is new, so there are no customer logos to show you yet. This is what we can show.</p>
+    </div>
+    <article aria-label="Illustrative example finding">
+      <p class="meta"><span>Illustrative example</span><span>Product, Engineering</span><span>Urgency: high</span></p>
+      <h3><mark>Dates are promised</mark> before the work is estimated.</h3>
+      <div class="sheet">
+        <div class="cause"><h4>Root cause</h4><p>Delivery dates are agreed in sales conversations. The estimate arrives after the commitment, and the team absorbs the gap.</p></div>
+        <div class="plan"><h4>Plan</h4>
+          <ol>
+            <li><b>Head of Product</b><span>Add an estimate sign-off before any date reaches a customer.</span><i>2 weeks</i></li>
+            <li><b>Sales lead</b><span>Quote a range, not a date, until sign-off.</span><i>3 weeks</i></li>
+            <li><b>Engineering managers</b><span>Check next quarter’s dates against estimates.</span><i>4 weeks</i></li>
+          </ol>
+        </div>
+        <div><h4>How you’ll know it worked</h4><p>Weekend releases come up less often over the next eight weeks.</p></div>
+        <div><h4>What your people see</h4><p>“Customer dates now need an engineering estimate first.”</p></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="product" id="product" aria-labelledby="product-title">
+  <div class="wrap">
+    <div class="lead"><h2 id="product-title">Start the week with a short list.</h2>
+    <p>Findings arrive in priority order. Open one and the cause, the plan and the owner are already there.</p></div>
+    <figure>
+      <div class="app" role="img" aria-label="Illustrative still of RITON’s weekly view. Three findings are listed in priority order. The first is open, showing its root cause, a three-step plan with owners, and the update employees will see.">
+        <div class="app-side" aria-hidden="true"><img src="../../riton/assets/logo-steel.png" alt="" width="84" height="18"><span class="on">Findings</span><span>Plans</span><span>Outcomes</span><span>Members</span></div>
+        <div class="app-list" aria-hidden="true">
+          <b class="app-h">This week</b>
+          <div class="row on"><b>Dates promised before estimates</b><span>Product, Engineering</span><em>High</em></div>
+          <div class="row"><b>One-to-ones cancelled when busy</b><span>Operations, Support</span><em>Medium</em></div>
+          <div class="row"><b>Unowned work between teams</b><span>Sales, Delivery</span><em>Medium</em></div>
+          <p>Findings only. Individual comments aren’t shown here.</p>
+        </div>
+        <div class="app-open" aria-hidden="true">
+          <b class="app-t">Dates are promised before the work is estimated</b>
+          <p>Delivery dates are agreed in sales conversations. The estimate arrives after the commitment.</p>
+          <dl><div><dt>Head of Product</dt><dd>Estimate sign-off</dd><dd>2 weeks</dd></div><div><dt>Sales lead</dt><dd>Ranges, not dates</dd><dd>3 weeks</dd></div><div><dt>Engineering managers</dt><dd>Check next quarter</dd><dd>4 weeks</dd></div></dl>
+          <div class="app-say"><span>Update for employees</span>Customer dates now need an engineering estimate first.</div>
+        </div>
+      </div>
+      <figcaption>Illustrative still, not the live product.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="how" id="how" aria-labelledby="how-title">
+  <div class="wrap">
+    <h2 id="how-title">From many comments to one change</h2>
+    <ol>
+      <li><svg viewBox="0 0 300 170" aria-hidden="true"><rect class="s" x="0" y="8" width="13" height="7"/><rect class="s" x="55.2" y="7.3" width="41.8" height="7"/><rect class="s" x="116.5" y="8.8" width="35.5" height="7"/><rect class="s" x="172.3" y="5.5" width="30.6" height="7"/><rect class="s" x="231.3" y="8.8" width="45.5" height="7"/><rect class="s" x="49.5" y="19.6" width="25.6" height="7"/><rect class="s" x="90.7" y="22.7" width="16.6" height="7"/><rect class="s" x="134.6" y="21.3" width="17.4" height="7"/><rect class="s" x="192.1" y="21.5" width="50.4" height="7"/><rect class="s" x="5.6" y="36.3" width="19.4" height="7"/><rect class="s" x="58" y="36.5" width="37.6" height="7"/><rect class="s" x="128.1" y="39" width="37.8" height="7"/><rect class="s" x="214.5" y="36.7" width="25" height="7"/><rect class="s" x="8.3" y="49.1" width="50.2" height="7"/><rect class="s" x="92.2" y="49.6" width="53.7" height="7"/><rect class="s" x="185.1" y="50.7" width="51.8" height="7"/><rect class="s" x="28.5" y="66.2" width="13.3" height="7"/><rect class="s" x="70.3" y="64.8" width="55.1" height="7"/><rect class="s" x="151.4" y="68.8" width="23" height="7"/><rect class="s" x="208.6" y="68.8" width="18.9" height="7"/><rect class="s" x="47.3" y="79.4" width="54.6" height="7"/><rect class="s" x="144.5" y="81.6" width="47.8" height="7"/><rect class="g" x="236.9" y="82.3" width="25.6" height="7"/><rect class="s" x="21.7" y="95.1" width="40.8" height="7"/><rect class="s" x="90.7" y="98.6" width="24" height="7"/><rect class="s" x="149.3" y="98.5" width="15.6" height="7"/><rect class="g" x="212.5" y="98.1" width="27.9" height="7"/><rect class="g" x="0.4" y="110.5" width="20.1" height="7"/><rect class="s" x="58.9" y="113.3" width="24" height="7"/><rect class="s" x="132.7" y="113.1" width="31.2" height="7"/><rect class="s" x="212.5" y="110" width="31.9" height="7"/><rect class="s" x="6.6" y="126.1" width="43.3" height="7"/><rect class="s" x="60.6" y="125.7" width="41.3" height="7"/><rect class="s" x="111.8" y="128.8" width="52.7" height="7"/><rect class="s" x="215.7" y="126.4" width="18.5" height="7"/><rect class="s" x="270.1" y="126.7" width="25.1" height="7"/><rect class="s" x="25.2" y="139.8" width="35.6" height="7"/><rect class="s" x="74.4" y="140.3" width="47.6" height="7"/><rect class="s" x="132.8" y="142.1" width="47.3" height="7"/><rect class="g" x="219.3" y="139.3" width="17.5" height="7"/><rect class="s" x="252.5" y="140.9" width="14.3" height="7"/><rect class="s" x="38.9" y="155.2" width="15.8" height="7"/><rect class="s" x="76.9" y="158.9" width="24.3" height="7"/><rect class="s" x="119.5" y="154.4" width="40.8" height="7"/><rect class="s" x="211.5" y="157.8" width="48.5" height="7"/></svg><h3>Share</h3><p>People write what’s getting in the way, whenever it happens. Sign&#8209;in details are kept apart from what they write.</p></li>
+      <li><svg viewBox="0 0 300 170" aria-hidden="true"><rect class="s" x="0" y="19" width="65.7" height="7"/><rect class="s" x="0" y="34" width="71.8" height="7"/><rect class="s" x="0" y="49" width="54.4" height="7"/><rect class="s" x="0" y="64" width="66.7" height="7"/><rect class="s" x="0" y="79" width="75.1" height="7"/><rect class="s" x="0" y="94" width="65.5" height="7"/><rect class="s" x="0" y="109" width="57" height="7"/><rect class="s" x="0" y="124" width="71.7" height="7"/><rect class="s" x="0" y="139" width="54.2" height="7"/><rect class="g" x="104" y="19" width="83.2" height="7"/><rect class="g" x="104" y="34" width="55.6" height="7"/><rect class="g" x="104" y="49" width="85.6" height="7"/><rect class="g" x="104" y="64" width="49.8" height="7"/><rect class="g" x="104" y="79" width="77.2" height="7"/><rect class="g" x="104" y="94" width="68.6" height="7"/><rect class="g" x="104" y="109" width="55.8" height="7"/><rect class="g" x="104" y="124" width="48.3" height="7"/><rect class="g" x="104" y="139" width="79.9" height="7"/><rect class="s" x="208" y="19" width="56.9" height="7"/><rect class="s" x="208" y="34" width="83.9" height="7"/><rect class="s" x="208" y="49" width="63.2" height="7"/><rect class="s" x="208" y="64" width="81.6" height="7"/><rect class="s" x="208" y="79" width="74.7" height="7"/><rect class="s" x="208" y="94" width="85" height="7"/><rect class="s" x="208" y="109" width="80.8" height="7"/><rect class="s" x="208" y="124" width="64.2" height="7"/><rect class="s" x="208" y="139" width="71.2" height="7"/></svg><h3>Understand</h3><p>Each week RITON looks for patterns. One comment on its own doesn’t become a finding.</p></li>
+      <li><svg viewBox="0 0 300 170" aria-hidden="true"><rect class="g" x="0" y="19" width="250" height="12"/><circle class="t" cx="8" cy="66" r="8"/><rect class="k" x="28" y="62" width="120" height="7"/><rect class="s" x="222" y="62" width="40" height="7"/><circle class="t" cx="8" cy="100" r="8"/><rect class="k" x="28" y="96" width="96" height="7"/><rect class="s" x="222" y="96" width="34" height="7"/><circle class="t" cx="8" cy="134" r="8"/><rect class="k" x="28" y="130" width="140" height="7"/><rect class="s" x="222" y="130" width="28" height="7"/></svg><h3>Act</h3><p>Each finding has a root cause and a three-step plan, with an owner, a timeline and a measure.</p></li>
+      <li><svg viewBox="0 0 300 170" aria-hidden="true"><circle class="t" cx="22" cy="85" r="22"/><path d="M12 85l7 8 14-16" class="tick"/><rect class="k" x="62" y="72" width="170" height="7"/><rect class="s" x="62" y="92" width="110" height="7"/></svg><h3>Close the loop</h3><p>Your people see what changed. They don’t see who raised it.</p></li>
+    </ol>
+    <a class="link" href="../../riton/how-it-works/">How it works, in full</a>
+  </div>
+</section>
+
+<section class="cast" aria-labelledby="cast-title">
+  <div class="wrap">
+    <h2 id="cast-title">Meet the characters</h2>
+    <ul>
+      <li><img src="../../shared/img/orbit-1.png" alt="Woman with long dark hair and a cream jacket" width="338" height="378" loading="lazy"><p>“I said it in the town hall. Nothing happened.”</p></li>
+      <li><img src="../../shared/img/orbit-2.png" alt="Woman with red hair and a teal jacket" width="323" height="379" loading="lazy"><p>“I’d tell you, if I knew it wouldn’t come back to me.”</p></li>
+      <li><img src="../../shared/img/orbit-3.png" alt="Older man with grey hair, a beard and glasses" width="335" height="392" loading="lazy"><p>“I’ve seen this fail three times before.”</p></li>
+      <li><img src="../../shared/img/orbit-4.png" alt="Young man with dark hair and glasses" width="319" height="379" loading="lazy"><p>“I’m new. I don’t know who to ask.”</p></li>
+      <li><img src="../../shared/img/orbit-5.png" alt="Woman with curly brown hair and a cream jumper" width="289" height="392" loading="lazy"><p>“I’m already looking. Nobody’s noticed.”</p></li>
+    </ul>
+    <p class="small">Illustrative characters. Their lines were written for this page, not taken from real submissions.</p>
+  </div>
+</section>
+
+<section class="trust" id="trust" aria-labelledby="trust-title">
+  <div class="wrap">
+    <div class="lead"><h2 id="trust-title">Who sees what</h2>
+    <p>The same week of comments, through each person’s glass. Illustrative examples.</p></div>
+    <svg width="0" height="0" aria-hidden="true" class="defs"><defs><clipPath id="r"><path d="M0 0H286L358 124L286 248L358 372H215L143 248L215 124H72Z M72 124L143 248H1Z"/></clipPath></defs></svg>
+    <div class="views">
+      <div class="view"><svg viewBox="-6 -6 370 384" aria-hidden="true"><g clip-path="url(#r)"><rect width="358" height="372" class="pane"/><rect class="k" x="-1.9" y="16" width="29" height="9"/><rect class="k" x="36.1" y="16" width="58.6" height="9"/><rect class="k" x="103.7" y="16" width="74.9" height="9"/><rect class="k" x="187.6" y="16" width="74.3" height="9"/><rect class="k" x="270.9" y="16" width="72.6" height="9"/><rect class="k" x="-7.8" y="37" width="81.6" height="9"/><rect class="k" x="82.8" y="37" width="76.6" height="9"/><rect class="k" x="168.4" y="37" width="62.9" height="9"/><rect class="k" x="240.3" y="37" width="88.3" height="9"/><rect class="k" x="337.6" y="37" width="45.6" height="9"/><rect class="k" x="-6.9" y="58" width="40" height="9"/><rect class="k" x="42.2" y="58" width="88.6" height="9"/><rect class="k" x="139.7" y="58" width="40.8" height="9"/><rect class="k" x="189.6" y="58" width="59.3" height="9"/><rect class="k" x="257.9" y="58" width="42" height="9"/><rect class="k" x="308.9" y="58" width="82.1" height="9"/><rect class="k" x="-7" y="79" width="87.8" height="9"/><rect class="k" x="89.8" y="79" width="85.9" height="9"/><rect class="k" x="184.7" y="79" width="36.5" height="9"/><rect class="k" x="230.2" y="79" width="51.3" height="9"/><rect class="k" x="290.5" y="79" width="23.3" height="9"/><rect class="k" x="322.8" y="79" width="26.1" height="9"/><rect class="k" x="-8.3" y="100" width="61.3" height="9"/><rect class="k" x="62.1" y="100" width="22.4" height="9"/><rect class="k" x="93.5" y="100" width="63.9" height="9"/><rect class="k" x="166.4" y="100" width="46.8" height="9"/><rect class="k" x="222.2" y="100" width="61.7" height="9"/><rect class="k" x="292.9" y="100" width="48.3" height="9"/><rect class="k" x="-3.6" y="121" width="78.4" height="9"/><rect class="k" x="83.8" y="121" width="34.8" height="9"/><rect class="k" x="127.6" y="121" width="24.9" height="9"/><rect class="k" x="161.6" y="121" width="47.2" height="9"/><rect class="k" x="217.8" y="121" width="28.4" height="9"/><rect class="k" x="255.2" y="121" width="66.6" height="9"/><rect class="k" x="330.8" y="121" width="44.9" height="9"/><rect class="k" x="-6.6" y="142" width="31.9" height="9"/><rect class="k" x="34.3" y="142" width="23.8" height="9"/><rect class="k" x="67.1" y="142" width="56.5" height="9"/><rect class="k" x="132.6" y="142" width="40.5" height="9"/><rect class="k" x="182.1" y="142" width="78.5" height="9"/><rect class="k" x="269.6" y="142" width="63.7" height="9"/><rect class="k" x="342.2" y="142" width="67.7" height="9"/><rect class="k" x="0.5" y="163" width="30.4" height="9"/><rect class="k" x="39.9" y="163" width="85.7" height="9"/><rect class="k" x="134.5" y="163" width="64.2" height="9"/><rect class="k" x="207.7" y="163" width="79.6" height="9"/><rect class="k" x="296.4" y="163" width="87.3" height="9"/><rect class="k" x="-5.9" y="184" width="30.4" height="9"/><rect class="k" x="33.5" y="184" width="91.3" height="9"/><rect class="k" x="133.8" y="184" width="45.8" height="9"/><rect class="k" x="188.6" y="184" width="33.3" height="9"/><rect class="k" x="230.9" y="184" width="32.7" height="9"/><rect class="k" x="272.6" y="184" width="57.6" height="9"/><rect class="k" x="339.3" y="184" width="51.1" height="9"/><rect class="k" x="0" y="205" width="57.8" height="9"/><rect class="k" x="66.8" y="205" width="22.5" height="9"/><rect class="k" x="98.3" y="205" width="65.1" height="9"/><rect class="k" x="172.4" y="205" width="78.4" height="9"/><rect class="k" x="259.8" y="205" width="54.2" height="9"/><rect class="k" x="322.9" y="205" width="30.8" height="9"/><rect class="k" x="-8.8" y="226" width="72.5" height="9"/><rect class="k" x="72.8" y="226" width="80.6" height="9"/><rect class="k" x="162.3" y="226" width="85.3" height="9"/><rect class="k" x="256.7" y="226" width="69.8" height="9"/><rect class="k" x="335.4" y="226" width="87" height="9"/><rect class="k" x="0.8" y="247" width="41.8" height="9"/><rect class="k" x="51.6" y="247" width="71.7" height="9"/><rect class="k" x="132.3" y="247" width="63.1" height="9"/><rect class="k" x="204.4" y="247" width="37.6" height="9"/><rect class="k" x="251" y="247" width="55.2" height="9"/><rect class="k" x="315.2" y="247" width="61.1" height="9"/><rect class="k" x="-4.3" y="268" width="65.8" height="9"/><rect class="k" x="70.5" y="268" width="56.6" height="9"/><rect class="k" x="136.1" y="268" width="28" height="9"/><rect class="k" x="173.2" y="268" width="80.6" height="9"/><rect class="k" x="262.8" y="268" width="36.8" height="9"/><rect class="k" x="308.5" y="268" width="66.6" height="9"/><rect class="k" x="1.9" y="289" width="33.3" height="9"/><rect class="k" x="44.2" y="289" width="22.5" height="9"/><rect class="k" x="75.7" y="289" width="25.3" height="9"/><rect class="k" x="110" y="289" width="33.4" height="9"/><rect class="k" x="152.4" y="289" width="57.9" height="9"/><rect class="k" x="219.3" y="289" width="30.9" height="9"/><rect class="k" x="259.2" y="289" width="33.2" height="9"/><rect class="k" x="301.4" y="289" width="41.9" height="9"/><rect class="k" x="-2" y="310" width="44.8" height="9"/><rect class="k" x="51.8" y="310" width="75.4" height="9"/><rect class="k" x="136.2" y="310" width="37.7" height="9"/><rect class="k" x="182.9" y="310" width="42.3" height="9"/><rect class="k" x="234.2" y="310" width="67.8" height="9"/><rect class="k" x="311" y="310" width="65.8" height="9"/><rect class="k" x="3" y="331" width="85.6" height="9"/><rect class="k" x="97.7" y="331" width="38.8" height="9"/><rect class="k" x="145.4" y="331" width="30" height="9"/><rect class="k" x="184.4" y="331" width="49.7" height="9"/><rect class="k" x="243.1" y="331" width="67.5" height="9"/><rect class="k" x="319.6" y="331" width="74.4" height="9"/><rect class="k" x="2.1" y="352" width="31.7" height="9"/><rect class="k" x="42.8" y="352" width="57.5" height="9"/><rect class="k" x="109.2" y="352" width="88.3" height="9"/><rect class="k" x="206.6" y="352" width="83.6" height="9"/><rect class="k" x="299.1" y="352" width="31.3" height="9"/><rect class="k" x="339.4" y="352" width="46.9" height="9"/></g><path class="rim" d="M0 0H286L358 124L286 248L358 372H215L143 248L215 124H72Z M72 124L143 248H1Z"/></svg><h3>The weekly analysis</h3><p>Anthropic, in the USA, receives the text of comments with team and seniority. It doesn’t receive names, emails or user IDs.</p></div>
+      <div class="view"><svg viewBox="-6 -6 370 384" aria-hidden="true"><g clip-path="url(#r)"><rect width="358" height="372" class="pane"/><g class="say"><text x="46" y="46">Dates promised</text><text x="67" y="82">before estimates</text></g><rect class="g" x="78" y="102" width="96" height="7"/><rect class="k" x="214" y="150" width="96" height="9"/><rect class="s" x="202" y="172" width="84" height="9"/><rect class="s" x="190" y="194" width="92" height="9"/><circle class="t" cx="188" cy="274" r="7"/><rect class="k" x="203" y="270" width="74" height="9"/><circle class="t" cx="205" cy="304" r="7"/><rect class="k" x="220" y="300" width="74" height="9"/><circle class="t" cx="222" cy="334" r="7"/><rect class="k" x="237" y="330" width="74" height="9"/></g><path class="rim" d="M0 0H286L358 124L286 248L358 372H215L143 248L215 124H72Z M72 124L143 248H1Z"/></svg><h3>Your managers and HR</h3><p>They see findings, causes and plans. They don’t see individual submissions. There is one exception: a serious and immediate risk to life.</p></div>
+      <div class="view"><svg viewBox="-6 -6 370 384" aria-hidden="true"><g clip-path="url(#r)"><rect width="358" height="372" class="pane"/><g class="say"><text x="46" y="46">Dates now need</text><text x="67" y="82">an estimate</text></g><circle class="t" cx="250" cy="186" r="28"/><path d="M237 186l9 10 18-20" class="tick"/></g><path class="rim" d="M0 0H286L358 124L286 248L358 372H215L143 248L215 124H72Z M72 124L143 248H1Z"/></svg><h3>Everyone who works for you</h3><p>They see an outcomes feed of what changed. It doesn’t say who raised it.</p></div>
+    </div>
+    <div class="fine">
+      <p><b>What RITON stores.</b> Work email, team and role level, in a separate table from what people write, with no direct link between the two.</p>
+      <p><b>Where, and for how long.</b> UK and EU data centres (Supabase). Submissions are deleted after 12 months.</p>
+      <p><b>What we won’t promise.</b> In a small team, details can narrow things down. We’d rather say so.</p>
+    </div>
+    <a class="link" href="../../riton/trust/">Read the trust centre</a>
+  </div>
+</section>
+
+<section class="explore" id="explore" aria-labelledby="explore-title">
+  <div class="wrap">
+    <h2 id="explore-title">Read before you book</h2>
+    <a href="https://riton.co.uk/knowledge"><b>Nothing to Report</b><span>RITON’s blog on why problems stay hidden at work, and what to do about them.</span></a>
+  </div>
+</section>
+
+<section class="final" aria-labelledby="final-title">
+  <div class="wrap">
+    <h2 id="final-title">See what your people already know.</h2>
+    <div><p>On a short call we show you RITON on a sample organisation and answer the hard questions about anonymity.</p>
+    <a class="btn" href="https://riton.co.uk/pilot">Book a demo</a></div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <img src="../../riton/assets/logo-linen.png" alt="RITON" width="110" height="24">
+    <ul><li><a href="../../riton/how-it-works/">How it works</a></li><li><a href="../../riton/pricing/">Pricing</a></li><li><a href="../../riton/trust/">Trust</a></li><li><a href="../../riton/faq/">FAQ</a></li><li><a href="https://riton.co.uk/legal#privacy">Privacy</a></li><li><a href="https://riton.co.uk/legal#terms">Terms</a></li><li><a href="https://riton.co.uk/legal#dpa">DPA</a></li><li><a href="mailto:hello@riton.co.uk">hello@riton.co.uk</a></li></ul>
+    <p>RITON is operated by NexusKCG Ltd, company no. 17215737.</p>
+  </div>
+</footer>
+<script type="module" src="main.js"></script>
+</body>
+</html>

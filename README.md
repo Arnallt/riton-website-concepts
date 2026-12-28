@@ -34,3 +34,8 @@ Every page respects `prefers-reduced-motion` and is marked `noindex`.
 
 ## The full website (`riton/`)
 `riton/` is a complete multi-page site in the winning "Terra Cognita" (survey map) direction: home, how it works, pricing, trust, FAQ and contact. A blind three-person jury chose it from six concepts that separate agents built independently. To run it and see the launch checklist, read `riton/README.md`. The research, claims register, random seed, concepts, jury, design system and QA reports are in `docs/riton-redesign/`.
+
+## Seven homepage ideas (`riton-ideas/`)
+Open `riton-ideas/` to switch between seven homepages, each built around one interaction and all following the same section order: Nine make one (`nine/`), One sentence (`sentence/`), Two views (`two-views/`), Everything's fine (`all-fine/`), Signal (`particles/`), The lens (`glass/`) and Clay (`../riton-home/`). Use the bar at the bottom or <kbd>[</kbd> <kbd>]</kbd>; every idea also opens on its own.
+
+No build step or libraries. Fonts are in `riton-ideas/shared/` with their licences. The Blender scenes are `tools/riton_clay.py` (Clay) and `tools/riton_two_views.py` (Two views). Comments, findings and characters are invented examples and labelled as such.
