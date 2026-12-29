@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>RITON homepage ideas</title>
+<title>RITON website</title>
 <link rel="icon" href="../riton/assets/favicon.svg">
 <style>
 @font-face{font-family:Instrument;src:url(shared/instrument-sans-latin-wght-normal.woff2) format("woff2");font-weight:400 700;font-display:swap}
@@ -22,26 +22,22 @@ a[aria-current]{background:#F5F4EF;color:#141C1F}
 .step{width:44px;padding:0;justify-content:center;font-size:20px}
 select{display:none;flex:1;background:#25343a;color:#F5F4EF;min-width:0;font-size:16px}
 option{color:#141C1F;background:#fff}
-@media (max-width:980px){.tabs{display:none}select{display:block}}
+@media (max-width:600px){.tabs{display:none}select{display:block}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<iframe id="view" title="Homepage idea"></iframe>
-<nav class="bar" aria-label="Homepage ideas">
-  <button class="step" id="prev" aria-label="Previous idea" title="Previous ( [ )">‹</button>
+<iframe id="view" title="The website"></iframe>
+<nav class="bar" aria-label="Versions">
+  <button class="step" id="prev" aria-label="Previous version" title="Previous ( [ )">‹</button>
   <div class="tabs" id="tabs">
-    <a href="nine/">Nine make one</a>
-    <a href="sentence/">One sentence</a>
-    <a href="two-views/">Two views</a>
-    <a href="all-fine/">Everything’s fine</a>
+    <a href="../website/">The website</a>
     <a href="particles/">Signal</a>
-    <a href="glass/">The lens</a>
-    <a href="../riton-home/">Clay</a>
+    <a href="glass/">The Lens</a>
   </div>
-  <select id="pick" aria-label="Choose an idea"></select>
-  <button class="step" id="next" aria-label="Next idea" title="Next ( ] )">›</button>
-  <a id="open" href="nine/" target="_blank" rel="noopener">Open alone</a>
+  <select id="pick" aria-label="Choose a version"></select>
+  <button class="step" id="next" aria-label="Next version" title="Next ( ] )">›</button>
+  <a id="open" href="../website/" target="_blank" rel="noopener">Open alone</a>
 </nav>
 <script>
 const $ = (id) => document.getElementById(id), view = $('view'), tabs = [...$('tabs').children];
@@ -55,7 +51,7 @@ function show() {
   shown = tab;
   tabs.forEach((a) => a === tab ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   $('pick').value = slugOf(tab); $('open').href = tab.href;
-  document.title = `${tab.textContent} · RITON homepage ideas`; view.title = tab.textContent;
+  document.title = `${tab.textContent} · RITON`; view.title = tab.textContent;
   view.contentWindow.location.replace(tab.href); // replace, so Back moves between ideas, not frames
 }
 const go = (i) => { location.hash = slugOf(tabs[(i + tabs.length) % tabs.length]); };
@@ -71,10 +67,10 @@ addEventListener('hashchange', show); addEventListener('keydown', keys);
 view.addEventListener('load', () => {
   const doc = view.contentDocument;
   doc.addEventListener('keydown', keys);
-  // links that leave the idea open in the whole tab: riton.co.uk may refuse to load in a frame
+  // links that leave this site open in the whole tab: riton.co.uk may refuse to load in a frame
   doc.addEventListener('click', (e) => {
     const a = e.target.closest?.('a[href]');
-    if (a && !a.target && a.href.split('#')[0] !== doc.location.href.split('#')[0]) a.target = '_top';
+    if (a && !a.target && a.origin !== location.origin) a.target = '_top';
   }, true);
 });
 show();

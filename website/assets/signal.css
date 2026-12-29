@@ -1,0 +1,47 @@
+/* hero */
+.signal{position:relative;overflow:hidden;background:var(--deep);color:var(--cream);height:100svh;min-height:640px;max-height:980px;padding:var(--head) var(--pad) 0;
+ display:grid;grid-template:minmax(0,1fr) 72px / minmax(0,39fr) minmax(0,61fr);column-gap:clamp(28px,4vw,72px);align-items:center}
+#field{position:absolute;inset:0;width:100%;height:100%;opacity:0}
+.gl #field{opacity:1}
+.copy{position:relative;z-index:1}
+.signal h1{font-size:clamp(44px,min(4.4vw,8.2vh),76px);line-height:1.01}
+html:not(.gl) .copy{z-index:1;background:var(--deep);box-shadow:0 0 28px 26px var(--deep)}
+.rig{position:relative;display:grid;grid-template-columns:auto minmax(200px,1fr);align-items:center;pointer-events:none}
+.slot{position:relative;height:min(51vh,30vw,470px);aspect-ratio:358/372}
+.still-r{position:absolute;max-width:none;left:-120.1%;top:-29.6%;width:231.8%;height:158.6%}
+.live .still-r{display:none}
+.socket{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none;stroke-width:1}
+.socket path{vector-effect:non-scaling-stroke}
+.tiles{stroke:#2a5563;opacity:0;transition:opacity 500ms ease}
+.gl .tiles{opacity:.75}
+.gl.done .tiles{opacity:0}
+.leads{stroke:var(--gold)}
+.gl .leads path{opacity:.0;transition:opacity 240ms ease}
+.gl .leads path.formed{opacity:1}
+.finds{position:relative;align-self:stretch;margin-left:clamp(28px,3vw,48px)}
+.finds li{position:absolute;left:0;right:0;padding-left:8px}
+.finds li:nth-child(1){top:-11%}
+.finds li:nth-child(2){top:29.5%}
+.finds li:nth-child(3){top:72%}
+.theme,.finds button{display:flex;align-items:center;gap:10px;font:500 16px/1.3 var(--text);color:#a9c2c6;background:none;border:0;padding:0;text-align:left}
+.finds button{pointer-events:auto;cursor:pointer;min-height:32px;margin:-5px 0;position:relative;transition:color 160ms ease,transform 160ms var(--out)}
+.finds button::after{content:"";position:absolute;inset:-6px}
+.finds button svg{width:36px;height:11px;fill:none;stroke:#6f979f;stroke-width:1.2;overflow:visible}
+.finds button path.on{fill:#a9c2c6;stroke:#a9c2c6}
+.finds .formed button path{fill:var(--gold);stroke:var(--gold)}
+.find{margin-top:6px;font-family:var(--display);font-weight:500;font-size:clamp(18px,1.55vw,23px);line-height:1.2;color:var(--cream);max-width:15em;text-wrap:balance}
+.gl .find{opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity 140ms ease,transform 140ms ease,visibility 0s 140ms}
+.gl .formed .find{opacity:1;visibility:visible;transform:none;transition:opacity 280ms var(--out),transform 280ms var(--out)}
+.foot-line{position:relative;grid-column:1/-1;align-self:stretch;display:flex;align-items:center;justify-content:space-between;gap:20px;border-top:1px solid #1d4451;font-size:15px;color:#b9cbcd}
+.foot-line b{font-weight:600;color:var(--cream)}
+#scatter{min-height:44px;padding:0 4px;background:none;border:0;color:var(--cream);font:600 15px var(--text);text-decoration:underline;text-underline-offset:4px;cursor:pointer;transition:transform 160ms var(--out)}
+.frag{position:absolute;left:0;top:0;max-width:210px;font-size:15px;line-height:1.25;color:#eef1ec;opacity:0;pointer-events:none;transition:opacity 180ms ease;will-change:transform}
+.frag.on{opacity:1}
+
+.finds button:hover{color:var(--cream)}
+@media (max-width:999px){
+ .signal{display:flex;flex-direction:column;align-items:stretch;height:auto;max-height:none;min-height:0;padding-top:calc(var(--head) + 26px)}
+ .rig{display:contents}.slot{height:260px;margin:60px auto 44px}.leads{display:none}
+ .finds{margin:0 0 28px;order:2}.finds li{position:static;padding:12px 0;border-top:1px solid #1d4451;min-height:86px}.find{font-size:19px;max-width:none}
+ .foot-line{order:3;padding:10px 0;min-height:84px}#scatter{flex:none}
+}

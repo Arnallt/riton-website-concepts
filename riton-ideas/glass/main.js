@@ -73,7 +73,7 @@ void main(){
   float hot, c=scraps(w,0.,hot);
   // paper is left clean behind the headline
   float veil=smoothstep(uClear.x-60.,uClear.x+260.,px.x)*smoothstep(uClear.y-10.,uClear.y+70.,px.y);
-  float foot=smoothstep(0.,90.,uRes.y-px.y)*smoothstep(0.,70.,px.y);
+  float foot=smoothstep(0.,90.,uRes.y-px.y)*mix(.3,1.,smoothstep(50.,150.,px.y));
   vec3 col=PAPER*mix(1.012,.985,px.y/uRes.y);
   col=mix(col,mix(INK,TEAL,.35),c*.46*veil*foot);
   col=mix(col,GOLD*.86,hot*uFocus*.85*veil*foot);

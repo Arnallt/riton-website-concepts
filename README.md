@@ -1,8 +1,17 @@
-# RITON: thirteen website directions
+# RITON website
+
+The front page switches between three things: the website (`website/`), and the two homepage designs it grew from, Signal (`riton-ideas/particles/`) and The Lens (`riton-ideas/glass/`).
+
+## The website (`website/`)
+36 pages following the first-release site map: Signal is the homepage, The lens is the Product page, and both looks carry through the rest. The menu has no bar; it sits on each page's background. Edit the words in `tools/website/pages.py` and the menu or footer in `tools/website/parts.py`, then run `python tools/website/build.py`, which also checks every internal link. Don't edit the HTML in `website/` by hand.
+
+Everything below is earlier work. It is no longer on the front page, but the folders are still here.
+
+## Earlier: thirteen website directions
 
 Thirteen complete home-page concepts for [riton.co.uk](https://riton.co.uk), each built from the same facts, cast and palette but from a different point of view. Plain HTML, CSS and JavaScript: no build step.
 
-**Live preview:** open `index.html` (the hub), or the GitHub Pages link for this repo. On any version, use the switcher at the bottom of the page, or press `[` and `]`, to move between them.
+On any of these versions, use the switcher at the bottom of the page, or press `[` and `]`, to move between them.
 
 | # | Folder | Direction | Motion |
 |---|---|---|---|
@@ -36,6 +45,6 @@ Every page respects `prefers-reduced-motion` and is marked `noindex`.
 `riton/` is a complete multi-page site in the winning "Terra Cognita" (survey map) direction: home, how it works, pricing, trust, FAQ and contact. A blind three-person jury chose it from six concepts that separate agents built independently. To run it and see the launch checklist, read `riton/README.md`. The research, claims register, random seed, concepts, jury, design system and QA reports are in `docs/riton-redesign/`.
 
 ## Seven homepage ideas (`riton-ideas/`)
-Open `riton-ideas/` to switch between seven homepages, each built around one interaction and all following the same section order: Nine make one (`nine/`), One sentence (`sentence/`), Two views (`two-views/`), Everything's fine (`all-fine/`), Signal (`particles/`), The lens (`glass/`) and Clay (`../riton-home/`). Use the bar at the bottom or <kbd>[</kbd> <kbd>]</kbd>; every idea also opens on its own.
+Seven homepages, each built around one interaction and all following the same section order: Nine make one (`nine/`), One sentence (`sentence/`), Two views (`two-views/`), Everything's fine (`all-fine/`), Signal (`particles/`), The lens (`glass/`) and Clay (`../riton-home/`). Each opens on its own.
 
 No build step or libraries. Fonts are in `riton-ideas/shared/` with their licences. The Blender scenes are `tools/riton_clay.py` (Clay) and `tools/riton_two_views.py` (Two views). Comments, findings and characters are invented examples and labelled as such.

@@ -1,0 +1,27 @@
+.lens{position:relative;overflow:hidden;background:var(--cream);height:100svh;min-height:660px;max-height:1000px;padding:0;display:grid;grid-template:1fr auto/minmax(0,38fr) minmax(0,62fr);isolation:isolate}
+#lens{position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:0;transition:opacity 500ms var(--out)}
+.hero[data-scene=live] #lens{opacity:1}
+.lens .copy{padding-top:var(--head);padding-left:var(--pad);align-self:center;z-index:1}
+.lens .copy h1{font-size:clamp(46px,5.5vw,84px);line-height:.98;letter-spacing:-.035em}
+.lens .copy p{margin:24px 0 0;font-size:clamp(17px,1.4vw,20px);line-height:1.5;max-width:22em;text-wrap:pretty}
+.lens .stage{position:relative;touch-action:pan-y;user-select:none;-webkit-user-select:none;min-width:0;min-height:0}
+.stage picture{position:absolute;inset:0}
+.stage img{width:100%;height:100%;object-fit:cover;object-position:left center;-webkit-mask:linear-gradient(90deg,#0000,#000 9%);mask:linear-gradient(90deg,#0000,#000 9%);pointer-events:none;transition:opacity 500ms var(--out)}
+.hero[data-scene=still] .hint{display:none}.pick:disabled{color:var(--ink);cursor:default}
+.hero[data-scene=live] .stage{cursor:grab}.hero[data-scene=live] .stage[data-held]{cursor:grabbing}
+.hero[data-scene=live] .stage img{opacity:0}
+.strip{grid-column:1/-1;display:grid;grid-template-columns:subgrid;align-items:stretch;background:var(--paper);border-top:1px solid var(--rule)}
+.hint-wrap{padding:18px 24px 18px var(--pad);font-size:15px;line-height:1.45;color:var(--soft)}.hint-wrap b{display:block;color:var(--ink);font-weight:600}
+.picks{display:grid;grid-template-columns:repeat(3,1fr);padding-right:var(--pad)}
+.pick{position:relative;appearance:none;border:0;background:none;color:var(--soft);font:500 16px/1.35 var(--text);text-align:left;padding:18px 28px 20px 0;cursor:pointer;text-wrap:balance;transition:color 200ms ease}
+.pick::before{content:"";position:absolute;top:-2px;left:0;right:28px;height:3px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform 160ms var(--out)}
+.pick[aria-pressed=true]{color:var(--ink);font-weight:600}.pick[aria-pressed=true]::before{transform:none;transition-duration:280ms}
+@media (hover:hover) and (pointer:fine){.pick:hover{color:var(--ink)}}
+
+@media (max-width:999px){
+ .lens{height:auto;max-height:none;min-height:0;grid-template:auto auto auto/minmax(0,1fr)}
+ .lens .copy{padding:calc(var(--head) + 26px) var(--pad) 0}
+ .lens .stage{height:min(112vw,620px)}.stage img{object-position:center;-webkit-mask:linear-gradient(#0000,#000 9%);mask:linear-gradient(#0000,#000 9%)}
+ .strip{display:block}.hint-wrap{padding:16px var(--pad) 10px}.picks{grid-template-columns:1fr;padding:0 var(--pad) 12px}
+ .pick{padding:14px 0 14px 18px;border-top:1px solid var(--rule)}.pick::before{top:10px;bottom:10px;left:0;right:auto;width:4px;height:auto;transform:scaleY(0)}
+}

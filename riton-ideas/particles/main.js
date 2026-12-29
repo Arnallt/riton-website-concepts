@@ -64,7 +64,7 @@ function layout() {
   S = { x: s.l, y: s.t, k: (s.r - s.l) / 358 };
   const wide = W > 900;
   listBox = list;
-  masks = [copy, ...finds.map((li, k) => { const r = rel(li.querySelector('button')), q = rel(li); return { l: r.l, t: r.t, r: r.r, b: r.b, k, full: q }; }), { l: 0, t: line.t, r: W, b: wide ? H : line.b }, { l: 0, t: -40, r: W, b: wide ? 76 : 64 }];
+  masks = [copy, ...finds.map((li, k) => { const r = rel(li.querySelector('button')), q = rel(li); return { l: r.l, t: r.t, r: r.r, b: r.b, k, full: q }; }), { l: 0, t: line.t, r: W, b: wide ? H : line.b }, ...[...document.querySelectorAll('.top .logo, .top .menu-btn, .top nav a, .top > a')].map(rel).filter(r => r.r > r.l)];
   stage = wide ? { l: copy.r + 20, r: W - 40, t: 100, b: line.t - 30 } : { l: 14, r: W - 14, t: copy.b + 24, b: line.t - 12 };
   seed = 77;
   for (let i = 0; i < N; i++) {
